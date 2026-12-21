@@ -1,5 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LVL HUB Design System</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/app-icon-180.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="tokens.css">
 <script src="tokens.js"></script>
@@ -7,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: fixed Midnight sidebar with the hub's sections, one page shown at a time (hash routed), flat colour fields, no shadows. */
+/* Layout: fixed sidebar with the hub's sections, one page shown at a time (hash routed), flat colour fields, no shadows. */
 /* Design tokens come from tokens.css (generated from tokens.json). Below are only this site's own chrome variables. */
 :root{
   --nav-bg:var(--surface-page); --nav-fg:var(--text-body); --nav-muted:var(--text-muted); --nav-line:var(--line);
@@ -16,15 +18,15 @@
   --f-text:"Nunito Sans",system-ui,sans-serif;
   --f-mono:"DM Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nav-muted:#8C92AE; color-scheme:dark;}}
-:root[data-theme="dark"]{--nav-muted:#8C92AE; color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nav-muted:var(--text-muted); color-scheme:dark;}}
+:root[data-theme="dark"]{--nav-muted:var(--text-muted); color-scheme:dark;}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--surface-page);color:var(--text-body);font-family:var(--f-text);font-size:16px;line-height:1.6}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--nav-bg)}
-a{color:var(--orange-text);text-underline-offset:3px}
+a{color:var(--accent-text);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-radius:6px}
 code,.mono{font-family:var(--f-mono);font-size:.86em}
 code{background:var(--surface-sunk);color:var(--text-primary);padding:.1em .4em;border-radius:6px;white-space:nowrap}
@@ -42,10 +44,10 @@ li{margin-bottom:.35rem}
 .shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100%}
 .nav{background:var(--nav-bg);color:var(--nav-fg);border-inline-end:1px solid var(--nav-line);position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px));overflow-y:auto;padding:32px 18px 40px;padding-left:max(18px,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text-primary);text-decoration:none;padding:0 10px;margin-bottom:32px}
-.brand-logo{width:64px;height:auto;color:var(--orange);flex:none}
+.brand-logo{width:64px;height:auto;color:var(--accent);flex:none}
 .topbar .brand-logo{width:44px}
 .brand small{line-height:1.5}
-.brand-tile{width:34px;color:var(--orange);display:grid;place-items:center;flex:none}
+.brand-tile{width:34px;color:var(--accent);display:grid;place-items:center;flex:none}
 .brand-tile svg{width:34px;height:auto}
 .brand b{font-family:var(--f-display);font-weight:600;font-size:1.1rem;display:block;line-height:1.1}
 .brand small{font-family:var(--f-mono);font-size:.68rem;color:var(--nav-muted);letter-spacing:.06em}
@@ -66,10 +68,11 @@ main{min-width:0;padding-block:48px 96px;padding-left:max(24px,env(safe-area-ins
 .page{max-width:980px;margin:0 auto}
 .page-head{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .status{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;font-weight:500;vertical-align:middle}
-.st-stable{background:var(--tint-lime);color:var(--text-primary)}
-.st-review{background:var(--tint-orange);color:var(--text-primary)}
+.st-stable{background:var(--tint-success);color:var(--text-primary)}
+.st-review{background:var(--tint-warning);color:var(--text-primary)}
 .st-draft{background:var(--surface-sunk);color:var(--text-muted)}
-.st-proposed{background:var(--tint-power);color:var(--text-primary)}
+.st-proposed{background:var(--tint-info);color:var(--text-primary)}
+.st-deprecated{background:var(--tint-critical);color:var(--text-primary)}
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 
 /* blocks */
@@ -78,9 +81,9 @@ main{min-width:0;padding-block:48px 96px;padding-left:max(24px,env(safe-area-ins
 .callout p:last-child{margin-bottom:0}
 .callout>div{min-width:0}
 .callout .ic{flex:none;font-family:var(--f-mono);font-weight:500;width:22px;height:22px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;background:var(--guild);color:var(--white)}
-.callout.warn .ic{background:var(--orange);color:var(--midnight)}
-.callout.prop .ic{background:var(--power-up);color:var(--white)}
-.callout.rule .ic{background:var(--xp-lime);color:var(--midnight)}
+.callout.warn .ic{background:var(--orange);color:var(--ink)}
+.callout.prop .ic{background:var(--accent);color:var(--on-accent)}
+.callout.rule .ic{background:var(--spark);color:var(--on-spark)}
 .tbl-wrap{overflow-x:auto;margin:1rem 0 1.4rem;border:1px solid var(--line);border-radius:16px;background:var(--surface-card)}
 table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
 th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -91,7 +94,7 @@ td code{white-space:nowrap}
 .dd{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--surface-card)}
 .dd h4{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:8px;display:flex;gap:8px;align-items:center}
 .dd ul{margin:0;padding-inline-start:1.1rem}
-.dd.do h4{color:var(--text-primary)} .dd.do h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--xp-lime)}
+.dd.do h4{color:var(--text-primary)} .dd.do h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--success)}
 .dd.dont h4{color:var(--text-primary)} .dd.dont h4::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--critical)}
 details{border:1px solid var(--line);border-radius:14px;background:var(--surface-card);margin:.6rem 0}
 summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--text-primary);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -99,16 +102,16 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:var(--f-mono);color:var(--text-muted)}
 details[open] summary::after{content:"–"}
 details>div{padding:0 16px 14px}
-pre{background:var(--midnight);color:#E8EAF3;padding:18px 20px;border-radius:16px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.6;margin:1rem 0}
-pre .k{color:var(--xp-lime)} pre .s{color:#FFB38F} pre .c{color:#8C92AE}
+pre{background:var(--ink);color:var(--grey-200);padding:18px 20px;border-radius:16px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.6;margin:1rem 0}
+pre .k{color:var(--yellow)} pre .s{color:var(--orange-300)} pre .c{color:var(--grey-400)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:1rem 0}
 .card{border:1px solid var(--line);border-radius:20px;background:var(--surface-card);padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;min-width:0}
-a.card:hover{border-color:var(--orange)}
+a.card:hover{border-color:var(--accent)}
 .card h3{margin:0;font-size:1.1rem}
 .card p{margin:0;font-size:.9rem;color:var(--text-muted)}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .toc a{font-size:.85rem;text-decoration:none;color:var(--text-primary);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--surface-card)}
-.toc a:hover{border-color:var(--orange)}
+.toc a:hover{border-color:var(--accent)}
 
 /* stage for live previews */
 .stage{border:1px solid var(--line);border-radius:20px;background:var(--surface-card);padding:28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:1rem 0}
@@ -120,15 +123,15 @@ a.card:hover{border-color:var(--orange)}
 .lh-btn:active{transform:translateY(1px)}
 .lh-btn.sm{--h:36px;font-size:.88rem;padding:0 16px}
 .lh-btn.lg{--h:56px;font-size:1.08rem;padding:0 28px}
-.lh-btn.primary{background:var(--orange);color:var(--midnight)}
-.lh-btn.primary:hover{background:var(--orange-hover)}
-.lh-btn.primary:active{background:var(--orange-pressed)}
+.lh-btn.primary{background:var(--accent);color:var(--on-accent)}
+.lh-btn.primary:hover{background:var(--accent-hover)}
+.lh-btn.primary:active{background:var(--accent-pressed)}
 .lh-btn.secondary{background:transparent;color:var(--text-primary);border-color:var(--text-primary)}
 .lh-btn.secondary:hover{background:var(--surface-sunk)}
 .lh-btn.ghost{background:transparent;color:var(--text-primary)}
 .lh-btn.ghost:hover{background:var(--surface-sunk)}
-.lh-btn.reward{background:var(--xp-lime);color:var(--midnight)}
-.lh-btn.reward:hover{background:#D3E35A}
+.lh-btn.reward{background:var(--spark);color:var(--on-spark)}
+.lh-btn.reward:hover{background:var(--yellow-300)}
 .lh-btn.danger{background:var(--critical);color:var(--on-critical)}
 .lh-btn[disabled]{background:var(--surface-sunk);color:var(--text-muted);border-color:transparent;cursor:not-allowed;transform:none}
 .lh-btn svg{width:18px;height:18px}
@@ -149,16 +152,16 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .lh-list{border:2px solid var(--line);border-radius:20px;background:var(--surface-card);padding:6px;width:260px;max-width:100%}
 .lh-opt{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:12px;color:var(--text-primary);font-size:.95rem}
 .lh-opt.hover{background:var(--surface-sunk)}
-.lh-opt.sel{background:var(--tint-orange);font-weight:800}
-.lh-opt.sel::after{content:"✓";color:var(--orange-text)}
+.lh-opt.sel{background:var(--tint-accent);font-weight:800}
+.lh-opt.sel::after{content:"✓";color:var(--accent-text)}
 
 .lh-alert{display:flex;gap:12px;padding:14px 16px;border-radius:20px;width:100%;color:var(--text-primary);align-items:flex-start}
 .lh-alert .dot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem}
 .lh-alert b{display:block}
 .lh-alert p{margin:0;font-size:.93rem;color:var(--text-body)}
-.lh-alert.info{background:var(--tint-guild)} .lh-alert.info .dot{background:var(--guild);color:var(--white)}
-.lh-alert.levelup{background:var(--tint-lime)} .lh-alert.levelup .dot{background:var(--xp-lime);color:var(--midnight)}
-.lh-alert.warn{background:var(--tint-orange)} .lh-alert.warn .dot{background:var(--orange);color:var(--midnight)}
+.lh-alert.info{background:var(--tint-info)} .lh-alert.info .dot{background:var(--sky);color:var(--ink)}
+.lh-alert.levelup{background:var(--tint-spark)} .lh-alert.levelup .dot{background:var(--spark);color:var(--on-spark)}
+.lh-alert.warn{background:var(--tint-warning)} .lh-alert.warn .dot{background:var(--orange);color:var(--ink)}
 .lh-alert.crit{background:var(--tint-critical)} .lh-alert.crit .dot{background:var(--critical);color:var(--white)}
 .lh-alert.crit b{color:var(--critical-text)}
 
@@ -180,10 +183,10 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .share{display:flex;height:28px;border-radius:999px;overflow:hidden;margin:1rem 0 .4rem}
 .share div{height:100%}
 .pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:1rem 0}
-.pair{border-radius:16px;padding:14px;font-family:var(--f-display);font-weight:600;font-size:1.25rem;display:flex;flex-direction:column;gap:6px;min-height:96px;justify-content:space-between}
+.pair{border:1px solid var(--line);border-radius:16px;padding:14px;font-family:var(--f-display);font-weight:600;font-size:1.25rem;display:flex;flex-direction:column;gap:6px;min-height:96px;justify-content:space-between}
 .pair small{font-family:var(--f-mono);font-size:.72rem;font-weight:400}
 .pair.bad{position:relative}
-.pair.bad::after{content:"Never";position:absolute;top:10px;inset-inline-end:10px;font-family:var(--f-mono);font-size:.62rem;background:var(--white);color:#B42318;padding:1px 6px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.pair.bad::after{content:"Never";position:absolute;top:10px;inset-inline-end:10px;font-family:var(--f-mono);font-size:.62rem;background:var(--white);color:var(--critical-text);padding:1px 6px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
 
 /* type specimens */
 .spec{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -193,7 +196,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 
 /* spacing / radius */
 .scale-row{display:grid;grid-template-columns:100px 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
-.bar{height:20px;background:var(--orange);border-radius:6px;max-width:100%}
+.bar{height:20px;background:var(--accent);border-radius:6px;max-width:100%}
 .radii{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:1rem 0}
 .radii div{border:1px solid var(--line);background:var(--surface-card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.85rem}
 .radii i{display:block;height:72px;background:var(--guild)}
@@ -220,12 +223,10 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:1rem 0}
 .filters input{height:40px;border:2px solid var(--line);border-radius:999px;padding:0 16px;font:inherit;background:var(--surface-card);color:var(--text-primary);flex:1 1 220px;min-width:0}
 .fchip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface-card);color:var(--text-primary);border-radius:999px;padding:6px 14px;cursor:pointer}
-.fchip[aria-pressed="true"]{background:var(--midnight);color:var(--white);border-color:var(--midnight)}
-:root[data-theme="dark"] .fchip[aria-pressed="true"]{background:var(--xp-lime);color:var(--midnight);border-color:var(--xp-lime)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fchip[aria-pressed="true"]{background:var(--xp-lime);color:var(--midnight);border-color:var(--xp-lime)}}
+.fchip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .tk-sw{display:inline-block;width:18px;height:18px;border-radius:6px;border:1px solid var(--line);vertical-align:middle;margin-inline-end:8px}
 .copy{font:inherit;font-family:var(--f-mono);font-size:.8rem;background:none;border:0;color:var(--text-primary);cursor:pointer;padding:0;text-decoration:underline dotted;text-underline-offset:3px}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--midnight);color:var(--white);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:50;border:1px solid var(--nav-line)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--white);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:50;border:1px solid var(--nav-line)}
 .count{font-family:var(--f-mono);font-size:.8rem;color:var(--text-muted)}
 
 /* components gallery */
@@ -243,18 +244,18 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .cover{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.75fr) minmax(0,.55fr);border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--surface-page);min-height:340px;margin-bottom:8px}
 .cv-main{padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-width:0}
 .cv-main .eyebrow{margin-bottom:auto}
-.cv-logo{width:min(260px,72%);height:auto;color:var(--orange)}
+.cv-logo{width:min(260px,72%);height:auto;color:var(--accent)}
 .cv-motto{font-family:var(--f-display);font-weight:600;font-size:1.6rem!important;color:var(--text-primary)!important;line-height:1.15;text-wrap:balance}
 .cv-main p{margin:0;color:var(--text-muted);font-size:1.02rem}
 .cv-ar{font-size:1.1rem!important;text-align:left;max-width:none}
-.cv-orange{background:var(--orange);padding:13% 13%;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.cv-orange{background:var(--guild);padding:13% 13%;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .cv-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;max-width:200px}
 .cv-dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--white)}
-.cv-pill{display:block;height:34px;max-width:200px;border-radius:999px;background:var(--xp-lime)}
+.cv-pill{display:block;height:34px;max-width:200px;border-radius:999px;background:var(--yellow)}
 .cv-side{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-block:0;padding-left:12%}
-.cv-mid{background:var(--midnight);border-radius:0 0 0 40px;aspect-ratio:1/1.05;display:grid;place-items:center;border-top-right-radius:0;border-bottom-left-radius:40px;border-top-left-radius:40px;margin-top:0}
-.cv-mid i{display:block;width:56%;aspect-ratio:1;border-radius:50%;background:var(--power-up)}
-.cv-guild{background:var(--guild);height:30%;border-radius:40px 0 0 0}
+.cv-mid{background:var(--ink);border-radius:0 0 0 40px;aspect-ratio:1/1.05;display:grid;place-items:center;border-top-right-radius:0;border-bottom-left-radius:40px;border-top-left-radius:40px;margin-top:0}
+.cv-mid i{display:block;width:56%;aspect-ratio:1;border-radius:50%;background:var(--yellow)}
+.cv-guild{background:var(--sky);height:30%;border-radius:40px 0 0 0}
 @media (max-width:700px){.cover{grid-template-columns:1fr 1fr}.cv-main{grid-column:1/-1;padding:28px}.cv-orange{padding:28px}.cv-side{padding-left:24px}}
 .hero{padding:40px 0 48px;border-bottom:1px solid var(--line);margin-bottom:8px;display:flex;flex-direction:column;gap:22px}
 .hero svg{width:min(380px,80%);height:auto;color:var(--text-primary)}
@@ -266,7 +267,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .pager a{text-decoration:none;color:var(--text-primary);border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface-card);min-width:0;flex:1 1 200px}
 .pager a small{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase}
 .pager a.next{text-align:end}
-.pager a:hover{border-color:var(--orange)}
+.pager a:hover{border-color:var(--accent)}
 
 @media (max-width:860px){
   .shell{grid-template-columns:1fr}
@@ -302,9 +303,9 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .rtl-demo p{line-height:1.8;margin:0}
 .rtl-demo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .xp{height:12px;border-radius:999px;background:var(--surface-sunk);overflow:hidden;flex:1 1 200px}
-.xp i{display:block;height:100%;width:64%;background:var(--xp-lime);border-radius:999px}
+.xp i{display:block;height:100%;width:64%;background:var(--spark);border-radius:999px}
 .reel{aspect-ratio:9/16;width:220px;max-width:100%;border-radius:20px;background:linear-gradient(#5b6b7c,#2f3a46);position:relative;overflow:hidden;container-type:inline-size;flex:none}
-.reel span{position:absolute;inset:7% 6% auto;text-align:center;direction:rtl;font-family:var(--f-ar);font-weight:800;color:var(--white);font-size:8.3cqi;line-height:1.25;text-shadow:0 .6cqi 1.4cqi rgba(24,34,64,.85)}
+.reel span{position:absolute;inset:7% 6% auto;text-align:center;direction:rtl;font-family:var(--f-ar);font-weight:800;color:var(--white);font-size:8.3cqi;line-height:1.25;text-shadow:0 .6cqi 1.4cqi rgba(20,18,44,.85)}
 .reel small{display:block;font-weight:500;font-size:5cqi;margin-top:2cqi}
 @media (max-width:860px){.ar-spec{grid-template-columns:1fr;gap:6px}.ar-spec .m{order:-1}}
 .crew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:1.4rem 0}
@@ -321,7 +322,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .crew dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding-top:3px}
 .crew dd{margin:0;color:var(--text-body)}
 .logo-hero{background:var(--surface-card);border:1px solid var(--line);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:72px 24px 28px;margin-bottom:28px}
-.logo-hero svg{width:min(360px,70%);height:auto;color:var(--orange)}
+.logo-hero svg{width:min(360px,70%);height:auto;color:var(--accent)}
 .lb.main{grid-column:span 2;aspect-ratio:auto;min-height:260px}
 .lb.main svg{width:min(260px,45%)}
 @media (max-width:560px){.lb.main{grid-column:auto}}
@@ -332,22 +333,22 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .build .grid .centre{stroke-dasharray:8 6;stroke:var(--text-muted)}
 .build .lbl text{font-family:var(--f-mono);font-size:18px;fill:var(--text-muted);text-anchor:middle}
 .space-demo{display:grid;place-items:center;background:var(--surface-card);border:1px solid var(--line);border-radius:20px;padding:32px}
-.sd-box{position:relative;outline:2px dashed var(--power-up);padding:36px;color:var(--orange)}
+.sd-box{position:relative;outline:2px dashed var(--sky-600);padding:36px;color:var(--accent)}
 .sd-box svg{display:block;width:180px;height:auto}
-.sd-s{position:absolute;font-family:var(--f-mono);font-size:.72rem;color:var(--power-up)}
+.sd-s{position:absolute;font-family:var(--f-mono);font-size:.72rem;color:var(--sky-700)}
 .sd-s.t{top:8px;left:50%;transform:translateX(-50%)}.sd-s.l{left:4px;top:50%;transform:translateY(-50%)}
-.sizes{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;background:var(--surface-card);border:1px solid var(--line);border-radius:20px;padding:28px;color:var(--orange)}
+.sizes{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;background:var(--surface-card);border:1px solid var(--line);border-radius:20px;padding:28px;color:var(--accent)}
 .sizes>div{display:flex;flex-direction:column;gap:10px}
 .sizes svg{height:auto;display:block}
 .sizes span{font-size:.8rem;color:var(--text-muted)}
 .misuse{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:1rem 0}
 .misuse>div{display:flex;flex-direction:column;gap:8px;font-size:.85rem;color:var(--text-body)}
 .misuse>div>span:last-child::before{content:"×  ";color:var(--critical);font-weight:800}
-.mu{height:130px;border-radius:16px;border:1px solid var(--line);background:var(--surface-card);display:grid;place-items:center;color:var(--orange);overflow:hidden;position:relative}
+.mu{height:130px;border-radius:16px;border:1px solid var(--line);background:var(--surface-card);display:grid;place-items:center;color:var(--accent);overflow:hidden;position:relative}
 .mu svg{width:44%;height:auto}
 .mu::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--critical) 50%,transparent calc(50% + 1px));opacity:.55}
 .motto-block{border:1px solid var(--line);background:var(--surface-card);border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
-.motto-block svg{width:110px;height:auto;color:var(--orange);flex:none}
+.motto-block svg{width:110px;height:auto;color:var(--accent);flex:none}
 .motto-block p{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--text-primary);line-height:1.1}
 .char-hero{border-radius:28px;padding:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:24px}
 .char-hero .av{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:3.6rem;background:rgba(255,255,255,.16);overflow:hidden}
@@ -385,7 +386,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .char-sheet img{display:block;width:100%;height:auto}
 .char-sheet figcaption{padding:12px 18px;font-size:.9rem;color:var(--text-muted);background:var(--surface-card);border-top:1px solid var(--line)}
 a.crew{text-decoration:none;color:inherit}
-a.crew:hover{border-color:var(--orange)}
+a.crew:hover{border-color:var(--accent)}
 @media (max-width:700px){.char-hero{grid-template-columns:1fr;padding:26px}.char-hero .av{width:96px;height:96px;font-size:2.4rem}}
 @media (max-width:560px){th,td{padding:8px 10px}table{font-size:.86rem}td code{white-space:normal;overflow-wrap:anywhere}.callout{padding:12px 14px;gap:10px}}
 @media (max-width:1200px){#tkTable th,#tkTable td{padding:9px 10px}#tkTable{font-size:.86rem}#tkTable .tk-sw{margin-inline-end:5px}#tkTable .copy{overflow-wrap:anywhere;text-align:start}}
@@ -420,7 +421,7 @@ a.crew:hover{border-color:var(--orange)}
 <!-- HOME -->
 <section class="page" data-page="home" data-title="Start here">
 
-<div aria-label="LVL HUB cover: the logo beside flat blocks of orange, Midnight, Power-up, Guild and XP Lime" class="cover" role="img">
+<div aria-label="LVL HUB cover: the logo beside flat blocks of Guild, yellow, ink and sky" class="cover" role="img">
 <div class="cv-main">
 <h1 class="sr-only">LVL HUB Design System</h1>
 <span class="eyebrow">Design system · v<span data-version="">0.4.19</span></span>
@@ -503,28 +504,45 @@ a.crew:hover{border-color:var(--orange)}
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/brand.md"><code>docs/brand.md</code></a></p>
 </section>
 <section class="page" data-page="logo" data-title="Logo" hidden>
-<div class="page-head"><span class="eyebrow">Foundations</span><h1>Logo</h1><p class="lead">LVL over HUB in custom rounded letters. Use the orange logo whenever the ground allows</p><div class="toc"><a href="#logo" data-jump="logo-versions">Versions</a><a href="#logo" data-jump="logo-clear-space-and-size">Clear space and size</a><a href="#logo" data-jump="logo-placement">Placement</a><a href="#logo" data-jump="logo-misuse">Misuse</a><a href="#logo" data-jump="logo-crown">Crown</a></div></div>
-<div class="logo-hero"><svg aria-label="LVL HUB logo in LVL Orange" role="img" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><span class="count">Primary logo · LVL Orange #F25C14 on surface-page</span></div>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Logo</h1><p class="lead">LVL over HUB in custom rounded letters, in Guild. A wide version for headers, the crown for anything small</p><div class="toc"><a href="#logo" data-jump="logo-versions">Versions</a><a href="#logo" data-jump="logo-clear-space-and-size">Clear space and size</a><a href="#logo" data-jump="logo-placement">Placement</a><a href="#logo" data-jump="logo-misuse">Misuse</a><a href="#logo" data-jump="logo-crown">Crown</a></div></div>
+<div class="logo-hero"><svg aria-label="LVL HUB logo in Guild" role="img" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><span class="count">Primary logo · Guild #4E41A6 on white (light Guild in dark mode)</span></div>
+
 <h2 id="logo-versions">Versions</h2>
 <div class="logo-boards">
-<div class="lb main" style="background:#FAF8F6;color:var(--orange)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--midnight)"><b>Main</b> · orange on paper or white</small></div>
-<div class="lb" style="background:var(--midnight);color:var(--orange)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:#D4D7E5">Orange on Midnight</small></div>
-<div class="lb" style="background:var(--orange);color:var(--white)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--midnight)">White on orange</small></div>
-<div class="lb" style="background:var(--guild);color:var(--white)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--white)">White on Guild or Power-up</small></div>
-<div class="lb" style="background:var(--white);color:var(--midnight)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:#646A80">Midnight, one-colour print</small></div>
-<div class="lb" style="background:var(--xp-lime);color:var(--midnight)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--midnight)">Midnight on XP Lime</small></div>
+<div class="lb main" style="background:var(--white);color:var(--guild)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--ink)"><b>Main</b> · Guild on white</small></div>
+<div class="lb" style="background:var(--guild);color:var(--white)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--white)">White on Guild</small></div>
+<div class="lb" style="background:var(--guild);color:var(--yellow)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--white)">Yellow on Guild · marketing</small></div>
+<div class="lb" style="background:var(--ink);color:var(--white)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--grey-200)">White or light Guild on ink</small></div>
+<div class="lb" style="background:var(--yellow);color:var(--ink)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--ink)">Ink or Guild on yellow</small></div>
+<div class="lb" style="background:var(--white);color:#000000"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><small style="color:var(--grey-700)">Black, one-colour print</small></div>
 </div>
+
+<div class="logo-boards">
+<div class="lb main" style="background:var(--white)"><img alt="Wide logo: crown and LVL HUB on one line, in Guild" src="assets/logo/lvlhub-wide-guild.svg" style="width:80%;height:auto"/><small style="color:var(--ink)"><b>Wide</b> · headers and banners</small></div>
+<div class="lb" style="background:var(--guild)"><img alt="App icon: yellow crown on a Guild tile" src="assets/logo/app-icon-180.png" style="width:96px;height:96px"/><small style="color:var(--white)">App icon · yellow crown</small></div>
+</div>
+
+<p>All files are in <code>assets/logo/</code>, in Guild, white, yellow, ink, light Guild, black and orange.</p>
 <div class="tbl-wrap"><table>
-<tr><th>File</th><th>Use on</th></tr>
-<tr><td><code>lvlhub-logo-orange.svg</code></td><td>White, paper, Midnight. <b>The main version</b></td></tr>
-<tr><td><code>lvlhub-logo-white.svg</code></td><td>Orange, Guild, Power-up</td></tr>
-<tr><td><code>lvlhub-logo-midnight.svg</code></td><td>White, paper, XP Lime; one-colour print</td></tr>
-<tr><td><code>lvlhub-logo-small-*.svg</code></td><td>Same shapes, lighter strokes, for 24–48 px</td></tr>
+<tr><th>File</th><th>Use</th></tr>
+<tr><td><code>lvlhub-logo-*.svg</code></td><td><b>Main, stacked.</b> Covers, slides, onboarding</td></tr>
+<tr><td><code>lvlhub-wide-*.svg</code></td><td>Wide, one line: website and app headers, email footers, banners</td></tr>
+<tr><td><code>lvlhub-crown-*.svg</code></td><td>Crown alone: anything under 24 px tall, favicon, stickers</td></tr>
+<tr><td><code>lvlhub-app-icon.svg</code> · <code>app-icon-1024.png</code> · <code>app-icon-180.png</code></td><td>App icon: yellow crown on a Guild tile</td></tr>
+<tr><td><code>lvlhub-avatar.svg</code> · <code>avatar-320.png</code></td><td>Instagram and profile pictures</td></tr>
+<tr><td><code>favicon-16.png</code> · <code>favicon-32.png</code> · <code>favicon-48.png</code></td><td>Browser tabs</td></tr>
 </table></div>
-<p>On photos, video or anything busy: put the logo in calm space. If contrast is unsure, place it on a solid brand panel (white logo on orange). Change the background, never the logo.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Ground</th><th>Logo colour</th></tr>
+<tr><td>White</td><td>Guild. Black for one-colour print</td></tr>
+<tr><td>Guild</td><td>White, or yellow in marketing</td></tr>
+<tr><td>Ink</td><td>White or light Guild</td></tr>
+<tr><td>Yellow</td><td>Ink or Guild</td></tr>
+</table></div>
+<p>Orange is kept in the files for one-off campaigns, never on Guild. On photos, video or anything busy: put the logo in calm space or on a solid Guild panel. Change the background, never the logo.</p>
 <h2 id="logo-clear-space-and-size">Clear space and size</h2>
 <div class="space-demo"><div class="sd-box"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><span class="sd-s t">2S</span><span class="sd-s l">2S</span></div></div>
-<ul><li>Keep <b>2S</b> clear on every side. S is the bar weight, about 10% of the logo's width. Never shrink it to fit.</li><li>Platform safe areas (captions, buttons, profile crops) are extra: keep the 2S inside them.</li></ul>
+<ul><li>Keep <b>2S</b> clear on every side. S is the bar weight, about 10% of the logo's width. Never shrink it to fit.</li><li>Under 24 px tall, use the crown instead of the logo.</li></ul>
 <div class="sizes">
 <div><svg style="width:120px" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><span>120 px · comfortable</span></div>
 <div><svg style="width:64px" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><span>64 px / 18 mm · smallest main logo</span></div>
@@ -534,93 +552,111 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="logo-placement">Placement</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Where</th><th>How</th></tr>
-<tr><td>Instagram profile, app icon</td><td>Crown on an orange tile, <code>radius-icon</code></td></tr>
-<tr><td>Post covers</td><td>Small orange logo in a bottom corner, the same corner across a series</td></tr>
+<tr><td>Instagram profile, app icon</td><td>Yellow crown on a Guild tile, <code>radius-icon</code></td></tr>
+<tr><td>Post covers</td><td>Small logo in a bottom corner, the same corner across a series</td></tr>
 <tr><td>Reels</td><td>No logo on screen while LVL HUB is being teased</td></tr>
 <tr><td>Title slides</td><td>Up to 50% of slide height</td></tr>
 <tr><td>Content slides</td><td>160–240 px wide, start-side corner, inside the 120 px margin</td></tr>
-<tr><td>App header</td><td>Orange, 32–40 px tall, start corner</td></tr>
+<tr><td>Website and app header</td><td>Wide logo, 28–40 px tall, start corner</td></tr>
 </table></div>
 <p>Start means right in Arabic, left in English. <b>Never mirror the logo or the crown</b>: only their position moves.</p>
 <h2 id="logo-misuse">Misuse</h2>
 <div class="misuse">
 <div><span class="mu"><svg style="transform:scaleX(1.45)" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't stretch</span></div>
 <div><span class="mu"><svg style="transform:rotate(-12deg)" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't rotate</span></div>
-<div><span class="mu"><svg style="color:transparent;stroke:var(--orange);stroke-width:10" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't outline</span></div>
-<div><span class="mu" style="background:var(--power-up)"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't use orange on Power-up</span></div>
+<div><span class="mu"><svg style="color:transparent;stroke:var(--guild);stroke-width:10" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't outline</span></div>
+<div><span class="mu" style="background:var(--guild)"><svg style="color:var(--orange)" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't use orange on Guild</span></div>
 <div><span class="mu"><svg style="filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></span><span>Don't add shadows or effects</span></div>
-<div><span class="mu" style="font-family:var(--f-display);font-weight:600;font-size:1.5rem;color:var(--orange)">LVL HUB</span><span>Don't retype it in a font</span></div>
+<div><span class="mu" style="font-family:var(--f-display);font-weight:600;font-size:1.5rem;color:var(--guild)">LVL HUB</span><span>Don't retype it in a font</span></div>
 </div>
 <h2 id="logo-crown">Crown</h2>
-<p>The crown is the only brand icon: app icon, favicon, avatar, stickers, slide accents.</p>
 <div class="logo-boards">
-<div class="lb crown" style="background:#FAF8F6;color:var(--orange)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--midnight)">Orange on paper</small></div>
-<div class="lb crown" style="background:var(--orange);color:var(--white)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--midnight)">White on orange · app icon</small></div>
-<div class="lb crown" style="background:var(--midnight);color:var(--orange)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:#D4D7E5">Orange on Midnight</small></div>
-<div class="lb crown" style="background:var(--guild);color:var(--xp-lime)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--white)">Lime on Guild</small></div>
+<div class="lb crown" style="background:var(--white);color:var(--guild)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--ink)">Guild on white · favicon</small></div>
+<div class="lb crown" style="background:var(--guild);color:var(--yellow)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--white)">Yellow on Guild · app icon, avatar</small></div>
+<div class="lb crown" style="background:var(--ink);color:var(--yellow)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--grey-200)">Yellow on ink</small></div>
+<div class="lb crown" style="background:var(--yellow);color:var(--ink)"><svg viewbox="0 0 379.99 309.99"><use href="#crown"></use></svg><small style="color:var(--ink)">Ink on yellow</small></div>
 </div>
-<div class="tbl-wrap"><table>
-<tr><th>Use the full logo</th><th>Use the crown</th></tr>
-<tr><td>First contact, onboarding, content covers</td><td>Profile picture, favicon, app icon, slide accents</td></tr>
-</table></div>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Use it alone, one per slide, 64–120 px tall as a section marker.</p></div><div class="dd dont"><h4>Don't</h4><p>Lock it to the logo, tilt, outline or stretch it, or use it as a bullet.</p></div></div>
+
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Use it alone, one per slide, 64–120 px tall as a section marker.</p></div><div class="dd dont"><h4>Don't</h4><p>Lock it to the stacked logo, tilt, outline or stretch it, or use it as a bullet.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/logo.md"><code>docs/logo.md</code></a></p>
 </section>
 <section class="page" data-page="color" data-title="Colour" hidden>
-<div class="page-head"><span class="eyebrow">Foundations</span><h1>Colour</h1><p class="lead">Orange leads, Midnight supports, and three accents mark moments</p><div class="toc"><a href="#color" data-jump="color-palette">Palette</a><a href="#color" data-jump="color-how-much-of-each">How much of each</a><a href="#color" data-jump="color-pairings">Pairings</a><a href="#color" data-jump="color-tokens-for-screens">Tokens for screens</a><a href="#color" data-jump="color-do-and-don-t">Do and don't</a></div></div>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Colour</h1><p class="lead">Guild leads, yellow sparks, sky supports, orange is a hint. Matched to Shams</p><div class="toc"><a href="#color" data-jump="color-palette">Palette</a><a href="#color" data-jump="color-shades">Shades</a><a href="#color" data-jump="color-light-to-dark-levels">Light to dark levels</a><a href="#color" data-jump="color-how-much-of-each">How much of each</a><a href="#color" data-jump="color-pairings">Pairings</a><a href="#color" data-jump="color-tokens-for-screens">Tokens for screens</a><a href="#color" data-jump="color-do-and-don-t">Do and don't</a></div></div>
 <h2 id="color-palette">Palette</h2>
 <div class="swatches" id="brandSwatches"></div>
 <div class="tbl-wrap"><table>
 <tr><th>Colour</th><th>Job</th></tr>
-<tr><td><code>orange</code></td><td>Logo, main actions, title slides</td></tr>
-<tr><td><code>midnight</code></td><td>Text on light, dark grounds, button labels</td></tr>
-<tr><td><code>power-up</code></td><td>Community and events</td></tr>
-<tr><td><code>guild</code></td><td>Calm depth; ground for lime or white</td></tr>
-<tr><td><code>xp-lime</code></td><td>Real progress only</td></tr>
+<tr><td><code>guild</code></td><td>The main colour: logo, main buttons, links, bold blocks</td></tr>
+<tr><td><code>yellow</code></td><td>The spark: highlights, done, real progress, the crown on Guild</td></tr>
+<tr><td><code>sky</code></td><td>Support: info, illustrations, Shams</td></tr>
+<tr><td><code>orange</code></td><td>A hint only: small marks, underlines, warnings</td></tr>
+<tr><td><code>ink</code></td><td>Text on light grounds, dark slides</td></tr>
+<tr><td><code>white</code></td><td>Page background</td></tr>
 </table></div>
-<h2 id="color-how-much-of-each">How much of each</h2>
-<div aria-label="Orange 40%, Midnight 25%, white 15%, Power-up 8%, Guild 7%, XP Lime 5%" class="share" role="img">
-<div style="width:40%;background:var(--orange)"></div><div style="width:25%;background:var(--midnight)"></div><div style="width:15%;background:#FAF8F6;border:1px solid var(--line)"></div><div style="width:8%;background:var(--power-up)"></div><div style="width:7%;background:var(--guild)"></div><div style="width:5%;background:var(--xp-lime)"></div>
+<h2 id="color-shades">Shades</h2>
+<p>Every colour has shades from 50 (lightest) to 900 (darkest). The same number means the same brightness in every family, so <code>guild-100</code> and <code>sky-100</code> sit together calmly. The brand colour itself is outlined.</p>
+<div role="img" aria-label="Shade families 50 to 900 for Guild, yellow, sky, orange and grey; the brand colour of each is outlined" style="display:flex;flex-direction:column;gap:8px;margin:1rem 0">
+<div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;font-family:var(--f-mono);font-size:.7rem;color:var(--text-muted)"><span></span><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span></div>
+<div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;align-items:center"><code style="font-size:.78rem">guild</code><span title="guild-50" style="display:block;height:36px;border-radius:8px;background:var(--guild-50);"></span><span title="guild-100" style="display:block;height:36px;border-radius:8px;background:var(--guild-100);"></span><span title="guild-200" style="display:block;height:36px;border-radius:8px;background:var(--guild-200);"></span><span title="guild-300" style="display:block;height:36px;border-radius:8px;background:var(--guild-300);"></span><span title="guild-400" style="display:block;height:36px;border-radius:8px;background:var(--guild-400);"></span><span title="guild-500" style="display:block;height:36px;border-radius:8px;background:var(--guild-500);"></span><span title="guild-600" style="display:block;height:36px;border-radius:8px;background:var(--guild-600);"></span><span title="guild-700" style="display:block;height:36px;border-radius:8px;background:var(--guild-700);outline:3px solid var(--text-primary);outline-offset:2px"></span><span title="guild-800" style="display:block;height:36px;border-radius:8px;background:var(--guild-800);"></span><span title="guild-900" style="display:block;height:36px;border-radius:8px;background:var(--guild-900);"></span></div>
+<div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;align-items:center"><code style="font-size:.78rem">yellow</code><span title="yellow-50" style="display:block;height:36px;border-radius:8px;background:var(--yellow-50);"></span><span title="yellow-100" style="display:block;height:36px;border-radius:8px;background:var(--yellow-100);"></span><span title="yellow-200" style="display:block;height:36px;border-radius:8px;background:var(--yellow-200);outline:3px solid var(--text-primary);outline-offset:2px"></span><span title="yellow-300" style="display:block;height:36px;border-radius:8px;background:var(--yellow-300);"></span><span title="yellow-400" style="display:block;height:36px;border-radius:8px;background:var(--yellow-400);"></span><span title="yellow-500" style="display:block;height:36px;border-radius:8px;background:var(--yellow-500);"></span><span title="yellow-600" style="display:block;height:36px;border-radius:8px;background:var(--yellow-600);"></span><span title="yellow-700" style="display:block;height:36px;border-radius:8px;background:var(--yellow-700);"></span><span title="yellow-800" style="display:block;height:36px;border-radius:8px;background:var(--yellow-800);"></span><span title="yellow-900" style="display:block;height:36px;border-radius:8px;background:var(--yellow-900);"></span></div>
+<div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;align-items:center"><code style="font-size:.78rem">sky</code><span title="sky-50" style="display:block;height:36px;border-radius:8px;background:var(--sky-50);"></span><span title="sky-100" style="display:block;height:36px;border-radius:8px;background:var(--sky-100);"></span><span title="sky-200" style="display:block;height:36px;border-radius:8px;background:var(--sky-200);"></span><span title="sky-300" style="display:block;height:36px;border-radius:8px;background:var(--sky-300);outline:3px solid var(--text-primary);outline-offset:2px"></span><span title="sky-400" style="display:block;height:36px;border-radius:8px;background:var(--sky-400);"></span><span title="sky-500" style="display:block;height:36px;border-radius:8px;background:var(--sky-500);"></span><span title="sky-600" style="display:block;height:36px;border-radius:8px;background:var(--sky-600);"></span><span title="sky-700" style="display:block;height:36px;border-radius:8px;background:var(--sky-700);"></span><span title="sky-800" style="display:block;height:36px;border-radius:8px;background:var(--sky-800);"></span><span title="sky-900" style="display:block;height:36px;border-radius:8px;background:var(--sky-900);"></span></div>
+<div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;align-items:center"><code style="font-size:.78rem">orange</code><span title="orange-50" style="display:block;height:36px;border-radius:8px;background:var(--orange-50);"></span><span title="orange-100" style="display:block;height:36px;border-radius:8px;background:var(--orange-100);"></span><span title="orange-200" style="display:block;height:36px;border-radius:8px;background:var(--orange-200);"></span><span title="orange-300" style="display:block;height:36px;border-radius:8px;background:var(--orange-300);"></span><span title="orange-400" style="display:block;height:36px;border-radius:8px;background:var(--orange-400);"></span><span title="orange-500" style="display:block;height:36px;border-radius:8px;background:var(--orange-500);outline:3px solid var(--text-primary);outline-offset:2px"></span><span title="orange-600" style="display:block;height:36px;border-radius:8px;background:var(--orange-600);"></span><span title="orange-700" style="display:block;height:36px;border-radius:8px;background:var(--orange-700);"></span><span title="orange-800" style="display:block;height:36px;border-radius:8px;background:var(--orange-800);"></span><span title="orange-900" style="display:block;height:36px;border-radius:8px;background:var(--orange-900);"></span></div>
+<div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;align-items:center"><code style="font-size:.78rem">grey</code><span title="grey-50" style="display:block;height:36px;border-radius:8px;background:var(--grey-50);"></span><span title="grey-100" style="display:block;height:36px;border-radius:8px;background:var(--grey-100);"></span><span title="grey-200" style="display:block;height:36px;border-radius:8px;background:var(--grey-200);"></span><span title="grey-300" style="display:block;height:36px;border-radius:8px;background:var(--grey-300);"></span><span title="grey-400" style="display:block;height:36px;border-radius:8px;background:var(--grey-400);"></span><span title="grey-500" style="display:block;height:36px;border-radius:8px;background:var(--grey-500);"></span><span title="grey-600" style="display:block;height:36px;border-radius:8px;background:var(--grey-600);"></span><span title="grey-700" style="display:block;height:36px;border-radius:8px;background:var(--grey-700);"></span><span title="grey-800" style="display:block;height:36px;border-radius:8px;background:var(--grey-800);"></span><span title="grey-900" style="display:block;height:36px;border-radius:8px;background:var(--grey-900);outline:3px solid var(--text-primary);outline-offset:2px"></span></div>
 </div>
-<p>A guide for covers and campaign posts, not for every screen. In the product: neutral surfaces, orange only for main actions.</p>
+
+<ul><li>50–200: backgrounds and tints. 300: accents on dark grounds. 600–900: text, fills and hover.</li><li>Yellow and sky are never text on white. Orange is never a big fill.</li></ul>
+<h2 id="color-light-to-dark-levels">Light to dark levels</h2>
+<div role="img" aria-label="Five light-to-dark levels: Airy, Soft and Balanced for website and app; Rich and Night for marketing" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:1rem 0"><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--white);border:1px solid var(--line);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--ink)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--guild);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>1 · Airy</b><br><span style="color:var(--text-muted)">Website and app</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--guild-50);border:1px solid var(--line);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--ink)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--guild);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>2 · Soft</b><br><span style="color:var(--text-muted)">Website and app</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:linear-gradient(90deg,var(--guild) 0 38%,var(--white) 38%);border:1px solid var(--line);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--ink)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--yellow);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>3 · Balanced</b><br><span style="color:var(--text-muted)">Website and app</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--guild);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--white)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--yellow);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>4 · Rich</b><br><span style="color:var(--text-muted)">Marketing</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--ink);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--white)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--guild-300);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>5 · Night</b><br><span style="color:var(--text-muted)">Marketing</span></figcaption></figure></div>
+
+<ul><li><b>Website and app:</b> levels 1 Airy, 2 Soft and 3 Balanced only.</li><li><b>Marketing</b> (posts, stories, reels covers, events): levels 4 Rich and 5 Night too.</li></ul>
+<h2 id="color-how-much-of-each">How much of each</h2>
+<div aria-label="White 60%, Guild 25%, ink 7%, yellow 4%, sky 3%, orange 1%" class="share" role="img">
+<div style="width:60%;background:var(--white);border:1px solid var(--line)"></div><div style="width:25%;background:var(--guild)"></div><div style="width:7%;background:var(--ink)"></div><div style="width:4%;background:var(--yellow)"></div><div style="width:3%;background:var(--sky)"></div><div style="width:1%;background:var(--orange)"></div>
+</div>
+
 <h2 id="color-pairings">Pairings</h2>
 <div class="pairs">
-<div class="pair" style="background:var(--orange);color:var(--white)">Aa<small>White on orange · 3.3:1 · 24px+</small></div>
-<div class="pair" style="background:var(--midnight);color:var(--orange)">Aa<small>Orange on Midnight · 4.7:1</small></div>
-<div class="pair" style="background:var(--midnight);color:var(--white)">Aa<small>White on Midnight · 15.7:1</small></div>
-<div class="pair" style="background:var(--power-up);color:var(--white)">Aa<small>White on Power-up · 4.25:1 · 24px+</small></div>
-<div class="pair" style="background:var(--guild);color:var(--white)">Aa<small>White on Guild · 8.0:1</small></div>
-<div class="pair" style="background:var(--guild);color:var(--xp-lime)">Aa<small>Lime on Guild · 5.1:1</small></div>
-<div class="pair" style="background:var(--xp-lime);color:var(--midnight)">Aa<small>Midnight on lime · 10:1</small></div>
-<div class="pair" style="background:var(--orange);color:var(--midnight)">Aa<small>Midnight on orange · 4.7:1 · buttons</small></div>
+<div class="pair" style="background:var(--guild);color:var(--white)">Aa<small>White on Guild · 8.0:1 · buttons</small></div>
+<div class="pair" style="background:var(--guild);color:var(--yellow)">Aa<small>Yellow on Guild · 5.5:1</small></div>
+<div class="pair" style="background:var(--yellow);color:var(--ink)">Aa<small>Ink on yellow · 12.6:1 · done, progress</small></div>
+<div class="pair" style="background:var(--sky);color:var(--ink)">Aa<small>Ink on sky · 9.5:1</small></div>
+<div class="pair" style="background:var(--white);color:var(--ink)">Aa<small>Ink on white · 18.2:1</small></div>
+<div class="pair" style="background:var(--white);color:var(--guild)">Aa<small>Guild on white · 8.0:1 · links</small></div>
+<div class="pair" style="background:var(--ink);color:var(--yellow)">Aa<small>Yellow on ink · 12.6:1</small></div>
+<div class="pair" style="background:var(--ink);color:var(--guild-300)">Aa<small>Light Guild on ink · 9.9:1 · dark mode</small></div>
 </div>
+
 <p><b>Never:</b></p>
 <div class="pairs">
-<div class="pair bad" style="background:var(--power-up);color:var(--orange)">Aa<small style="color:var(--white)">Orange on Power-up · 1.3:1</small></div>
-<div class="pair bad" style="background:var(--xp-lime);color:var(--orange)">Aa<small style="color:var(--midnight)">Orange on lime · 2.1:1</small></div>
-<div class="pair bad" style="background:var(--xp-lime);color:var(--white)">Aa<small style="color:var(--midnight)">White on lime · 1.6:1</small></div>
-<div class="pair bad" style="background:var(--guild);color:var(--midnight)">Aa<small style="color:var(--white)">Midnight on Guild · 2.0:1</small></div>
+<div class="pair bad" style="background:var(--guild);color:var(--orange)">Aa<small style="color:var(--white)">Orange on Guild · 2.4:1</small></div>
+<div class="pair bad" style="background:var(--white);color:var(--yellow)">Aa<small style="color:var(--ink)">Yellow on white · 1.4:1</small></div>
+<div class="pair bad" style="background:var(--white);color:var(--sky)">Aa<small style="color:var(--ink)">Sky on white · 1.9:1</small></div>
+<div class="pair bad" style="background:var(--sky);color:var(--white)">Aa<small style="color:var(--ink)">White on sky · 1.9:1</small></div>
 </div>
-<ul><li>White on orange or Power-up only at 24 px and up. For small orange text on light grounds use <code>orange-text</code>.</li><li>At most two accents per screen or slide, never all three.</li><li>No gradients, shadows or glows.</li></ul>
+
+<ul><li>At most two accents per screen or slide. No gradients, shadows or glows.</li></ul>
 <h2 id="color-tokens-for-screens">Tokens for screens</h2>
 <p>Use these in components, never the brand colours directly. They switch for dark mode by themselves.</p>
 <div class="tbl-wrap"><table>
 <tr><th>Token</th><th>Use</th></tr>
-<tr><td><code>surface-page</code> · <code>surface-card</code> · <code>surface-sunk</code></td><td>Page, cards, disabled and hover fills</td></tr>
+<tr><td><code>surface-page</code> · <code>surface-card</code> · <code>surface-sunk</code></td><td>Page (white), cards, disabled and hover fills</td></tr>
 <tr><td><code>text-primary</code> · <code>text-body</code> · <code>text-muted</code></td><td>Headlines, body, captions</td></tr>
-<tr><td><code>line</code></td><td>Card borders and hairlines</td></tr>
-<tr><td><code>accent</code> · <code>on-accent</code></td><td>Main action and its label (Midnight)</td></tr>
-<tr><td><code>orange-hover</code> · <code>orange-pressed</code></td><td>Main button states</td></tr>
-<tr><td><code>focus-ring</code></td><td>Keyboard focus: Guild on light, XP Lime on dark</td></tr>
-<tr><td><code>critical</code> · <code>critical-text</code> · <code>on-critical</code></td><td>Errors and Danger</td></tr>
-<tr><td><code>tint-orange</code> · <code>tint-guild</code> · <code>tint-lime</code> · <code>tint-critical</code> · <code>tint-power</code></td><td>Alert and highlight backgrounds</td></tr>
+<tr><td><code>line</code> · <code>line-input</code></td><td>Card borders; form field borders (3:1 or more)</td></tr>
+<tr><td><code>accent</code> · <code>on-accent</code> · <code>accent-hover</code> · <code>accent-pressed</code></td><td>Main action: Guild with white label</td></tr>
+<tr><td><code>accent-text</code> · <code>tint-accent</code></td><td>Links; selected rows</td></tr>
+<tr><td><code>spark</code> · <code>on-spark</code> · <code>tint-spark</code></td><td>Done buttons, real progress, level-ups</td></tr>
+<tr><td><code>focus-ring</code></td><td>Keyboard focus: Guild, light Guild in dark</td></tr>
+<tr><td><code>critical</code> · <code>critical-text</code> · <code>on-critical</code> · <code>tint-critical</code></td><td>Errors: raspberry, clearly apart from orange</td></tr>
+<tr><td><code>warning-text</code> · <code>tint-warning</code></td><td>Warnings: orange family</td></tr>
+<tr><td><code>info-text</code> · <code>tint-info</code></td><td>Information: sky family</td></tr>
+<tr><td><code>success</code> · <code>tint-success</code></td><td>Saved and done states</td></tr>
 <tr><td><code>scrim</code></td><td>Behind dialogs</td></tr>
 </table></div>
-<p>Values for both themes are in <a href="#tokens">Tokens</a>.</p>
+<p>Old v0.6 names (<code>midnight</code>, <code>xp-lime</code>, <code>power-up</code>, <code>orange-hover</code> and the old tints) still work but are Deprecated: see <a href="#how-we-work">How we work</a>.</p>
 <pre>/* Do */   .card { background: var(--surface-card); color: var(--text-primary); }
-/* Don't */ .card { background: #FFFFFF; color: #182240; }</pre>
+/* Don't */ .card { background: #FFFFFF; color: #14122C; }</pre>
 <h2 id="color-do-and-don-t">Do and don't</h2>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Pair every status colour with a word or an icon. Check contrast from the real token values in both themes.</p></div><div class="dd dont"><h4>Don't</h4><p>Change a colour quietly to make a pairing pass. Don't let brand accents stand in for error or success.</p></div></div>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Pair every status colour with a word or an icon. Check contrast from the real token values in both themes.</p></div><div class="dd dont"><h4>Don't</h4><p>Use yellow for time spent in the app. Don't let brand accents stand in for error or success.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/colour.md"><code>docs/colour.md</code></a></p>
 </section>
 <section class="page" data-page="typography" data-title="Typography" hidden>
@@ -719,7 +755,7 @@ a.crew:hover{border-color:var(--orange)}
 <tr><th>Part</th><th>Spec (1080×1920)</th></tr>
 <tr><td>Title</td><td>Rubik 800, 90 px, white, fixed at the top</td></tr>
 <tr><td>Subtitle</td><td>Rubik 500, 54 px, under the title</td></tr>
-<tr><td>Legibility</td><td>Soft Midnight text shadow, no box behind the text</td></tr>
+<tr><td>Legibility</td><td>Soft ink text shadow, no box behind the text</td></tr>
 <tr><td>Colour</td><td>White text only; natural footage colour</td></tr>
 </table></div>
 <p class="count">The text shadow is the only shadow in the brand, allowed because text sits on moving video</p></div>
@@ -728,7 +764,7 @@ a.crew:hover{border-color:var(--orange)}
 <tr><th>Part</th><th>Spec (1080×1920)</th></tr>
 <tr><td>Title</td><td>Rubik 800, 90 px, white, fixed at the top</td></tr>
 <tr><td>Subtitle</td><td>Rubik 500, 54 px, under the title</td></tr>
-<tr><td>Legibility</td><td>Soft Midnight text shadow, no box. The only shadow in the brand</td></tr>
+<tr><td>Legibility</td><td>Soft ink text shadow, no box. The only shadow in the brand</td></tr>
 </table></div>
 <p>Check every frame on bright and dark footage, and keep text clear of captions and buttons in the platform's preview.</p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/arabic.md"><code>docs/arabic.md</code></a></p>
@@ -797,8 +833,8 @@ a.crew:hover{border-color:var(--orange)}
 <symbol id="kPath" viewbox="0 0 100 100"><path d="M10 16h52a17 17 0 0 1 0 34H38a17 17 0 0 0 0 34h52" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="12"></path></symbol>
 <symbol id="kPills" viewbox="0 0 100 100"><rect fill="currentColor" height="18" rx="9" width="84" x="8" y="22"></rect><rect fill="currentColor" height="18" rx="9" width="58" x="8" y="48"></rect><rect fill="currentColor" height="18" rx="9" width="32" x="8" y="74"></rect></symbol>
 </defs></svg>
-<div class="bs-kit"><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kStepO"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kStep"></use></svg></div><b>Level step</b><span>Progress</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kCrown"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kCrownS"></use></svg></div><b>Crown peak</b><span>Achievement</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kArch"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kArchS"></use></svg></div><b>Arch</b><span>Support</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kQuarterO"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kQuarter"></use></svg></div><b>Quarter</b><span>Turning point</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kRing"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kRingS"></use></svg></div><b>XP ring</b><span>Rewards</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kBar"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kPills"></use></svg></div><b>Bar · pill stack</b><span>Foundation, lists</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kBridge"></use></svg></div><b>Bridge</b><span>Connection</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kChev"></use></svg></div><b>Next step</b><span>Moving up</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--power-up)" width="40"><use href="#kDots"></use></svg></div><b>Crew dots</b><span>Community</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--orange)" width="40"><use href="#kSun"></use></svg></div><b>Rise</b><span>New start</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kPath"></use></svg></div><b>Path</b><span>Journey</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kSpark"></use></svg></div><b>Spark</b><span>Level up</span></div></div>
-<div class="bs-grid bs-use"><figure class="bs-tile"><svg aria-label="Orange social cover with a Midnight level step, white arch and an Arabic headline" role="img" viewbox="0 0 240 240"><rect fill="var(--orange)" height="240" width="240"></rect><use height="110" href="#kStep" style="color:var(--midnight)" width="110" x="130" y="130"></use><use height="72" href="#kArch" style="color:var(--white)" width="72" x="168" y="-12"></use><text direction="rtl" fill="var(--midnight)" font-family="Rubik, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="220" y="112">أول راتب؟</text><text direction="rtl" fill="var(--midnight)" font-family="Rubik, sans-serif" font-size="15" text-anchor="start" x="220" y="140">تعال نحكيلك كيف تقسّمه</text></svg><figcaption>Social cover · step and arch</figcaption></figure><figure class="bs-tile"><svg aria-label="Midnight section slide with an orange quarter, Power-up crown peak and white title" role="img" viewbox="0 0 240 240"><rect fill="var(--midnight)" height="240" width="240"></rect><use height="110" href="#kQuarter" style="color:var(--orange)" width="110" x="0" y="130"></use><use height="70" href="#kCrown" style="color:var(--power-up)" width="70" x="146" y="22"></use><text fill="var(--xp-lime)" font-family="DM Mono, monospace" font-size="11" letter-spacing="1.2" x="24" y="58">MONEY · 04</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="96">Money</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="126">basics</text></svg><figcaption>Section slide · quarter and crown peak</figcaption></figure><figure class="bs-tile"><svg aria-label="App banner with an XP ring at three of five, Guild bars and an XP Lime step" role="img" viewbox="0 0 240 240"><rect fill="#FAF8F6" height="240" width="240"></rect><rect fill="var(--white)" height="208" rx="20" stroke="#E6E3EA" width="208" x="16" y="16"></rect><use height="64" href="#kStep" style="color:var(--xp-lime)" width="64" x="160" y="160"></use><circle cx="70" cy="86" fill="none" r="30" stroke="#ECEAF7" stroke-width="12"></circle><path d="M70 56a30 30 0 0 1 24 48" fill="none" stroke="var(--orange)" stroke-linecap="round" stroke-width="12"></path><text fill="var(--midnight)" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" text-anchor="middle" x="70" y="92">3/5</text><text fill="var(--midnight)" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" x="36" y="148">3 of 5 steps done</text><rect fill="var(--guild)" height="10" rx="5" width="96" x="36" y="162"></rect><rect fill="var(--guild)" fill-opacity=".35" height="10" rx="5" width="60" x="36" y="180"></rect></svg><figcaption>App banner · ring, bars and step</figcaption></figure><figure class="bs-tile"><svg aria-label="Midnight pattern tile of small brand shapes" role="img" viewbox="0 0 160 160"><rect fill="var(--midnight)" height="160" width="160"></rect><use height="36" href="#kCrown" style="color:var(--orange)" width="36" x="8" y="8"></use><use height="28" href="#kDots" style="color:var(--white)" width="36" x="62" y="12"></use><use height="36" href="#kRing" style="color:var(--xp-lime)" width="36" x="116" y="8"></use><use height="36" href="#kStep" style="color:var(--white)" width="36" x="8" y="62"></use><use height="36" href="#kSpark" style="color:var(--orange)" width="36" x="62" y="62"></use><use height="36" href="#kArch" style="color:var(--white)" width="36" x="116" y="62"></use><use height="36" href="#kChev" style="color:var(--xp-lime)" width="36" x="8" y="116"></use><use height="36" href="#kSun" style="color:var(--orange)" width="36" x="62" y="116"></use><use height="36" href="#kBridge" style="color:var(--white)" width="36" x="116" y="116"></use></svg><figcaption>Pattern · stickers and merch</figcaption></figure><figure class="bs-tile"><svg aria-label="Power-up event banner with a Midnight bridge and white title" role="img" viewbox="0 0 160 160"><rect fill="var(--power-up)" height="160" width="160"></rect><use height="104" href="#kBridge" style="color:var(--midnight)" width="104" x="56" y="92"></use><text fill="var(--white)" font-family="DM Mono, monospace" font-size="9" letter-spacing="1" x="14" y="34">MEETUP · RAMALLAH</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="64">Ask a</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="90">graduate</text></svg><figcaption>Event · bridge on Power-up</figcaption></figure><figure class="bs-tile bs-tall"><div class="bs-frame"><svg aria-label="Guild story with an XP Lime path and white Arabic headline" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 120 213"><rect fill="var(--guild)" height="213" width="120"></rect><use height="100" href="#kPath" style="color:var(--xp-lime)" width="100" x="10" y="110"></use><use height="22" href="#kSpark" style="color:var(--white)" width="22" x="88" y="14"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="108" y="68">خطوتك الجاية</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="10" text-anchor="start" x="108" y="88">من ناس مرّوا فيها</text></svg></div><figcaption>Story 9:16 · path on Guild</figcaption></figure><figure class="bs-tile"><svg aria-label="XP Lime stat card with a Midnight number and Guild ring" role="img" viewbox="0 0 160 160"><rect fill="var(--xp-lime)" height="160" width="160"></rect><use height="90" href="#kRing" style="color:var(--guild)" width="90" x="86" y="-16"></use><text fill="var(--midnight)" font-family="Fredoka, sans-serif" font-size="46" font-weight="600" x="16" y="98">72%</text><text fill="var(--midnight)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="124">saved from their</text><text fill="var(--midnight)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="140">first payslip</text></svg><figcaption>Stat card · ring on XP Lime, sample figure</figcaption></figure></div>
+<div class="bs-kit"><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kStepO"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kStep"></use></svg></div><b>Level step</b><span>Progress</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kCrown"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kCrownS"></use></svg></div><b>Crown peak</b><span>Achievement</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kArch"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kArchS"></use></svg></div><b>Arch</b><span>Support</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kQuarterO"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kQuarter"></use></svg></div><b>Quarter</b><span>Turning point</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kRing"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kRingS"></use></svg></div><b>XP ring</b><span>Rewards</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kBar"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kPills"></use></svg></div><b>Bar · pill stack</b><span>Foundation, lists</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kBridge"></use></svg></div><b>Bridge</b><span>Connection</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kChev"></use></svg></div><b>Next step</b><span>Moving up</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--sky-600)" width="40"><use href="#kDots"></use></svg></div><b>Crew dots</b><span>Community</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kSun"></use></svg></div><b>Rise</b><span>New start</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kPath"></use></svg></div><b>Path</b><span>Journey</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kSpark"></use></svg></div><b>Spark</b><span>Level up</span></div></div>
+<div class="bs-grid bs-use"><figure class="bs-tile"><svg aria-label="Guild social cover with a yellow level step, white arch and an Arabic headline" role="img" viewbox="0 0 240 240"><rect fill="var(--guild)" height="240" width="240"></rect><use height="110" href="#kStep" style="color:var(--yellow)" width="110" x="130" y="130"></use><use height="72" href="#kArch" style="color:var(--white)" width="72" x="168" y="-12"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="220" y="112">أول راتب؟</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="15" text-anchor="start" x="220" y="140">تعال نحكيلك كيف تقسّمه</text></svg><figcaption>Social cover · step and arch</figcaption></figure><figure class="bs-tile"><svg aria-label="Ink section slide with a Guild quarter, yellow crown peak and white title" role="img" viewbox="0 0 240 240"><rect fill="var(--ink)" height="240" width="240"></rect><use height="110" href="#kQuarter" style="color:var(--guild)" width="110" x="0" y="130"></use><use height="70" href="#kCrown" style="color:var(--yellow)" width="70" x="146" y="22"></use><text fill="var(--sky)" font-family="DM Mono, monospace" font-size="11" letter-spacing="1.2" x="24" y="58">MONEY · 04</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="96">Money</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="126">basics</text></svg><figcaption>Section slide · quarter and crown peak</figcaption></figure><figure class="bs-tile"><svg aria-label="App banner with an progress ring at three of five, Guild bars and a yellow step" role="img" viewbox="0 0 240 240"><rect fill="#FFFFFF" height="240" width="240"></rect><rect fill="var(--white)" height="208" rx="20" stroke="#D6D7DF" width="208" x="16" y="16"></rect><use height="64" href="#kStep" style="color:var(--yellow)" width="64" x="160" y="160"></use><circle cx="70" cy="86" fill="none" r="30" stroke="#E8E9FF" stroke-width="12"></circle><path d="M70 56a30 30 0 0 1 24 48" fill="none" stroke="var(--guild)" stroke-linecap="round" stroke-width="12"></path><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" text-anchor="middle" x="70" y="92">3/5</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" x="36" y="148">3 of 5 steps done</text><rect fill="var(--guild)" height="10" rx="5" width="96" x="36" y="162"></rect><rect fill="var(--guild)" fill-opacity=".35" height="10" rx="5" width="60" x="36" y="180"></rect></svg><figcaption>App banner · ring, bars and step</figcaption></figure><figure class="bs-tile"><svg aria-label="Ink pattern tile of small brand shapes" role="img" viewbox="0 0 160 160"><rect fill="var(--ink)" height="160" width="160"></rect><use height="36" href="#kCrown" style="color:var(--yellow)" width="36" x="8" y="8"></use><use height="28" href="#kDots" style="color:var(--white)" width="36" x="62" y="12"></use><use height="36" href="#kRing" style="color:var(--sky)" width="36" x="116" y="8"></use><use height="36" href="#kStep" style="color:var(--white)" width="36" x="8" y="62"></use><use height="36" href="#kSpark" style="color:var(--orange)" width="36" x="62" y="62"></use><use height="36" href="#kArch" style="color:var(--white)" width="36" x="116" y="62"></use><use height="36" href="#kChev" style="color:var(--yellow)" width="36" x="8" y="116"></use><use height="36" href="#kSun" style="color:var(--yellow)" width="36" x="62" y="116"></use><use height="36" href="#kBridge" style="color:var(--white)" width="36" x="116" y="116"></use></svg><figcaption>Pattern · stickers and merch</figcaption></figure><figure class="bs-tile"><svg aria-label="Sky event banner with a Guild bridge and ink title" role="img" viewbox="0 0 160 160"><rect fill="var(--sky)" height="160" width="160"></rect><use height="104" href="#kBridge" style="color:var(--guild)" width="104" x="56" y="92"></use><text fill="var(--ink)" font-family="DM Mono, monospace" font-size="9" letter-spacing="1" x="14" y="34">MEETUP · RAMALLAH</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="64">Ask a</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="90">graduate</text></svg><figcaption>Event · bridge on sky</figcaption></figure><figure class="bs-tile bs-tall"><div class="bs-frame"><svg aria-label="Guild story with a yellow path and white Arabic headline" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 120 213"><rect fill="var(--guild)" height="213" width="120"></rect><use height="100" href="#kPath" style="color:var(--yellow)" width="100" x="10" y="110"></use><use height="22" href="#kSpark" style="color:var(--white)" width="22" x="88" y="14"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="108" y="68">خطوتك الجاية</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="10" text-anchor="start" x="108" y="88">من ناس مرّوا فيها</text></svg></div><figcaption>Story 9:16 · path on Guild</figcaption></figure><figure class="bs-tile"><svg aria-label="Yellow stat card with an ink number and Guild ring" role="img" viewbox="0 0 160 160"><rect fill="var(--yellow)" height="160" width="160"></rect><use height="90" href="#kRing" style="color:var(--guild)" width="90" x="86" y="-16"></use><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="46" font-weight="600" x="16" y="98">72%</text><text fill="var(--ink)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="124">saved from their</text><text fill="var(--ink)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="140">first payslip</text></svg><figcaption>Stat card · ring on yellow, sample figure</figcaption></figure></div>
 <div class="dodont"><div class="dd do"><h4>Do</h4><p>One large shape plus one or two small ones, behind the content, bleeding off the edge. Use on covers, slides, stories, empty states.</p></div><div class="dd dont"><h4>Don't</h4><p>Put a shape behind text, draw new ones, stretch or tilt them, use them as icons, or add them to reading screens and forms. Never mirror them.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/layout.md"><code>docs/layout.md</code></a></p>
 </section>
@@ -816,7 +852,7 @@ a.crew:hover{border-color:var(--orange)}
 <tr><td>Product (Proposed)</td><td>Tips, onboarding, empty states</td></tr>
 <tr><td>Sensitive topics</td><td>Sparingly, only when it genuinely helps</td></tr>
 </table></div>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Let one character lead a post. Keep each personality the same everywhere. Place them on Midnight, Guild or <code>surface-page</code>.</p></div><div class="dd dont"><h4>Don't</h4><p>Add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.</p></div></div>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Let one character lead a post. Keep each personality the same everywhere. Place them on white, Guild or ink.</p></div><div class="dd dont"><h4>Don't</h4><p>Add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/crew.md"><code>docs/crew.md</code></a></p>
 </section>
 <section class="page" data-page="components" data-title="Components" hidden>
@@ -849,7 +885,7 @@ a.crew:hover{border-color:var(--orange)}
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/components.md"><code>docs/components.md</code></a></p>
 </section>
 <section class="page" data-page="slides" data-title="Slide layouts" hidden>
-<div class="page-head"><span class="eyebrow">Components</span><h1>Slide layouts</h1><div class="meta-row"><span class="status st-stable">Stable</span></div><p class="lead">Seven layouts on a 1920×1080 canvas. Open on orange, one coloured section per chapter, close on orange</p><div class="toc"><a href="#slides" data-jump="slides-which-layout">Which layout</a><a href="#slides" data-jump="slides-rules">Rules</a></div></div>
+<div class="page-head"><span class="eyebrow">Components</span><h1>Slide layouts</h1><div class="meta-row"><span class="status st-stable">Stable</span></div><p class="lead">Seven layouts on a 1920×1080 canvas. Open on Guild, one coloured section per chapter, close on Guild</p><div class="toc"><a href="#slides" data-jump="slides-which-layout">Which layout</a><a href="#slides" data-jump="slides-rules">Rules</a></div></div>
 <div class="slides" id="slideGrid"></div>
 <h2 id="slides-which-layout">Which layout</h2>
 <div class="tbl-wrap"><table>
@@ -863,8 +899,8 @@ a.crew:hover{border-color:var(--orange)}
 <tr><td>Closing</td><td>One next step; crown</td><td>Several calls to action</td></tr>
 </table></div>
 <h2 id="slides-rules">Rules</h2>
-<ul><li>Margin <code>space-6</code>; title to content <code>space-5</code>; between blocks <code>space-4</code>; between cards <code>space-3</code>.</li><li>One message per slide. Too much? Split it or switch layout. Never shrink the type.</li><li>At most two accents per slide. Crown on section slides: lime on Guild, orange on Midnight, white elsewhere.</li><li>Facts show source and date. Example content is labelled as an example.</li><li>Arabic slides: same layouts in Rubik with the <code>ar-</code> styles, right to left. Never mirror the logo or crown.</li></ul>
-<div class="slides"><div class="slide"><div class="sv" dir="rtl" lang="ar" style="background:#FAF8F6;color:var(--midnight);justify-content:flex-start"><div class="l" style="color:#646A80;font-family:var(--f-ar);font-weight:500;letter-spacing:0;text-transform:none">ما تعلّمناه · 04</div><div class="t" style="font-family:var(--f-ar);font-weight:700;font-size:6.5cqi;line-height:1.3">شو بينفع على إنستغرام</div><div class="b" style="color:#4A4F66;margin-top:3%;font-family:var(--f-ar);line-height:1.8">الضحك بيوصّل أبعد<br/>القصص الحقيقية بتنجح<br/>«اكتب كلمة بالتعليقات» بتحوّل المشاهدات لتسجيلات</div><svg class="lg" style="position:absolute;width:12%;bottom:7%;inset-inline-end:7%;color:var(--orange)" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></div><b>Content slide in Arabic</b><span>An example only, not a new layout</span></div></div>
+<ul><li>Margin <code>space-6</code>; title to content <code>space-5</code>; between blocks <code>space-4</code>; between cards <code>space-3</code>.</li><li>One message per slide. Too much? Split it or switch layout. Never shrink the type.</li><li>At most two accents per slide. Crown on section slides: yellow on Guild or ink, Guild on white.</li><li>Facts show source and date. Example content is labelled as an example.</li><li>Arabic slides: same layouts in Rubik with the <code>ar-</code> styles, right to left. Never mirror the logo or crown.</li></ul>
+<div class="slides"><div class="slide"><div class="sv" dir="rtl" lang="ar" style="background:#FFFFFF;color:var(--ink);justify-content:flex-start"><div class="l" style="color:#595969;font-family:var(--f-ar);font-weight:500;letter-spacing:0;text-transform:none">ما تعلّمناه · 04</div><div class="t" style="font-family:var(--f-ar);font-weight:700;font-size:6.5cqi;line-height:1.3">شو بينفع على إنستغرام</div><div class="b" style="color:#404150;margin-top:3%;font-family:var(--f-ar);line-height:1.8">الضحك بيوصّل أبعد<br/>القصص الحقيقية بتنجح<br/>«اكتب كلمة بالتعليقات» بتحوّل المشاهدات لتسجيلات</div><svg class="lg" style="position:absolute;width:12%;bottom:7%;inset-inline-end:7%;color:var(--guild)" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg></div><b>Content slide in Arabic</b><span>An example only, not a new layout</span></div></div>
 <p>Known issue: the Content preview puts the small logo at the end side; Placement says start side. Needs a decision.</p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/components/Slides/README.md"><code>components/Slides/README.md</code></a></p>
 </section>
@@ -876,10 +912,10 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="button-variants">Variants</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Variant</th><th>Fill · label</th><th>Use</th></tr>
-<tr><td><b>Primary</b></td><td><code>accent</code> · <code>on-accent</code></td><td>The one main action per screen</td></tr>
-<tr><td><b>Secondary</b></td><td>none, 2 px border · <code>text-primary</code></td><td>Alternatives next to a primary</td></tr>
+<tr><td><b>Primary</b></td><td><code>accent</code> · <code>on-accent</code> (white on Guild)</td><td>The one main action per screen</td></tr>
+<tr><td><b>Secondary</b></td><td>none, 2 px <code>line-input</code> border · <code>text-primary</code></td><td>Alternatives next to a primary</td></tr>
 <tr><td><b>Ghost</b></td><td>none · <code>text-primary</code>; hover <code>surface-sunk</code></td><td>Cancel, Show more</td></tr>
-<tr><td><b>Reward</b></td><td><code>xp-lime</code> · <code>midnight</code>, crown allowed</td><td>Only for a real outcome: Mark step done. One per screen</td></tr>
+<tr><td><b>Reward</b></td><td><code>spark</code> · <code>on-spark</code> (ink on yellow), crown allowed</td><td>Only for a real outcome: Mark step done. One per screen</td></tr>
 <tr><td><b>Danger</b> (Proposed)</td><td><code>critical</code> · <code>on-critical</code></td><td>Irreversible: Delete question. Always confirm with a Dialog</td></tr>
 </table></div>
 <h2 id="button-sizes-and-states">Sizes and states</h2>
@@ -891,21 +927,21 @@ a.crew:hover{border-color:var(--orange)}
 </table></div>
 <div class="tbl-wrap"><table>
 <tr><th>State</th><th>Looks like</th></tr>
-<tr><td>Hover / pressed</td><td><code>orange-hover</code> / <code>orange-pressed</code>, moves down 1 px</td></tr>
+<tr><td>Hover / pressed</td><td><code>accent-hover</code> / <code>accent-pressed</code>, moves down 1 px</td></tr>
 <tr><td>Focus</td><td>3 px <code>focus-ring</code>, 2 px gap</td></tr>
 <tr><td>Loading</td><td>Spinner, same width, repeat clicks ignored, <code>aria-busy="true"</code></td></tr>
 <tr><td>Disabled</td><td><code>surface-sunk</code> fill, <code>text-muted</code> label, plus nearby text saying what's needed</td></tr>
 </table></div>
 <p>After loading: success shows in an Alert (never Reward styling); failure re-enables the button, says how to fix it and keeps what was typed.</p>
 <h2 id="button-do-and-don-t">Do and don't</h2>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Start with a verb, 1–3 words, sentence case ("Delete question", not "OK"). Put the primary at the end of a group, <code>space-1</code> apart. Mirror icon and order in Arabic.</p></div><div class="dd dont"><h4>Don't</h4><p>Use white text on orange, shadows, gradients or all caps. Don't leave a button stuck disabled.</p></div></div>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Start with a verb, 1–3 words, sentence case ("Delete question", not "OK"). Put the primary at the end of a group, <code>space-1</code> apart. Mirror icon and order in Arabic.</p></div><div class="dd dont"><h4>Don't</h4><p>Use yellow or orange for the main action, shadows, gradients or all caps. Don't leave a button stuck disabled.</p></div></div>
 <h2 id="button-code">Code</h2>
 <p>Use a native <code>&lt;button&gt;</code>. Icon-only buttons need <code>aria-label</code>. Minimum width 96 px.</p>
 <pre>&lt;button class="lh-btn primary"&gt;Ask a question&lt;/button&gt;</pre>
 <pre>.lh-btn { height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-pill); font: 800 16px/1 var(--font-text); }
 .lh-btn.primary { background: var(--accent); color: var(--on-accent); }
-.lh-btn.primary:hover { background: var(--orange-hover); }</pre>
-<p>Tokens: <code>accent</code> <code>on-accent</code> <code>orange-hover</code> <code>orange-pressed</code> <code>xp-lime</code> <code>midnight</code> <code>critical</code> <code>on-critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-pill</code> <code>space-1</code></p>
+.lh-btn.primary:hover { background: var(--accent-hover); }</pre>
+<p>Tokens: <code>accent</code> <code>on-accent</code> <code>accent-hover</code> <code>accent-pressed</code> <code>spark</code> <code>on-spark</code> <code>line-input</code> <code>critical</code> <code>on-critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-pill</code> <code>space-1</code></p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/components/Button/README.md"><code>components/Button/README.md</code></a></p>
 </section>
 <section class="page" data-page="text-field" data-title="Text field" hidden>
@@ -920,7 +956,7 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="text-field-variants-and-states">Variants and states</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Variant</th><th>Notes</th></tr>
-<tr><td>Default</td><td>One line, 44 px, <code>radius-sm</code>, 2 px border, <code>surface-card</code> fill</td></tr>
+<tr><td>Default</td><td>One line, 44 px, <code>radius-sm</code>, 2 px <code>line-input</code> border (4.6:1), <code>surface-card</code> fill</td></tr>
 <tr><td>With icon</td><td>Leading icon (search, @) or trailing action (clear, show password)</td></tr>
 <tr><td>Multiline</td><td>Starts at 3 rows, grows to 8, then scrolls, with a character count</td></tr>
 <tr><td>Read-only</td><td>Can be copied, not changed. <code>surface-sunk</code> fill</td></tr>
@@ -941,8 +977,8 @@ a.crew:hover{border-color:var(--orange)}
   &lt;input id="study" class="lh-input" aria-describedby="study-hint"&gt;
   &lt;span id="study-hint" class="hint"&gt;So we match you with your field&lt;/span&gt;
 &lt;/div&gt;</pre>
-<p>Tokens: <code>surface-card</code> <code>surface-sunk</code> <code>line</code> <code>text-primary</code> <code>text-muted</code> <code>focus-ring</code> <code>critical</code> <code>critical-text</code> <code>radius-sm</code> <code>space-1</code></p>
-<p>Known issue: the resting border (<code>line</code>) is 1.3:1 on cards, below the 3:1 needed for input edges. Needs a decision.</p>
+<p>Tokens: <code>surface-card</code> <code>surface-sunk</code> <code>line-input</code> <code>text-primary</code> <code>text-muted</code> <code>focus-ring</code> <code>critical</code> <code>critical-text</code> <code>radius-sm</code> <code>space-1</code></p>
+<p>The resting border uses <code>line-input</code> (4.6:1 light, 5:1 dark), above the 3:1 needed for input edges.</p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/components/TextField/README.md"><code>components/TextField/README.md</code></a></p>
 </section>
 <section class="page" data-page="select" data-title="Select" hidden>
@@ -961,14 +997,14 @@ a.crew:hover{border-color:var(--orange)}
 <tr><td>Multi</td><td>Choices show as removable pills; list stays open</td><td>Listbox with <code>aria-multiselectable="true"</code></td></tr>
 <tr><td>Searchable</td><td>Search box for lists over 10; says "No fields match 'xyz'" when empty</td><td>Editable combobox with a listbox</td></tr>
 </table></div>
-<p>Trigger matches Text field (44 px). List: <code>surface-card</code>, 2 px <code>line</code>, <code>radius-md</code>, max 320 px tall. Options 40 px, <code>radius-sm</code>; hover <code>surface-sunk</code>; selected <code>tint-orange</code> with a check in <code>orange-text</code>.</p>
+<p>Trigger matches Text field (44 px). Trigger border 2 px <code>line-input</code>. List: <code>surface-card</code>, 2 px <code>line</code>, <code>radius-md</code>, max 320 px tall. Options 40 px, <code>radius-sm</code>; hover <code>surface-sunk</code>; selected <code>tint-accent</code> with a check in <code>accent-text</code>.</p>
 <h2 id="select-do-and-don-t">Do and don't</h2>
 <div class="dodont"><div class="dd do"><h4>Do</h4><p>Put the most used options first and "Other" last. Pre-select a sensible default. Keep options short and parallel. On phones, open as a bottom sheet.</p></div><div class="dd dont"><h4>Don't</h4><p>Use it for fewer than 5 options or hide actions inside the list.</p></div></div>
 <h2 id="select-code">Code</h2>
 <p>Keyboard: arrows move, Enter picks, Esc closes and returns focus to the trigger. A custom list must build all of this; a native <code>&lt;select&gt;</code> gets it free.</p>
 <pre>&lt;label for="topic"&gt;Topic&lt;/label&gt;
 &lt;select id="topic" class="lh-input"&gt;&lt;option&gt;Career&lt;/option&gt;&lt;option&gt;Money&lt;/option&gt;&lt;/select&gt;</pre>
-<p>Tokens: <code>surface-card</code> <code>surface-sunk</code> <code>tint-orange</code> <code>orange-text</code> <code>line</code> <code>focus-ring</code> <code>radius-sm</code> <code>radius-md</code></p>
+<p>Tokens: <code>surface-card</code> <code>surface-sunk</code> <code>tint-accent</code> <code>accent-text</code> <code>line</code> <code>line-input</code> <code>focus-ring</code> <code>radius-sm</code> <code>radius-md</code></p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/components/Select/README.md"><code>components/Select/README.md</code></a></p>
 </section>
 <section class="page" data-page="dialog" data-title="Dialog" hidden>
@@ -1012,21 +1048,22 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="alert-variants-proposed">Variants (Proposed)</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Variant</th><th>Background · dot</th><th>Use</th><th>Dismiss</th></tr>
-<tr><td>Info</td><td><code>tint-guild</code> · <code>guild</code></td><td>News and tips</td><td>Yes</td></tr>
-<tr><td>Progress</td><td><code>tint-lime</code> · <code>xp-lime</code></td><td>A real step finished (our "success")</td><td>Yes</td></tr>
-<tr><td>Warning</td><td><code>tint-orange</code> · <code>orange</code></td><td>Needs attention soon</td><td>Yes</td></tr>
+<tr><td>Info</td><td><code>tint-info</code> · <code>sky</code>, text <code>info-text</code></td><td>News and tips</td><td>Yes</td></tr>
+<tr><td>Progress</td><td><code>tint-spark</code> · <code>spark</code></td><td>A real step finished</td><td>Yes</td></tr>
+<tr><td>Success</td><td><code>tint-success</code> · <code>success</code></td><td>Saved, sent, done</td><td>Yes</td></tr>
+<tr><td>Warning</td><td><code>tint-warning</code> · <code>orange</code>, text <code>warning-text</code></td><td>Needs attention soon</td><td>Yes</td></tr>
 <tr><td>Critical</td><td><code>tint-critical</code> · <code>critical</code>, title <code>critical-text</code></td><td>Failed or blocking</td><td>No: stays until fixed</td></tr>
 </table></div>
 <p>Flat tint, <code>radius-md</code>, 14–16 px padding, no border or shadow. One size; fills its container.</p>
 <h2 id="alert-do-and-don-t">Do and don't</h2>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Say what happened, then what to do ("Your question wasn't posted. Check your connection and try again."). Show the icon dot every time. Place it next to what it's about; page-wide ones at the top. At most three, most serious first, <code>space-1</code> apart.</p></div><div class="dd dont"><h4>Don't</h4><p>Use Progress for ordinary success or to push engagement. Don't rely on colour alone.</p></div></div>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Say what happened, then what to do ("Your question wasn't posted. Check your connection and try again."). Show the icon dot every time. Place it next to what it's about; page-wide ones at the top. At most three, most serious first, <code>space-1</code> apart.</p></div><div class="dd dont"><h4>Don't</h4><p>Use Progress for ordinary success (use Success) or to push engagement. Don't rely on colour alone.</p></div></div>
 <h2 id="alert-code">Code</h2>
-<p>Added after load: <code>role="status"</code> for Info and Progress, <code>role="alert"</code> for Warning and Critical. The dot is <code>aria-hidden</code>. Close button <code>aria-label="Dismiss"</code>; a dismissed alert stays dismissed for the session.</p>
+<p>Added after load: <code>role="status"</code> for Info, Progress and Success, <code>role="alert"</code> for Warning and Critical. The dot is <code>aria-hidden</code>. Close button <code>aria-label="Dismiss"</code>; a dismissed alert stays dismissed for the session.</p>
 <pre>&lt;div class="lh-alert levelup" role="status"&gt;
   &lt;span class="dot" aria-hidden="true"&gt;↑&lt;/span&gt;
   &lt;div&gt;&lt;b&gt;You finished your first budget&lt;/b&gt;&lt;p&gt;Next: open a savings account.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</pre>
-<p>Tokens: <code>tint-guild</code> <code>tint-lime</code> <code>tint-orange</code> <code>tint-critical</code> <code>guild</code> <code>xp-lime</code> <code>orange</code> <code>critical</code> <code>critical-text</code> <code>text-primary</code> <code>text-body</code> <code>radius-md</code></p>
+<p>Tokens: <code>tint-info</code> <code>tint-spark</code> <code>tint-success</code> <code>tint-warning</code> <code>tint-critical</code> <code>sky</code> <code>spark</code> <code>success</code> <code>orange</code> <code>info-text</code> <code>warning-text</code> <code>critical</code> <code>critical-text</code> <code>text-primary</code> <code>text-body</code> <code>radius-md</code></p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/components/Alert/README.md"><code>components/Alert/README.md</code></a></p>
 </section>
 <section class="page" data-page="tokens" data-title="Tokens" hidden>
@@ -1050,10 +1087,10 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="tokens-how-they-fit-together">How they fit together</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Layer</th><th>Examples</th><th>Use in</th></tr>
-<tr><td>Brand</td><td><code>orange</code> <code>midnight</code> <code>space-4</code> <code>radius-md</code></td><td>Brand visuals, slides, illustrations</td></tr>
+<tr><td>Brand</td><td><code>guild</code> <code>yellow</code> <code>guild-100</code> <code>space-4</code> <code>radius-md</code></td><td>Brand visuals, slides, illustrations</td></tr>
 <tr><td>Semantic</td><td><code>surface-page</code> <code>text-primary</code> <code>accent</code> <code>focus-ring</code></td><td>Components and screens. They switch for dark mode</td></tr>
 </table></div>
-<ul><li>Prefer semantic tokens in components. Never copy a value into code.</li><li>Names say what a token is for: <code>surface-</code> + purpose, <code>text-</code> + level, colour + state (<code>orange-hover</code>), <code>ar-</code> + role.</li><li><b>Proposed</b> tokens can be used; say so. Only the owner makes them Stable.</li><li>Never rename or remove a token without a migration decision.</li></ul>
+<ul><li>Prefer semantic tokens in components. Never copy a value into code.</li><li>Names say what a token is for: <code>surface-</code> + purpose, <code>text-</code> + level, role + state (<code>accent-hover</code>), colour + shade (<code>sky-700</code>), <code>ar-</code> + role.</li><li><b>Proposed</b> tokens can be used; say so. Only the owner makes them Stable.</li><li>Never rename or remove a token without a migration decision. Renamed tokens stay one version as <b>Deprecated</b> pointers to their replacement.</li></ul>
 <h2 id="tokens-changing-a-token">Changing a token</h2>
 <ol><li>Edit <code>tokens.json</code>, then run <code>node scripts/build.mjs</code> and <code>node scripts/check.mjs</code>.</li><li>Add a line to <code>CHANGELOG.md</code>: name, old value, new value, why, what it affects, who approved it.</li></ol>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/tokens.md"><code>docs/tokens.md</code></a></p>
@@ -1064,23 +1101,24 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="agents-before-you-build">Before you build</h2>
 <ol><li>Read <code>README.md</code>, then the page for what you're building.</li><li>Use only <b>Stable</b> or <b>In review</b> components. Anything else isn't ready: say so and ask the owner.</li><li>Build the <b>Arabic, right-to-left</b> version first, then English.</li></ol>
 <h2 id="agents-while-you-build">While you build</h2>
-<ul><li><b>Token names, never raw values.</b> <code>var(--orange)</code>, never <code>#F25C14</code>; the same for sizes, radii and fonts.</li><li><b>No token fits? Don't invent one.</b> Propose it with name, value, use and reason, mark it Proposed, and ask.</li><li><b>Say which Proposed tokens you used</b> in your summary.</li><li><b>Check contrast in both themes</b> from the real values: 4.5:1 for text; 3:1 for 24 px+ text, borders and focus rings.</li><li><b>Label evidence.</b> Examples are Illustrative; facts name a source or say Needs checking. Never invent a source or a number.</li><li><b>Characters</b> follow <code>docs/crew.md</code> and their May and Must-not rules.</li></ul>
+<ul><li><b>Token names, never raw values.</b> <code>var(--accent)</code>, never <code>#4E41A6</code>; the same for sizes, radii and fonts.</li><li><b>No token fits? Don't invent one.</b> Propose it with name, value, use and reason, mark it Proposed, and ask.</li><li><b>Say which Proposed tokens you used</b> in your summary.</li><li><b>Check contrast in both themes</b> from the real values: 4.5:1 for text; 3:1 for 24 px+ text, borders and focus rings.</li><li><b>Label evidence.</b> Examples are Illustrative; facts name a source or say Needs checking. Never invent a source or a number.</li><li><b>Characters</b> follow <code>docs/crew.md</code> and their May and Must-not rules.</li></ul>
 <h2 id="agents-step-lists">Step lists</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Job</th><th>Steps</th></tr>
-<tr><td><b>Instagram post</b></td><td>Arabic first, social voice (<code>docs/brand.md</code>) · at most two accents, approved pairings only (<code>docs/colour.md</code>) · small orange logo in a bottom corner, same corner across a series (<code>docs/logo.md</code>) · optional: one brand shape behind the content, one character leading (<code>docs/layout.md</code>, <code>docs/crew.md</code>) · no hashtags · facts with source</td></tr>
-<tr><td><b>Slide deck</b></td><td>Only the seven layouts (<code>components/Slides/README.md</code>) · open and close on orange · one message per slide, at most five bullets · never shrink type to fit</td></tr>
-<tr><td><b>App screen</b></td><td>Load <code>tokens.css</code> · semantic tokens (<code>surface-*</code>, <code>text-*</code>, <code>accent</code>) · screen type (<code>ui-*</code>) and spacing tokens · components from <code>components/</code> · empty, loading, error and success states · one main button · works RTL and at phone width</td></tr>
-<tr><td><b>Reel text</b></td><td>Rubik 800 90 px title, Rubik 500 54 px subtitle, white with the soft Midnight shadow (<code>docs/arabic.md</code>) · no logo on screen · motto in the caption, not on screen</td></tr>
+<tr><td><b>Instagram post</b></td><td>Arabic first, social voice (<code>docs/brand.md</code>) · at most two accents, approved pairings only, any light level 1–5 (<code>docs/colour.md</code>) · small logo in a bottom corner, same corner across a series (<code>docs/logo.md</code>) · optional: one brand shape behind the content, one character leading (<code>docs/layout.md</code>, <code>docs/crew.md</code>) · no hashtags · facts with source</td></tr>
+<tr><td><b>Slide deck</b></td><td>Only the seven layouts (<code>components/Slides/README.md</code>) · open and close on Guild · one message per slide, at most five bullets · never shrink type to fit</td></tr>
+<tr><td><b>App screen</b></td><td>Load <code>tokens.css</code> · semantic tokens (<code>surface-*</code>, <code>text-*</code>, <code>accent</code>) · light levels 1–3 only, white page · screen type (<code>ui-*</code>) and spacing tokens · components from <code>components/</code> · empty, loading, error and success states · one main button · works RTL and at phone width</td></tr>
+<tr><td><b>Reel text</b></td><td>Rubik 800 90 px title, Rubik 500 54 px subtitle, white with the soft ink shadow (<code>docs/arabic.md</code>) · no logo on screen · motto in the caption, not on screen</td></tr>
 </table></div>
 <h2 id="agents-never-without-the-owner-s-approval">Never without the owner's approval</h2>
 <ul><li>Change a token's value or status, rename or delete a token.</li><li>Promote anything to Stable.</li><li>Add a colour, font or effect to the brand.</li><li>Edit generated files by hand: <code>tokens.css</code>, <code>tokens.js</code>, <code>index.html</code>.</li></ul>
+<ul><li><b>Never use Deprecated tokens</b> (old v0.6 names) in anything new. The list is in <code>docs/how-we-work.md</code>.</li></ul>
 <h2 id="agents-when-you-change-this-repo">When you change this repo</h2>
 <ol><li>One change at a time. Keep cleanup and behaviour changes in separate commits.</li><li>Run <code>node scripts/build.mjs</code> and <code>node scripts/build-site.mjs</code>, then <code>node scripts/check.mjs</code>. It must pass.</li><li>Add a line to <code>CHANGELOG.md</code>: what changed, old and new value, why, what it affects, who approved it.</li><li>Then suggest <code>/code-reviewer</code>, plus <code>/ux-reviewer</code> for anything people will see.</li></ol>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/AGENTS.md"><code>AGENTS.md</code></a></p>
 </section>
 <section class="page" data-page="how-we-work" data-title="How we work" hidden>
-<div class="page-head"><span class="eyebrow">Reference</span><h1>How we work</h1><p class="lead">Statuses, changes and evidence. Read this before proposing anything new</p><div class="toc"><a href="#how-we-work" data-jump="how-we-work-statuses">Statuses</a><a href="#how-we-work" data-jump="how-we-work-proposing-a-change">Proposing a change</a><a href="#how-we-work" data-jump="how-we-work-evidence-labels">Evidence labels</a><a href="#how-we-work" data-jump="how-we-work-accessibility">Accessibility</a><a href="#how-we-work" data-jump="how-we-work-open-decisions">Open decisions</a></div></div>
+<div class="page-head"><span class="eyebrow">Reference</span><h1>How we work</h1><p class="lead">Statuses, changes and evidence. Read this before proposing anything new</p><div class="toc"><a href="#how-we-work" data-jump="how-we-work-statuses">Statuses</a><a href="#how-we-work" data-jump="how-we-work-proposing-a-change">Proposing a change</a><a href="#how-we-work" data-jump="how-we-work-evidence-labels">Evidence labels</a><a href="#how-we-work" data-jump="how-we-work-accessibility">Accessibility</a><a href="#how-we-work" data-jump="how-we-work-open-decisions">Open decisions</a><a href="#how-we-work" data-jump="how-we-work-old-names-v0-6-v0-7">Old names (v0.6 → v0.7)</a></div></div>
 <h2 id="how-we-work-statuses">Statuses</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Status</th><th>Means</th></tr>
@@ -1112,7 +1150,17 @@ a.crew:hover{border-color:var(--orange)}
 <h2 id="how-we-work-accessibility">Accessibility</h2>
 <p>The target is WCAG 2.2 AA. Most requirements are written down but not yet tested, so the system doesn't claim compliance.</p>
 <h2 id="how-we-work-open-decisions">Open decisions</h2>
-<ol><li>Success, warning and info colours, and a grey scale.</li><li>The <code>--font-display</code> stack in the site includes Nunito; the token doesn't.</li><li>Rubik or Avenir Next Arabic for reels.</li><li>A token for the Reward hover colour.</li><li>Input border contrast (Text field, Select).</li><li>Small logo position on Content slides.</li><li>Who the owner and reviewer are.</li></ol>
+<ol><li>The <code>--font-display</code> stack in the site includes Nunito; the token doesn't.</li><li>Small logo position on Content slides.</li><li>Shams: the new look of Captain Koko, or a sixth character? Arabic name of the logo.</li><li>Who the owner and reviewer are.</li></ol>
+<h2 id="how-we-work-old-names-v0-6-v0-7">Old names (v0.6 → v0.7)</h2>
+<p>These still work until v0.8.0, as pointers. Don't use them in anything new; <code>check.mjs</code> fails if a page does.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Old</th><th>New</th></tr>
+<tr><td><code>midnight</code></td><td><code>ink</code></td></tr>
+<tr><td><code>xp-lime</code></td><td><code>spark</code> (yellow)</td></tr>
+<tr><td><code>power-up</code></td><td><code>guild-500</code></td></tr>
+<tr><td><code>orange-hover</code> · <code>orange-pressed</code></td><td><code>accent-hover</code> · <code>accent-pressed</code></td></tr>
+<tr><td><code>tint-orange</code> · <code>tint-guild</code> · <code>tint-lime</code> · <code>tint-power</code></td><td><code>tint-warning</code> · <code>tint-accent</code> · <code>tint-spark</code> · <code>guild-100</code></td></tr>
+</table></div>
 <p>Every change is recorded in <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/CHANGELOG.md">CHANGELOG.md</a>. The long version of this system (v0.5) is kept as <a href="full-reference.html">full-reference.html</a>.</p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/how-we-work.md"><code>docs/how-we-work.md</code></a></p>
 </section>
@@ -1152,7 +1200,7 @@ DS.type.groups.find(g=>g.name==="Screen").styles.forEach(t=>TOKENS.push({name:t.
 DS.breakpoint.tokens.forEach(t=>TOKENS.push({name:t.name,light:t.value,dark:"",use:t.usage,cat:"Layout",status:t.status}));
 DS.duration.tokens.forEach(t=>TOKENS.push({name:t.name,light:t.value,dark:"",use:t.usage,cat:"Motion",status:t.status}));
 /* Light-theme value of a token, for previews that always show the light look (slides, crew) */
-const tokenValue=name=>TOKENS.find(t=>t.name===name).light;
+const tokenValue=name=>hexOf(TOKENS.find(t=>t.name===name).light);
 
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 
@@ -1163,12 +1211,14 @@ navLinks.innerHTML=NAV.map(([g,items])=>`<div class="nav-group"><span>${g}</span
   return `<a href="#${id}" data-nav="${id}">${l}${n?`<span class="pill">${n}</span>`:""}</a>`}).join("")}</div>`).join("");
 
 /* swatches */
-const brandSw=["orange","midnight","power-up","guild","xp-lime","white"];
-const names={"orange":"LVL Orange","midnight":"Midnight","power-up":"Power-up","guild":"Guild","xp-lime":"XP Lime","white":"White"};
-const ink={"orange":"var(--midnight)","midnight":"var(--orange)","power-up":"var(--white)","guild":"var(--xp-lime)","xp-lime":"var(--midnight)","white":"var(--midnight)"};
-document.getElementById("brandSwatches").innerHTML=brandSw.map(n=>{const t=TOKENS.find(x=>x.name===n);return `<button class="sw" data-copy="${t.light}"><div class="chip" style="background:${t.light};color:${ink[n]};${n==="white"?"border-bottom:1px solid var(--line)":""}">Aa</div><div class="info"><b>${names[n]}</b><span>${n} · ${t.light}</span></div></button>`}).join("");
-const swatchCell=v=>v&&!v.startsWith("{")?`<span class="tk-sw" style="background:${v}"></span>`:"";
-const rows=list=>list.map(t=>`<tr><td><code>${t.name}</code></td><td>${swatchCell(t.light)}<button class="copy" data-copy="${t.light}">${t.light}</button></td><td>${swatchCell(t.dark)}<button class="copy" data-copy="${t.dark}">${t.dark}</button></td><td>${t.use}</td></tr>`).join("");
+const brandSw=["guild","yellow","sky","orange","ink","white"];
+const names={"guild":"Guild","yellow":"Yellow","sky":"Sky","orange":"Orange","ink":"Ink","white":"White"};
+const ink={"guild":"var(--white)","yellow":"var(--ink)","sky":"var(--ink)","orange":"var(--ink)","ink":"var(--yellow)","white":"var(--guild)"};
+document.getElementById("brandSwatches").innerHTML=brandSw.map(n=>{const t=TOKENS.find(x=>x.name===n);const hx=hexOf(t.light);return `<button class="sw" data-copy="${hx}"><div class="chip" style="background:${hx};color:${ink[n]};${n==="white"?"border-bottom:1px solid var(--line)":""}">Aa</div><div class="info"><b>${names[n]}</b><span>${n} · ${hx}</span></div></button>`}).join("");
+/* A value like {guild-700} points to another token: follow it to the real colour */
+function hexOf(v,theme="light",n=0){if(!v||!v.startsWith("{")||n>6)return v;const t=DS.color.tokens.find(x=>x.name===v.slice(1,-1));return t?hexOf(valueOf(t.value,theme),theme,n+1):v}
+const swatchCell=(v,theme="light")=>{const h=hexOf(v,theme);return h&&!h.startsWith("{")?`<span class="tk-sw" style="background:${h}"></span>`:""};
+const rows=list=>list.map(t=>`<tr><td><code>${t.name}</code></td><td>${swatchCell(t.light)}<button class="copy" data-copy="${t.light}">${t.light}</button></td><td>${swatchCell(t.dark,"dark")}<button class="copy" data-copy="${t.dark}">${t.dark}</button></td><td>${t.use}</td></tr>`).join("");
 
 /* type scale */
 const fam={display:"var(--f-display)",text:"var(--f-text)",mono:"var(--f-mono)"};
@@ -1179,27 +1229,27 @@ document.getElementById("radii").innerHTML=RADII.map(r=>`<div><i style="border-r
 /* slides */
 const crown=c=>`<svg class="cr" viewBox="0 0 379.99 309.99" style="color:${c}"><use href="#crown"/></svg>`;
 const SL=[
- ["Title slide","Orange ground, white logo large, title in display-l white",`background:var(--orange);color:var(--white);justify-content:center`,`<svg viewBox="0 0 628.00 544.00" style="width:24%;color:var(--white);margin-bottom:5%"><use href="#logo"/></svg><div class="t">The stack of firsts</div><div class="l" style="margin:3% 0 0;color:var(--midnight)">16 Nov 2026 · Ramallah</div>`],
- ["Section slide","Full-bleed colour, section number in label, crown in the corner",`background:var(--guild);color:var(--white)`,`${crown("var(--xp-lime)")}<div class="l" style="color:var(--xp-lime)">Section 02</div><div class="t">Money basics</div>`],
- ["Content slide","surface-page, eyebrow, heading-1, body, small logo in a corner",`background:${tokenValue("surface-page")};color:var(--midnight);justify-content:flex-start`,`<div class="l" style="color:${tokenValue("text-muted")}">What we learned · 04</div><div class="t" style="font-size:6.5cqi">What works on Instagram</div><div class="b" style="color:${tokenValue("text-body")};margin-top:3%">Humour drives reach<br>Real stories perform<br>"Comment a keyword" turns views into sign-ups</div><svg class="lg" viewBox="0 0 628.00 544.00" style="color:var(--orange)"><use href="#logo"/></svg>`],
- ["Stat slide","One number in display-xl, one line of context",`background:var(--midnight);color:var(--white);justify-content:center`,`<div class="t" style="color:var(--orange);font-size:20cqi">42.5%</div><div class="b" style="margin-top:2%">of young academic graduates in Palestine are unemployed (PCBS, 2025)</div>`],
- ["Card grid","2–4 cards on surface-card, one accent per card",`background:${tokenValue("surface-page")};color:var(--midnight);justify-content:flex-start`,`<div class="t" style="font-size:5.5cqi;margin-bottom:5%">Career, money and life</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3%;flex:1">${["var(--orange)","var(--power-up)","var(--xp-lime)"].map((c,i)=>`<div style="background:var(--white);border:1px solid ${tokenValue("line")};border-radius:2cqi;padding:6%;display:flex;flex-direction:column;justify-content:space-between"><i style="display:block;width:22%;aspect-ratio:1;border-radius:50%;background:${c}"></i><span class="b" style="font-weight:700">${["Career","Money","Life"][i]}</span></div>`).join("")}</div>`],
- ["Quote slide","Midnight ground, quote in heading-1 white, name in label lime",`background:var(--midnight);color:var(--white);justify-content:center`,`<div class="t" style="font-size:6.5cqi;line-height:1.1">"I wish someone a year ahead had told me this."</div><div class="l" style="color:var(--xp-lime);margin-top:4%">Fresh graduate · Nablus</div>`],
- ["Closing slide","Orange ground, white crown, one call to action",`background:var(--orange);color:var(--white);justify-content:center;align-items:flex-start`,`<svg viewBox="0 0 379.99 309.99" style="width:16%;color:var(--white);margin-bottom:5%"><use href="#crown"/></svg><div class="t">What's your next step?</div><div class="l" style="color:var(--midnight);margin-top:3%">Comment "خطوة" to join the pilot</div>`],
+ ["Title slide","Guild ground, white logo large, title in display-l white",`background:var(--guild);color:var(--white);justify-content:center`,`<svg viewBox="0 0 628.00 544.00" style="width:24%;color:var(--white);margin-bottom:5%"><use href="#logo"/></svg><div class="t">The stack of firsts</div><div class="l" style="margin:3% 0 0;color:var(--yellow)">16 Nov 2026 · Ramallah</div>`],
+ ["Section slide","Full-bleed Guild or ink, section number in yellow, crown in the corner",`background:var(--guild);color:var(--white)`,`${crown("var(--yellow)")}<div class="l" style="color:var(--yellow)">Section 02</div><div class="t">Money basics</div>`],
+ ["Content slide","surface-page, eyebrow, heading-1, body, small logo in a corner",`background:${tokenValue("surface-page")};color:var(--ink);justify-content:flex-start`,`<div class="l" style="color:${tokenValue("text-muted")}">What we learned · 04</div><div class="t" style="font-size:6.5cqi">What works on Instagram</div><div class="b" style="color:${tokenValue("text-body")};margin-top:3%">Humour drives reach<br>Real stories perform<br>"Comment a keyword" turns views into sign-ups</div><svg class="lg" viewBox="0 0 628.00 544.00" style="color:var(--guild)"><use href="#logo"/></svg>`],
+ ["Stat slide","One number in display-xl, one line of context",`background:var(--ink);color:var(--white);justify-content:center`,`<div class="t" style="color:var(--yellow);font-size:20cqi">42.5%</div><div class="b" style="margin-top:2%">of young academic graduates in Palestine are unemployed (PCBS, 2025)</div>`],
+ ["Card grid","2–4 cards on surface-card, one accent per card",`background:${tokenValue("surface-page")};color:var(--ink);justify-content:flex-start`,`<div class="t" style="font-size:5.5cqi;margin-bottom:5%">Career, money and life</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3%;flex:1">${["var(--guild)","var(--sky)","var(--yellow)"].map((c,i)=>`<div style="background:var(--white);border:1px solid ${tokenValue("line")};border-radius:2cqi;padding:6%;display:flex;flex-direction:column;justify-content:space-between"><i style="display:block;width:22%;aspect-ratio:1;border-radius:50%;background:${c}"></i><span class="b" style="font-weight:700">${["Career","Money","Life"][i]}</span></div>`).join("")}</div>`],
+ ["Quote slide","Ink ground, quote in heading-1 white, name in label yellow",`background:var(--ink);color:var(--white);justify-content:center`,`<div class="t" style="font-size:6.5cqi;line-height:1.1">"I wish someone a year ahead had told me this."</div><div class="l" style="color:var(--yellow);margin-top:4%">Fresh graduate · Nablus</div>`],
+ ["Closing slide","Guild ground, yellow crown, one call to action",`background:var(--guild);color:var(--white);justify-content:center;align-items:flex-start`,`<svg viewBox="0 0 379.99 309.99" style="width:16%;color:var(--yellow);margin-bottom:5%"><use href="#crown"/></svg><div class="t">What's your next step?</div><div class="l" style="color:var(--yellow);margin-top:3%">Comment "خطوة" to join the pilot</div>`],
 ];
 document.getElementById("slideGrid").innerHTML=SL.map(s=>`<div class="slide" id="sl-${slug(s[0])}"><div class="sv" style="${s[2]}">${s[3]}</div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 
 /* tokens page */
 let tkCat="All";
-const cats=["All","Colour","Type","Spacing","Radius","Border","Layout","Motion","Proposed"];
+const cats=["All","Colour","Type","Spacing","Radius","Border","Layout","Motion","Proposed","Deprecated"];
 document.getElementById("tkCats").innerHTML=cats.map(c=>`<button class="fchip" data-cat="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
 /* Text someone typed is shown as text, never run as HTML */
 const escapeHtml=text=>text.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function renderTokens(){
   const q=document.getElementById("tkSearch").value.trim().toLowerCase();
-  const list=TOKENS.filter(t=>(tkCat==="All"||t.cat===tkCat||(tkCat==="Proposed"&&t.status==="Proposed"))&&(!q||(t.name+" "+t.use+" "+t.light).toLowerCase().includes(q)));
+  const list=TOKENS.filter(t=>(tkCat==="All"||t.cat===tkCat||(tkCat==="Proposed"&&t.status==="Proposed")||(tkCat==="Deprecated"&&t.status==="Deprecated"))&&(!q||(t.name+" "+t.use+" "+t.light).toLowerCase().includes(q)));
   document.getElementById("tkCount").textContent=`${list.length} of ${TOKENS.length} tokens`;
-  document.getElementById("tkTable").innerHTML=`<tr><th>Token</th><th>Category</th><th>Light or default</th><th>Dark</th><th>Use</th><th>Status</th></tr>`+(list.length?list.map(t=>`<tr><td><code>${t.name}</code></td><td>${t.cat}</td><td>${t.cat==="Colour"?swatchCell(t.light):""}<button class="copy" data-copy="${t.light}">${t.light}</button></td><td>${t.dark?(t.cat==="Colour"?swatchCell(t.dark):"")+`<button class="copy" data-copy="${t.dark}">${t.dark}</button>`:"—"}</td><td>${t.use}</td><td><span class="status ${t.status==="Stable"?"st-stable":"st-proposed"}">${t.status}</span></td></tr>`).join(""):`<tr><td colspan="6">No tokens match "${escapeHtml(q)}". Try a colour name or a category</td></tr>`);
+  document.getElementById("tkTable").innerHTML=`<tr><th>Token</th><th>Category</th><th>Light or default</th><th>Dark</th><th>Use</th><th>Status</th></tr>`+(list.length?list.map(t=>`<tr><td><code>${t.name}</code></td><td>${t.cat}</td><td>${t.cat==="Colour"?swatchCell(t.light):""}<button class="copy" data-copy="${t.light}">${t.light}</button></td><td>${t.dark?(t.cat==="Colour"?swatchCell(t.dark,"dark"):"")+`<button class="copy" data-copy="${t.dark}">${t.dark}</button>`:"—"}</td><td>${t.use}</td><td><span class="status ${{Stable:"st-stable",Deprecated:"st-deprecated"}[t.status]||"st-proposed"}">${t.status}</span></td></tr>`).join(""):`<tr><td colspan="6">No tokens match "${escapeHtml(q)}". Try a colour name or a category</td></tr>`);
 }
 document.getElementById("tkSearch").addEventListener("input",renderTokens);
 document.getElementById("tkCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;tkCat=b.dataset.cat;document.querySelectorAll("#tkCats .fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTokens()});
@@ -1228,11 +1278,11 @@ const CREW_EX={"ziko": "أول مرة بعمل <bdi style=\"font-family:var(--f-
 const CREW_LIM={"ziko": ["Ask beginner questions and admit what he doesn't know", "Mock others for not knowing; learning is a process"], "dana": ["Talk about ambition and career growth", "Glorify burnout or unhealthy work habits"], "abu-lvl": ["Share a money mistake and what he learned", "Present his experience as financial advice that fits everyone"], "al-ostaz": ["Encourage reflection and healthy ways to cope", "Act as a therapist or suggest a diagnosis. Al-Ostaz speaks only through captions"], "captain-koko": ["Bring up rumours and trending claims as things to check", "Present unchecked information as fact; it's always labelled \"is it true?\""]};
 const CREW_SHEET={"abu-lvl": "assets/crew/abu-lvl-sheet.webp", "ziko": "assets/crew/ziko-sheet.webp", "dana": "assets/crew/dana-sheet.webp", "al-ostaz": "assets/crew/al-ostaz-sheet.webp", "captain-koko": "assets/crew/captain-koko-sheet.webp"};
 const CREW=[
- {id:"ziko",n:"Ziko",ar:"زيكو",role:"The Beginner",c:"var(--orange)",ink:"var(--midnight)",line:"Figuring out his next step",age:"Around 20, student or fresh graduate",who:"Optimistic, curious, impatient, honest about what he doesn't know",look:"Curly dark hair, bright orange hoodie, blue cargo jeans, backpack, a phone with a cracked screen and a low battery",rep:"The uncertainty of starting out. His cracked phone on 12% battery means running on low energy and a tight budget while figuring everything out",voice:"Casual, excited, full of questions. He asks what everyone wonders but is too shy to ask",use:["Beginner questions","First-job topics","\"Things nobody told me\" posts","Polls","Relatable everyday situations"]},
- {id:"dana",n:"Dana",ar:"دانة",role:"The Hustler",c:"var(--power-up)",ink:"var(--white)",line:"Learning that working nonstop isn't growth",age:"Mid-20s, young professional",who:"Ambitious, focused, smart, struggles to switch off",look:"High ponytail, black hoodie with purple accents, headphones around her neck, energy drink in hand",rep:"Work pressure and the pull toward burnout. Her journey is discovering that success doesn't mean giving up rest, health and balance",voice:"Sharp, confident, a bit sarcastic. Relatable to anyone juggling too many tasks",use:["Career growth","Productivity","Workplace challenges","Burnout awareness","Work-life balance"]},
- {id:"abu-lvl",n:"Abu LvL",ar:"أبو لفل",role:"The Big Brother",c:"var(--midnight)",ink:"var(--white)",line:"Made the mistakes early so you don't have to",age:"Early 30s",who:"Calm, warm, experienced, humble about his past mistakes",look:"Short dark hair, trimmed dark beard, navy varsity jacket with cream sleeves and the crown and LvL patches, coffee cup in hand",rep:"Financial awareness learned the hard way: debt, zero savings, impulse spending. He shares what he learned honestly, without lecturing. In Levantine culture \"Abu\" is a title of respect, not age",voice:"Supportive, straightforward, storytelling. He speaks from experience, not theory",use:["Budgeting","Saving","Managing expenses","Financial independence","\"Lessons I learned\" stories"]},
- {id:"al-ostaz",n:"Al-Ostaz",ar:"الأستاذ",role:"The Calm Mentor",c:"var(--guild)",ink:"var(--white)",line:"Reminds everyone it's okay to pause",age:"A cat",who:"Silent, wise, unbothered, never judges",look:"Chubby fluffy grey-and-white cat, half-closed yellow eyes, always resting on the Wi-Fi router",rep:"Mental health, rest and balance. A cat who naps without guilt is a reminder that pausing is not failing. He carries LVL HUB's promise of a space without judgment",voice:"He barely speaks. His slow blink says \"take a breath, you're doing fine\"",use:["Mental health check-ins","Rest reminders","Calming posts","Weekly \"breathe\" moments","Support during exams and deadlines"]},
- {id:"captain-koko",n:"Captain Koko",ar:"كابتن كوكو",role:"The Loud Voice",c:"var(--xp-lime)",ink:"var(--midnight)",line:"Repeats everything he hears, half nonsense, half gold",age:"A parrot",who:"Loud, chaotic, funny, enthusiastic about everything",look:"Bright green parrot, white captain's hat with a gold anchor, black headset microphone, usually on Abu LvL's shoulder",rep:"Information overload. He repeats every tip and trend he hears online, some useful, some completely wrong. He carries the core message: information is everywhere; the challenge is filtering it together",voice:"Energetic, dramatic, meme-friendly",joke:"His lifelong mission to wake up Al-Ostaz. Success rate: zero",use:["Announcements","Event hype","Myth-busting: is it true?","Trends","Humour"]},
+ {id:"ziko",n:"Ziko",ar:"زيكو",role:"The Beginner",c:"var(--orange)",ink:"var(--ink)",line:"Figuring out his next step",age:"Around 20, student or fresh graduate",who:"Optimistic, curious, impatient, honest about what he doesn't know",look:"Curly dark hair, bright orange hoodie, blue cargo jeans, backpack, a phone with a cracked screen and a low battery",rep:"The uncertainty of starting out. His cracked phone on 12% battery means running on low energy and a tight budget while figuring everything out",voice:"Casual, excited, full of questions. He asks what everyone wonders but is too shy to ask",use:["Beginner questions","First-job topics","\"Things nobody told me\" posts","Polls","Relatable everyday situations"]},
+ {id:"dana",n:"Dana",ar:"دانة",role:"The Hustler",c:"var(--guild)",ink:"var(--white)",line:"Learning that working nonstop isn't growth",age:"Mid-20s, young professional",who:"Ambitious, focused, smart, struggles to switch off",look:"High ponytail, black hoodie with purple accents, headphones around her neck, energy drink in hand",rep:"Work pressure and the pull toward burnout. Her journey is discovering that success doesn't mean giving up rest, health and balance",voice:"Sharp, confident, a bit sarcastic. Relatable to anyone juggling too many tasks",use:["Career growth","Productivity","Workplace challenges","Burnout awareness","Work-life balance"]},
+ {id:"abu-lvl",n:"Abu LvL",ar:"أبو لفل",role:"The Big Brother",c:"var(--ink)",ink:"var(--white)",line:"Made the mistakes early so you don't have to",age:"Early 30s",who:"Calm, warm, experienced, humble about his past mistakes",look:"Short dark hair, trimmed dark beard, navy varsity jacket with cream sleeves and the crown and LvL patches, coffee cup in hand",rep:"Financial awareness learned the hard way: debt, zero savings, impulse spending. He shares what he learned honestly, without lecturing. In Levantine culture \"Abu\" is a title of respect, not age",voice:"Supportive, straightforward, storytelling. He speaks from experience, not theory",use:["Budgeting","Saving","Managing expenses","Financial independence","\"Lessons I learned\" stories"]},
+ {id:"al-ostaz",n:"Al-Ostaz",ar:"الأستاذ",role:"The Calm Mentor",c:"var(--sky)",ink:"var(--ink)",line:"Reminds everyone it's okay to pause",age:"A cat",who:"Silent, wise, unbothered, never judges",look:"Chubby fluffy grey-and-white cat, half-closed yellow eyes, always resting on the Wi-Fi router",rep:"Mental health, rest and balance. A cat who naps without guilt is a reminder that pausing is not failing. He carries LVL HUB's promise of a space without judgment",voice:"He barely speaks. His slow blink says \"take a breath, you're doing fine\"",use:["Mental health check-ins","Rest reminders","Calming posts","Weekly \"breathe\" moments","Support during exams and deadlines"]},
+ {id:"captain-koko",n:"Captain Koko",ar:"كابتن كوكو",role:"The Loud Voice",c:"var(--yellow)",ink:"var(--ink)",line:"Repeats everything he hears, half nonsense, half gold",age:"A parrot",who:"Loud, chaotic, funny, enthusiastic about everything",look:"Bright green parrot, white captain's hat with a gold anchor, black headset microphone, usually on Abu LvL's shoulder",rep:"Information overload. He repeats every tip and trend he hears online, some useful, some completely wrong. He carries the core message: information is everywhere; the challenge is filtering it together",voice:"Energetic, dramatic, meme-friendly",joke:"His lifelong mission to wake up Al-Ostaz. Success rate: zero",use:["Announcements","Event hype","Myth-busting: is it true?","Trends","Humour"]},
 ];
 document.getElementById("crewGrid").innerHTML=`<figure class="crew crew-group"><img src="${CREW_GROUP}" alt="The crew together on stone steps: Dana, Ziko, Abu LvL, Captain Koko and Al-Ostaz"><figcaption>The crew together</figcaption></figure>`+CREW.map(c=>`<a class="crew" href="#${c.id}"><div class="crew-top"><span class="crew-av" style="background:${c.c};color:${c.ink}" aria-hidden="true">${CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0]}</span><div><h3>${c.n} <span class="arn" lang="ar">${c.ar}</span></h3><span class="tag"><i style="background:${c.c};"></i>${c.role}</span></div></div><span class="count" style="margin-top:auto">Open ${c.n}'s page →</span></a>`).join("");
 const avTxt=c=>CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0];

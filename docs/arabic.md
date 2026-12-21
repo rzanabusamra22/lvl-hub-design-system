@@ -75,6 +75,6 @@ Arabic names RTL; free text `dir="auto"`; email, URL and phone LTR. Labels above
 |---|---|
 | Title | Rubik 800, 90 px, white, fixed at the top |
 | Subtitle | Rubik 500, 54 px, under the title |
-| Legibility | Soft Midnight text shadow, no box. The only shadow in the brand |
+| Legibility | Soft ink text shadow, no box. The only shadow in the brand |
 
 Check every frame on bright and dark footage, and keep text clear of captions and buttons in the platform's preview.

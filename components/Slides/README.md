@@ -3,7 +3,7 @@ id: slides
 title: Slide layouts
 group: Components
 status: Stable
-lead: Seven layouts on a 1920×1080 canvas. Open on orange, one coloured section per chapter, close on orange
+lead: Seven layouts on a 1920×1080 canvas. Open on Guild, one coloured section per chapter, close on Guild
 ---
 
 <!-- visual: slides -->
@@ -24,7 +24,7 @@ lead: Seven layouts on a 1920×1080 canvas. Open on orange, one coloured section
 
 - Margin `space-6`; title to content `space-5`; between blocks `space-4`; between cards `space-3`.
 - One message per slide. Too much? Split it or switch layout. Never shrink the type.
-- At most two accents per slide. Crown on section slides: lime on Guild, orange on Midnight, white elsewhere.
+- At most two accents per slide. Crown on section slides: yellow on Guild or ink, Guild on white.
 - Facts show source and date. Example content is labelled as an example.
 - Arabic slides: same layouts in Rubik with the `ar-` styles, right to left. Never mirror the logo or crown.
 

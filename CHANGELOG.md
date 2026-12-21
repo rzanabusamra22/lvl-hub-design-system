@@ -2,6 +2,39 @@
 
 Each entry records what changed, why, and its approval status. Token changes also give the old and new values.
 
+## v0.7.0 (21 Dec 2026)
+
+Brand refresh from the four-stage review (brand, colour, logo, design system). Approved by the owner on 21 Dec 2026 ("Apply and fix all"). Visual comparison: the "LVL HUB brand refresh review" canvas in Claude Design.
+
+### Colour (brand values changed)
+- Main colour: `accent` orange `#F25C14` → Guild `#4E41A6`; `on-accent` Midnight `#182240` → white (8:1). Dark mode: light Guild `#B9B9FE` with ink labels (9.9:1). Why: matches the mascot Shams and the owner's chosen palette.
+- New brand colours: `yellow` `#FFD23F` (spark), `sky` `#4CC9F0` (support), `ink` `#14122C` (text). Orange stays as a hint only.
+- Shade families 50–900 for Guild, yellow, sky, orange and grey (50 new tokens). Same number = same brightness across families.
+- `surface-page` `#FAF8F6` → `#FFFFFF` (owner chose plain white). Dark surfaces move from Midnight to ink: `#14122C` page, `#201D3B` card.
+- Text: `text-primary` `#182240` → `#14122C`; `text-body` `#4A4F66` → `#404150`; `text-muted` `#646A80` → `#595969`.
+- New `line-input` `#73747B` (4.6:1) for form fields; the old `line` `#E6E3EA` was 1.3:1, below the 3:1 minimum. Fixes the Text field and Select known issue.
+- Error red `#D92D20` → raspberry `#C2185B` (5.9:1). The old red was hard to tell from orange for colour-blind people (ΔE 16 with deuteranopia; now 54).
+- New Proposed semantic colours: `success` `#2E7D32`, `tint-success`, `info-text`, `tint-info` (sky), `warning-text`, `tint-warning` (orange), `spark`, `on-spark`, `tint-spark`, `tint-accent`, `accent-text`, `accent-hover`, `accent-pressed`.
+- Progress and rewards: XP Lime → yellow (`spark`). Decided with the owner's approval of the recommendation.
+- Old names (`midnight`, `xp-lime`, `power-up`, `orange-hover`, `orange-pressed`, `tint-orange`, `tint-guild`, `tint-lime`, `tint-power`) are now Deprecated pointers to their replacements, removed in v0.8.0. Table in How we work.
+
+### Logo
+- Main logo colour orange → Guild. New wide one-line version for headers. Crown alone under 24 px.
+- Logo files added in `assets/logo/`: stacked, wide and crown in 7 colours; app icon (yellow crown on Guild, owner's choice); avatar; favicons 16/32/48. The site now has a favicon.
+
+### Rules and pages
+- Slides open and close on Guild; section crowns yellow on Guild or ink.
+- Light levels written down: website and app use 1–3, marketing may use 4–5.
+- Reels use Rubik only (owner's choice); Avenir Next Arabic removed from open decisions.
+- Crew sit on white, Guild or ink. Reel text shadow is ink.
+- Alert gains a Success variant; Info uses sky, Warning orange, Progress yellow.
+
+### Checks
+- `check.mjs` now checks 20 text pairs (4.5:1) and 6 UI pairs (3:1: input borders, focus ring, status colours) in both themes, accepts the Deprecated status, and fails if a page or visual uses a Deprecated token.
+
+### Still open
+- Shams: the new look of Captain Koko, or a sixth character. Arabic name of the logo.
+
 ## v0.6.0 (21 Dec 2026)
 
 Rewritten to be quick for people to read and easy for agents to use. Asked for by the owner after the design-system-builder review.

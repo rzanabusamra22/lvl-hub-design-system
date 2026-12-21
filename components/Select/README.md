@@ -21,7 +21,7 @@ lead: Lets people pick from a list: a topic, a city, a field of study
 | Multi | Choices show as removable pills; list stays open | Listbox with `aria-multiselectable="true"` |
 | Searchable | Search box for lists over 10; says "No fields match 'xyz'" when empty | Editable combobox with a listbox |
 
-Trigger matches Text field (44 px). List: `surface-card`, 2 px `line`, `radius-md`, max 320 px tall. Options 40 px, `radius-sm`; hover `surface-sunk`; selected `tint-orange` with a check in `orange-text`.
+Trigger matches Text field (44 px). Trigger border 2 px `line-input`. List: `surface-card`, 2 px `line`, `radius-md`, max 320 px tall. Options 40 px, `radius-sm`; hover `surface-sunk`; selected `tint-accent` with a check in `accent-text`.
 
 ## Do and don't
 
@@ -37,4 +37,4 @@ Keyboard: arrows move, Enter picks, Esc closes and returns focus to the trigger.
 <select id="topic" class="lh-input"><option>Career</option><option>Money</option></select>
 ```
 
-Tokens: `surface-card` `surface-sunk` `tint-orange` `orange-text` `line` `focus-ring` `radius-sm` `radius-md`
+Tokens: `surface-card` `surface-sunk` `tint-accent` `accent-text` `line` `line-input` `focus-ring` `radius-sm` `radius-md`

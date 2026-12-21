@@ -49,12 +49,21 @@ The target is WCAG 2.2 AA. Most requirements are written down but not yet tested
 
 ## Open decisions
 
-1. Success, warning and info colours, and a grey scale.
-2. The `--font-display` stack in the site includes Nunito; the token doesn't.
-3. Rubik or Avenir Next Arabic for reels.
-4. A token for the Reward hover colour.
-5. Input border contrast (Text field, Select).
-6. Small logo position on Content slides.
-7. Who the owner and reviewer are.
+1. The `--font-display` stack in the site includes Nunito; the token doesn't.
+2. Small logo position on Content slides.
+3. Shams: the new look of Captain Koko, or a sixth character? Arabic name of the logo.
+4. Who the owner and reviewer are.
+
+## Old names (v0.6 → v0.7)
+
+These still work until v0.8.0, as pointers. Don't use them in anything new; `check.mjs` fails if a page does.
+
+| Old | New |
+|---|---|
+| `midnight` | `ink` |
+| `xp-lime` | `spark` (yellow) |
+| `power-up` | `guild-500` |
+| `orange-hover` · `orange-pressed` | `accent-hover` · `accent-pressed` |
+| `tint-orange` · `tint-guild` · `tint-lime` · `tint-power` | `tint-warning` · `tint-accent` · `tint-spark` · `guild-100` |
 
 Every change is recorded in [CHANGELOG.md](CHANGELOG.md). The long version of this system (v0.5) is kept as [full-reference.html](full-reference.html).

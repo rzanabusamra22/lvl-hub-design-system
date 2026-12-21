@@ -25,5 +25,5 @@ lead: Five characters for real situations young Arabs face, so members know they
 | Product (Proposed) | Tips, onboarding, empty states |
 | Sensitive topics | Sparingly, only when it genuinely helps |
 
-- **Do:** let one character lead a post. Keep each personality the same everywhere. Place them on Midnight, Guild or `surface-page`.
+- **Do:** let one character lead a post. Keep each personality the same everywhere. Place them on white, Guild or ink.
 - **Don't:** add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.

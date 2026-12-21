@@ -19,23 +19,23 @@ One kit for everything LVL HUB makes: the app, Instagram posts and reels, decks 
 | The crew (characters) | `docs/crew.md` |
 | Components: what's ready | `docs/components.md`, then `components/<Name>/README.md` |
 | Statuses, changes, evidence labels, open decisions | `docs/how-we-work.md` |
-| Images | `assets/crew/` |
+| Images | `assets/crew/`, logo files in `assets/logo/` |
 | Audience research (strategy, not rules) | `docs/research/audience.md` |
 
 ## The rules that matter most
 
-1. Use token names, never raw values: `var(--accent)`, not `#F25C14`.
-2. Labels on orange are Midnight (`on-accent`). White on orange only at 24 px and up.
+1. Use token names, never raw values: `var(--accent)`, not `#4E41A6`.
+2. Guild leads, yellow sparks, sky supports, orange is only a hint. White page, ink text. Website and app use light levels 1–3; marketing may use 4–5.
 3. Arabic first, in Rubik, right to left. Never mirror the logo or crown.
 4. At most two accents on a screen or slide. No gradients, shadows or glows.
-5. XP Lime only for real progress. Never reward time in the app.
+5. Yellow (`spark`) only for real progress. Never reward time in the app.
 6. Every answer has a trust label and ends with one next step.
 7. Facts name their source; examples are labelled Illustrative.
 8. Build only from Stable or In review components.
 
 ## Status
 
-73 tokens: 36 Stable, 37 Proposed. Components: 7 slide layouts Stable; Button, Text field, Select, Dialog, Alert In review; everything else is planned, see `docs/components.md`. Accessibility target WCAG 2.2 AA, not yet tested.
+140 tokens: 89 Stable, 42 Proposed, 9 Deprecated (old v0.6 names, removed in v0.8.0). Components: 7 slide layouts Stable; Button, Text field, Select, Dialog, Alert In review; everything else is planned, see `docs/components.md`. Accessibility target WCAG 2.2 AA, not yet tested.
 
 ## Working on it
 

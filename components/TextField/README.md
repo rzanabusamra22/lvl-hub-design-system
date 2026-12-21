@@ -17,7 +17,7 @@ lead: Lets people type short text: a question title, a field of study, an email
 
 | Variant | Notes |
 |---|---|
-| Default | One line, 44 px, `radius-sm`, 2 px border, `surface-card` fill |
+| Default | One line, 44 px, `radius-sm`, 2 px `line-input` border (4.6:1), `surface-card` fill |
 | With icon | Leading icon (search, @) or trailing action (clear, show password) |
 | Multiline | Starts at 3 rows, grows to 8, then scrolls, with a character count |
 | Read-only | Can be copied, not changed. `surface-sunk` fill |
@@ -47,6 +47,6 @@ Link label with `for`/`id`, hint and error with `aria-describedby`; errors set `
 </div>
 ```
 
-Tokens: `surface-card` `surface-sunk` `line` `text-primary` `text-muted` `focus-ring` `critical` `critical-text` `radius-sm` `space-1`
+Tokens: `surface-card` `surface-sunk` `line-input` `text-primary` `text-muted` `focus-ring` `critical` `critical-text` `radius-sm` `space-1`
 
-Known issue: the resting border (`line`) is 1.3:1 on cards, below the 3:1 needed for input edges. Needs a decision.
+The resting border uses `line-input` (4.6:1 light, 5:1 dark), above the 3:1 needed for input edges.

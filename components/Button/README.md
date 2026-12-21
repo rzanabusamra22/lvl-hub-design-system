@@ -17,10 +17,10 @@ lead: Starts an action on this screen: ask a question, save an answer, finish a 
 
 | Variant | Fill · label | Use |
 |---|---|---|
-| **Primary** | `accent` · `on-accent` | The one main action per screen |
-| **Secondary** | none, 2 px border · `text-primary` | Alternatives next to a primary |
+| **Primary** | `accent` · `on-accent` (white on Guild) | The one main action per screen |
+| **Secondary** | none, 2 px `line-input` border · `text-primary` | Alternatives next to a primary |
 | **Ghost** | none · `text-primary`; hover `surface-sunk` | Cancel, Show more |
-| **Reward** | `xp-lime` · `midnight`, crown allowed | Only for a real outcome: Mark step done. One per screen |
+| **Reward** | `spark` · `on-spark` (ink on yellow), crown allowed | Only for a real outcome: Mark step done. One per screen |
 | **Danger** (Proposed) | `critical` · `on-critical` | Irreversible: Delete question. Always confirm with a Dialog |
 
 ## Sizes and states
@@ -33,7 +33,7 @@ lead: Starts an action on this screen: ask a question, save an answer, finish a 
 
 | State | Looks like |
 |---|---|
-| Hover / pressed | `orange-hover` / `orange-pressed`, moves down 1 px |
+| Hover / pressed | `accent-hover` / `accent-pressed`, moves down 1 px |
 | Focus | 3 px `focus-ring`, 2 px gap |
 | Loading | Spinner, same width, repeat clicks ignored, `aria-busy="true"` |
 | Disabled | `surface-sunk` fill, `text-muted` label, plus nearby text saying what's needed |
@@ -43,7 +43,7 @@ After loading: success shows in an Alert (never Reward styling); failure re-enab
 ## Do and don't
 
 - **Do:** start with a verb, 1–3 words, sentence case ("Delete question", not "OK"). Put the primary at the end of a group, `space-1` apart. Mirror icon and order in Arabic.
-- **Don't:** use white text on orange, shadows, gradients or all caps. Don't leave a button stuck disabled.
+- **Don't:** use yellow or orange for the main action, shadows, gradients or all caps. Don't leave a button stuck disabled.
 
 ## Code
 
@@ -55,7 +55,7 @@ Use a native `<button>`. Icon-only buttons need `aria-label`. Minimum width 96 p
 ```css
 .lh-btn { height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-pill); font: 800 16px/1 var(--font-text); }
 .lh-btn.primary { background: var(--accent); color: var(--on-accent); }
-.lh-btn.primary:hover { background: var(--orange-hover); }
+.lh-btn.primary:hover { background: var(--accent-hover); }
 ```
 
-Tokens: `accent` `on-accent` `orange-hover` `orange-pressed` `xp-lime` `midnight` `critical` `on-critical` `text-primary` `surface-sunk` `text-muted` `focus-ring` `radius-pill` `space-1`
+Tokens: `accent` `on-accent` `accent-hover` `accent-pressed` `spark` `on-spark` `line-input` `critical` `on-critical` `text-primary` `surface-sunk` `text-muted` `focus-ring` `radius-pill` `space-1`
