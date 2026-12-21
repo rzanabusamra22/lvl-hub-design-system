@@ -1,0 +1,15 @@
+<div class="filters">
+<input aria-label="Search tokens" id="tkSearch" placeholder="Search tokens, e.g. orange or radius" type="search"/>
+<div id="tkCats" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+</div>
+<p aria-live="polite" class="count" id="tkCount"></p>
+<div class="tbl-wrap"><table id="tkTable"></table></div>
+<div class="tbl-wrap"><table>
+<tr><th>Column</th><th>Means</th></tr>
+<tr><td><b>Token</b></td><td>The canonical name. Use it exactly, as <code>var(--name)</code> in CSS</td></tr>
+<tr><td><b>Category</b></td><td>Colour, Type, Spacing, Radius or Border</td></tr>
+<tr><td><b>Light or default</b></td><td>The value in the light theme, or the only value if it doesn't change by theme. Select it to copy</td></tr>
+<tr><td><b>Dark</b></td><td>The dark-theme value. A brand colour shows the same value in both; a dash means the token has no theme value</td></tr>
+<tr><td><b>Use</b></td><td>What the token is for</td></tr>
+<tr><td><b>Status</b></td><td>Stable or Proposed (see <a data-jump="tk-status" href="#tokens">Status</a>)</td></tr>
+</table></div>
