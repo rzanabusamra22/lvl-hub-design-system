@@ -1,29 +1,41 @@
-# Rules for agents working with the LVL HUB design system
+# Rules for agents
 
-These rules apply to any AI agent (Claude Code, Claude chat, others) that builds screens, posts, decks or graphics for LVL HUB, or that changes this repo. They come from the project's engineering rules (CLAUDE.md, Engineer Mind skills) applied to design.
+These rules apply to any AI agent that builds screens, posts, decks or graphics for LVL HUB, or changes this repo.
 
-## Before you build anything
-1. Read `README.md`, then the page for the component you need in `index.html`.
-2. Use only **Stable** or **In review** components. A **Draft** isn't ready: say so and ask the owner.
+## Before you build
+
+1. Read `README.md`, then the page for what you're building.
+2. Use only **Stable** or **In review** components. Anything else isn't ready: say so and ask the owner.
 3. Build the **Arabic, right-to-left** version first, then English.
 
-## When you build
-- **Token names, never raw values.** Write `var(--orange)`, never `#F25C14`. The same goes for sizes, radii and fonts. Values live only in `tokens.json`.
-- **If no token fits, don't invent one.** Stop, propose a new token with its name, value, use and reason, mark it **Proposed**, and ask.
-- **Proposed tokens** can be used, but say in your summary which ones you used.
-- **Check contrast in both themes** against the real token values: 4.5:1 for text, 3:1 for large text (24 px+), control borders and focus rings.
-- **Label evidence.** Example names, quotes and numbers are *Illustrative*. Facts get a named source, or they're marked *Needs checking*. Never invent a source or a statistic.
-- **Characters** (Ziko, Dana, Abu LvL, Al-Ostaz, Captain Koko) follow their May and Must-not rules on their crew pages. Al-Ostaz never speaks except through captions, and Captain Koko's claims are always framed as "is it true?".
+## While you build
+
+- **Token names, never raw values.** `var(--orange)`, never `#F25C14`; the same for sizes, radii and fonts.
+- **No token fits? Don't invent one.** Propose it with name, value, use and reason, mark it Proposed, and ask.
+- **Say which Proposed tokens you used** in your summary.
+- **Check contrast in both themes** from the real values: 4.5:1 for text; 3:1 for 24 px+ text, borders and focus rings.
+- **Label evidence.** Examples are Illustrative; facts name a source or say Needs checking. Never invent a source or a number.
+- **Characters** follow `docs/crew.md` and their May and Must-not rules.
+
+## Step lists
+
+| Job | Steps |
+|---|---|
+| **Instagram post** | Arabic first, social voice (`docs/brand.md`) · at most two accents, approved pairings only (`docs/colour.md`) · small orange logo in a bottom corner, same corner across a series (`docs/logo.md`) · optional: one brand shape behind the content, one character leading (`docs/layout.md`, `docs/crew.md`) · no hashtags · facts with source |
+| **Slide deck** | Only the seven layouts (`components/Slides/README.md`) · open and close on orange · one message per slide, at most five bullets · never shrink type to fit |
+| **App screen** | Load `tokens.css` · semantic tokens (`surface-*`, `text-*`, `accent`) · screen type (`ui-*`) and spacing tokens · components from `components/` · empty, loading, error and success states · one main button · works RTL and at phone width |
+| **Reel text** | Rubik 800 90 px title, Rubik 500 54 px subtitle, white with the soft Midnight shadow (`docs/arabic.md`) · no logo on screen · motto in the caption, not on screen |
 
 ## Never without the owner's approval
-- Change a token's value or status, rename a token, or delete one
-- Promote anything from Proposed or Draft to Stable
-- Add a new colour, font or effect to the brand
-- Edit `tokens.css` or `tokens.js` by hand: they're generated from `tokens.json`
+
+- Change a token's value or status, rename or delete a token.
+- Promote anything to Stable.
+- Add a colour, font or effect to the brand.
+- Edit generated files by hand: `tokens.css`, `tokens.js`, `index.html`.
 
 ## When you change this repo
-1. One change at a time. Keep structure changes (refactors) and behaviour changes (fixes, new values) in separate commits.
-2. Changed `tokens.json`? Run `node scripts/build.mjs`.
-3. Always run `node scripts/check.mjs`. It must pass before you commit.
-4. Add a line to `CHANGELOG.md`: what changed, the old and new value, why, what it affects, and who approved it.
-5. Afterwards, suggest `/code-reviewer`, and `/ux-reviewer` for anything a user will see.
+
+1. One change at a time. Keep cleanup and behaviour changes in separate commits.
+2. Run `node scripts/build.mjs` and `node scripts/build-site.mjs`, then `node scripts/check.mjs`. It must pass.
+3. Add a line to `CHANGELOG.md`: what changed, old and new value, why, what it affects, who approved it.
+4. Then suggest `/code-reviewer`, plus `/ux-reviewer` for anything people will see.

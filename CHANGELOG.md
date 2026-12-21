@@ -2,6 +2,29 @@
 
 Each entry records what changed, why, and its approval status. Token changes also give the old and new values.
 
+## v0.6.0 (21 Dec 2026)
+
+Rewritten to be quick for people to read and easy for agents to use. Asked for by the owner after the design-system-builder review.
+
+### Easier to read
+- The site went from 19,070 words on 27 pages to about 4,100 words of guidance on 18 pages. Every page now opens with a one-line purpose, then pictures, tables and Do/Don't.
+- Each rule appears once. Merged Spacing, Shape and Elevation & focus into "Space, shape & layers". Moved statuses, roles and evidence labels to one "How we work" page.
+- Component pages went from 12 sections to 5: when to use, preview, variants and states, do and don't, code.
+- The 42 empty Draft pages are now two plain lists, "Next" and "Later".
+- The audience research moved to `docs/research/audience.md` (strategy, not design rules). The full v0.5 site is kept as `full-reference.html`.
+
+### Agentic
+- Every page is a markdown file (`docs/*.md`, `components/<Name>/README.md`) that agents read directly. The site is generated from them by `scripts/build-site.mjs`, so the site and the agent files can't disagree.
+- `AGENTS.md` adds step lists for an Instagram post, a slide deck, an app screen and reel text.
+- New checks: the site is up to date with the pages, and every page stays under 450 words.
+
+### New Proposed tokens (no brand values changed)
+- Spacing `space-0-5` 4px, `space-1-5` 12px, `space-3-5` 32px, for screens.
+- The screen type scale `ui-display` … `ui-eyebrow`, already described on Typography, is now in `tokens.json`.
+- `breakpoint-tablet` 768px and `breakpoint-desktop` 1200px, from the screen grid.
+- `duration-fast` 150ms and `duration-base` 200ms, from Alert and Dialog.
+- Not added, still needing a decision: success, warning and info colours and a grey scale.
+
 ## v0.5.0 (21 Dec 2026)
 
 ### Structure (no visual change, checked with before/after screenshots of every page, 2 widths × 2 themes)
