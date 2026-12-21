@@ -1,42 +1,23 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>LVL HUB Design System</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tokens.css">
+<script src="tokens.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=DM+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: fixed Midnight sidebar with the hub's sections, one page shown at a time (hash routed), flat colour fields, no shadows. */
+/* Design tokens come from tokens.css (generated from tokens.json). Below are only this site's own chrome variables. */
 :root{
-  --orange:#F25C14; --midnight:#182240; --power-up:#A150F2; --guild:#4E41A6; --xp-lime:#C7D93D; --white:#FFFFFF;
-  --orange-text:#C2410C;
-  --surface-page:#FAF8F6; --surface-card:#FFFFFF; --surface-sunk:#F2EFEC;
-  --text-primary:#182240; --text-body:#4A4F66; --text-muted:#646A80; --line:#E6E3EA;
-  --accent:var(--orange); --on-accent:var(--midnight);
-  /* proposed */
-  --orange-hover:#FF7A3D; --orange-pressed:#FF9461;
-  --focus-ring:#4E41A6; --critical:#D92D20; --critical-text:#B42318;
-  --tint-orange:#FEEDE4; --tint-guild:#ECEAF7; --tint-lime:#F4F7D8; --tint-critical:#FDECEA; --tint-power:#F4EAFE;
-  --scrim:rgba(24,34,64,.6);
-  --nav-bg:#FAF8F6; --nav-fg:#4A4F66; --nav-muted:#8A8FA3; --nav-line:#E6E3EA;
+  --nav-bg:var(--surface-page); --nav-fg:var(--text-body); --nav-muted:#8A8FA3; --nav-line:var(--line);
   --f-ar:"Rubik","Noto Sans Arabic",system-ui,sans-serif;
   --f-display:"Fredoka","Nunito",system-ui,sans-serif;
   --f-text:"Nunito Sans",system-ui,sans-serif;
   --f-mono:"DM Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --orange-text:#FF7A3D; --surface-page:#182240; --surface-card:#222C52; --surface-sunk:#141C36;
-  --text-primary:#FFFFFF; --text-body:#D4D7E5; --text-muted:#A9AEC6; --line:#343E66;
-  --focus-ring:#C7D93D; --critical:#F97066; --critical-text:#FDA29B;
-  --tint-orange:#3A2A2E; --tint-guild:#2C2D5E; --tint-lime:#2F3A35; --tint-critical:#3B2233; --tint-power:#33295E;
-  --scrim:rgba(8,12,26,.72);
-  --nav-bg:#182240; --nav-fg:#D4D7E5; --nav-muted:#8C92AE; --nav-line:#343E66; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --orange-text:#FF7A3D; --surface-page:#182240; --surface-card:#222C52; --surface-sunk:#141C36;
-  --text-primary:#FFFFFF; --text-body:#D4D7E5; --text-muted:#A9AEC6; --line:#343E66;
-  --focus-ring:#C7D93D; --critical:#F97066; --critical-text:#FDA29B;
-  --tint-orange:#3A2A2E; --tint-guild:#2C2D5E; --tint-lime:#2F3A35; --tint-critical:#3B2233; --tint-power:#33295E;
-  --scrim:rgba(8,12,26,.72);
-  --nav-bg:#182240; --nav-fg:#D4D7E5; --nav-muted:#8C92AE; --nav-line:#343E66; color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nav-muted:#8C92AE; color-scheme:dark;}}
+:root[data-theme="dark"]{--nav-muted:#8C92AE; color-scheme:dark;}
 
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -424,7 +405,7 @@ a.crew:hover{border-color:var(--orange)}
 <div class="shell">
 <nav class="nav closed" id="nav" aria-label="Design system">
   <button class="close" id="closeBtn">Close</button>
-  <a class="brand" href="#home" aria-label="LVL HUB design system home"><svg class="brand-logo" viewBox="0 0 628.00 544.00"><use href="#logo"/></svg><small>DESIGN SYSTEM<br>v0.4.59</small></a>
+  <a class="brand" href="#home" aria-label="LVL HUB design system home"><svg class="brand-logo" viewBox="0 0 628.00 544.00"><use href="#logo"/></svg><small>DESIGN SYSTEM<br>v<span data-version>0.4.59</span></small></a>
   <div id="navLinks"></div>
   <div class="nav-foot">
     <button data-theme-set="light" aria-pressed="false">Light</button>
@@ -2160,55 +2141,24 @@ const NAV=[
 ];
 const ORDER=NAV.flatMap(g=>g[1]);
 
-const C=(name,light,dark,use,cat,status)=>({name,light,dark:dark||light,use,cat:cat||"Colour",status:status||"Stable"});
-const TOKENS=[
- C("orange","#F25C14",0,"LVL Orange. The main logo colour, title and section slides, primary buttons. White text on it only at 24 px+"),
- C("midnight","#182240",0,"Primary dark: text on light grounds, dark slides, button labels on orange"),
- C("power-up","#A150F2",0,"Accent for community and events. White on it only at 24 px+. Never orange on it"),
- C("guild","#4E41A6",0,"Accent and deep ground for lime or white. Never Midnight on it"),
- C("xp-lime","#C7D93D",0,"Progress, rewards and highlights. Midnight on it 10:1. Never white or orange on it"),
- C("white","#FFFFFF",0,"Logo on orange, text on dark grounds, card fills"),
- C("orange-text","#C2410C","#FF7A3D","Orange for small text and links on light grounds"),
- C("surface-page","#FAF8F6","#182240","Page or slide background"),
- C("surface-card","#FFFFFF","#222C52","Cards and panels"),
- C("text-primary","#182240","#FFFFFF","Headlines and primary text"),
- C("text-body","#4A4F66","#D4D7E5","Body copy (7.6:1)"),
- C("text-muted","#646A80","#A9AEC6","Captions, labels, footers (5.1:1)"),
- C("line","#E6E3EA","#343E66","Hairlines and card borders"),
- C("accent","{orange}",0,"The action and emphasis colour in both themes"),
- C("on-accent","{white}",0,"Logo and large text on accent. For button labels use midnight"),
- C("surface-sunk","#F2EFEC","#141C36","Disabled fills, hover fills, code backgrounds","Colour","Proposed"),
- C("orange-hover","#FF7A3D",0,"Primary button hover. Lighter, so Midnight text stays above 4.5:1","Colour","Proposed"),
- C("orange-pressed","#FF9461",0,"Primary button pressed","Colour","Proposed"),
- C("focus-ring","#4E41A6","#C7D93D","Keyboard focus ring: Guild on light, XP Lime on dark","Colour","Proposed"),
- C("critical","#D92D20","#F97066","Errors, Danger button, failed states","Colour","Proposed"),
- C("critical-text","#B42318","#FDA29B","Error text on light grounds","Colour","Proposed"),
- C("tint-orange","#FEEDE4","#3A2A2E","Warning alert, selected option","Colour","Proposed"),
- C("tint-guild","#ECEAF7","#2C2D5E","Info alert, notes, Al-Ostaz posts","Colour","Proposed"),
- C("tint-lime","#F4F7D8","#2F3A35","Progress alert, finished steps","Colour","Proposed"),
- C("tint-critical","#FDECEA","#3B2233","Critical alert background","Colour","Proposed"),
- C("tint-power","#F4EAFE","#33295E","Event and community highlights","Colour","Proposed"),
- C("scrim","rgba(24,34,64,.6)","rgba(8,12,26,.72)","Behind dialogs and bottom sheets","Colour","Proposed"),
-];
-const TYPE=[
- ["display-xl","display",120,"0.95",600,"One big statement or number per slide","42.5%"],
- ["display-l","display",88,"1",600,"Title and section slide headlines","The stack of firsts"],
- ["heading-1","display",64,"1.05",600,"Content slide titles","Your first payslip"],
- ["heading-2","display",44,"1.1",600,"Sub-heads, card titles on slides","Money basics"],
- ["heading-3","display",32,"1.15",500,"Small headings, stat labels","Graduates"],
- ["lead","text",36,"1.35",400,"Intro line under a slide title","Advice from people who just did it"],
- ["body","text",28,"1.45",400,"Slide body and bullets. Never below 24 px on a 1920 slide","Body copy for slides"],
- ["body-strong","text",28,"1.45",700,"Emphasis inside body","Emphasis"],
- ["caption","text",22,"1.4",400,"Captions, sources and footers","Source: community survey"],
- ["label","mono",20,"1.2",400,"Eyebrows and slide numbers, uppercase, 0.08em","CAREER · 04"],
-];
+/* Token data comes from tokens.json via tokens.js (window.LVL_DS). Never write values here. */
+const DS=window.LVL_DS;
+const VERSION=DS.version;
+const valueOf=(v,theme)=>typeof v==="string"?v:(v[theme]??v.light);
+const TOKENS=DS.color.tokens.map(t=>({name:t.name,light:valueOf(t.value,"light"),dark:valueOf(t.value,"dark"),use:t.usage,cat:"Colour",status:t.status}));
+const slideStyles=DS.type.groups.find(g=>g.name==="Slides").styles;
+const arabicStyles=DS.type.groups.find(g=>g.name==="Arabic").styles;
+const TYPE=slideStyles.map(t=>[t.name,t.family,parseFloat(t.fontSize),String(t.lineHeight),t.fontWeight,t.usage,t.sample]);
 TYPE.forEach(t=>TOKENS.push({name:t[0],light:`${t[1]} ${t[4]} ${t[2]}px/${t[3]}`,dark:"",use:t[5],cat:"Type",status:"Stable"}));
-const SPACE=[["space-1",8,"Tight gaps inside a chip or label"],["space-2",16,"Heading to its line of text"],["space-3",24,"Between list items and cards"],["space-4",40,"The logo's own gap unit; between blocks"],["space-5",64,"Between title and content"],["space-6",120,"Slide margin on 1920×1080"]];
+const SPACE=DS.spacing.tokens.map(t=>[t.name,parseFloat(t.value),t.usage]);
 SPACE.forEach(s=>TOKENS.push({name:s[0],light:s[1]+"px",dark:"",use:s[2],cat:"Spacing",status:"Stable"}));
-const RADII=[["radius-sm","12px","Chips, small tags, inputs"],["radius-md","20px","Cards, image frames, alerts"],["radius-lg","40px","Large colour panels, dialogs"],["radius-pill","999px","Pills and buttons"],["radius-icon","22.4%","App-icon tile corner (229 of 1024)"]];
+const RADII=DS.radius.tokens.map(t=>[t.name,t.value,t.usage]);
 RADII.forEach(r=>TOKENS.push({name:r[0],light:r[1],dark:"",use:r[2],cat:"Radius",status:"Stable"}));
-[["font-ar","Rubik","Arabic in every role: display 700, text 400/500, labels 500","Type"],["ar-display-l","Rubik 700 88px/1.25","Arabic title and section headlines","Type"],["ar-heading-1","Rubik 700 64px/1.3","Arabic content slide titles","Type"],["ar-heading-2","Rubik 500 44px/1.35","Arabic sub-heads","Type"],["ar-body","Rubik 400 28px/1.8","Arabic body and bullets","Type"],["ar-label","Rubik 500 22px/1.5","Arabic captions and labels, no tracking","Type"]].forEach(r=>TOKENS.push({name:r[0],light:r[1],dark:"",use:r[2],cat:r[3],status:"Proposed"}));
-[["focus-width","3px","Focus ring stroke"],["focus-offset","2px","Gap between element and ring"],["border-input","2px","Input and listbox border"]].forEach(r=>TOKENS.push({name:r[0],light:r[1],dark:"",use:r[2],cat:"Border",status:"Proposed"}));
+DS.type.familyTokens.forEach(t=>TOKENS.push({name:t.name,light:t.value,dark:"",use:t.usage,cat:"Type",status:t.status}));
+arabicStyles.forEach(t=>TOKENS.push({name:t.name,light:`Rubik ${t.fontWeight} ${t.fontSize}/${t.lineHeight}`,dark:"",use:t.usage,cat:"Type",status:t.status}));
+DS.border.tokens.forEach(t=>TOKENS.push({name:t.name,light:t.value,dark:"",use:t.usage,cat:"Border",status:t.status}));
+/* Light-theme value of a token, for previews that always show the light look (slides, crew) */
+const tokenValue=name=>TOKENS.find(t=>t.name===name).light;
 
 const COMPS=[
  ["Actions",[["Button","button","In review"],["Icon button",0,"Draft","Round button with one icon, for toolbars and cards"],["Link",0,"Draft","Inline text link in orange-text"],["Button group",0,"Draft","Two or three related buttons"]]],
@@ -2274,7 +2224,8 @@ renderTokens();
 function cssText(){
   const resolve=v=>v.startsWith("{")?`var(--${v.slice(1,-1)})`:v;
   const val=t=>t.cat==="Type"?null:resolve(t.light);
-  let s="/* LVL HUB tokens v0.4.59 */\n:root {\n"+TOKENS.filter(t=>t.cat!=="Type").map(t=>`  --${t.name}: ${val(t)};`).join("\n")+'\n  --font-display: "Fredoka", system-ui, sans-serif;\n  --font-text: "Nunito Sans", system-ui, sans-serif;\n  --font-mono: "DM Mono", ui-monospace, monospace;\n  --font-ar: "Rubik", "Noto Sans Arabic", system-ui, sans-serif;\n}\n';
+  const fontLines=[["display","font-display"],["text","font-text"],["mono","font-mono"],["ar","font-ar"]].map(([key,name])=>`  --${name}: ${DS.type.families[key]};`).join("\n");
+  let s="/* LVL HUB tokens v"+VERSION+" */\n:root {\n"+TOKENS.filter(t=>t.cat!=="Type").map(t=>`  --${t.name}: ${val(t)};`).join("\n")+"\n"+fontLines+"\n}\n";
   s+='@media (prefers-color-scheme: dark) {\n  :root {\n'+TOKENS.filter(t=>t.cat==="Colour"&&t.dark!==t.light).map(t=>`    --${t.name}: ${resolve(t.dark)};`).join("\n")+"\n  }\n}\n";
   return s;
 }
@@ -2296,6 +2247,8 @@ function renderComps(){
 document.querySelector("[data-page=components] .views").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(!b)return;view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderComps()});
 renderComps();
 
+
+document.querySelectorAll("[data-version]").forEach(e=>e.textContent=VERSION);
 
 /* stats */
 const counts={tokens:TOKENS.length,components:ALL.length,stable:ALL.filter(c=>c.status!=="Draft").length};

@@ -1,0 +1,90 @@
+/* LVL HUB tokens v0.4.59. Generated from tokens.json by scripts/build.mjs. Don't edit by hand. */
+:root {
+  --orange: #F25C14;
+  --midnight: #182240;
+  --power-up: #A150F2;
+  --guild: #4E41A6;
+  --xp-lime: #C7D93D;
+  --white: #FFFFFF;
+  --orange-text: #C2410C;
+  --surface-page: #FAF8F6;
+  --surface-card: #FFFFFF;
+  --text-primary: #182240;
+  --text-body: #4A4F66;
+  --text-muted: #646A80;
+  --line: #E6E3EA;
+  --accent: var(--orange);
+  --on-accent: var(--white);
+  --surface-sunk: #F2EFEC;
+  --orange-hover: #FF7A3D;
+  --orange-pressed: #FF9461;
+  --focus-ring: #4E41A6;
+  --critical: #D92D20;
+  --critical-text: #B42318;
+  --tint-orange: #FEEDE4;
+  --tint-guild: #ECEAF7;
+  --tint-lime: #F4F7D8;
+  --tint-critical: #FDECEA;
+  --tint-power: #F4EAFE;
+  --scrim: rgba(24,34,64,.6);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --space-5: 64px;
+  --space-6: 120px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 40px;
+  --radius-pill: 999px;
+  --radius-icon: 22.4%;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --border-input: 2px;
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-text: "Nunito Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-ar: "Rubik", "Noto Sans Arabic", system-ui, sans-serif;
+}
+/* Dark: follows the device unless a page sets data-theme="light" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --orange-text: #FF7A3D;
+    --surface-page: #182240;
+    --surface-card: #222C52;
+    --text-primary: #FFFFFF;
+    --text-body: #D4D7E5;
+    --text-muted: #A9AEC6;
+    --line: #343E66;
+    --surface-sunk: #141C36;
+    --focus-ring: #C7D93D;
+    --critical: #F97066;
+    --critical-text: #FDA29B;
+    --tint-orange: #3A2A2E;
+    --tint-guild: #2C2D5E;
+    --tint-lime: #2F3A35;
+    --tint-critical: #3B2233;
+    --tint-power: #33295E;
+    --scrim: rgba(8,12,26,.72);
+  }
+}
+/* Dark: when a page sets data-theme="dark" */
+:root[data-theme="dark"] {
+  --orange-text: #FF7A3D;
+  --surface-page: #182240;
+  --surface-card: #222C52;
+  --text-primary: #FFFFFF;
+  --text-body: #D4D7E5;
+  --text-muted: #A9AEC6;
+  --line: #343E66;
+  --surface-sunk: #141C36;
+  --focus-ring: #C7D93D;
+  --critical: #F97066;
+  --critical-text: #FDA29B;
+  --tint-orange: #3A2A2E;
+  --tint-guild: #2C2D5E;
+  --tint-lime: #2F3A35;
+  --tint-critical: #3B2233;
+  --tint-power: #33295E;
+  --scrim: rgba(8,12,26,.72);
+}
