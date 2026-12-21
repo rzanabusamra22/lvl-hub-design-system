@@ -2212,11 +2212,13 @@ document.getElementById("slideGrid").innerHTML=SL.map(s=>`<div class="slide" id=
 let tkCat="All";
 const cats=["All","Colour","Type","Spacing","Radius","Border","Proposed"];
 document.getElementById("tkCats").innerHTML=cats.map(c=>`<button class="fchip" data-cat="${c}" aria-pressed="${c==="All"}">${c}</button>`).join("");
+/* Text someone typed is shown as text, never run as HTML */
+const escapeHtml=text=>text.replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function renderTokens(){
   const q=document.getElementById("tkSearch").value.trim().toLowerCase();
   const list=TOKENS.filter(t=>(tkCat==="All"||t.cat===tkCat||(tkCat==="Proposed"&&t.status==="Proposed"))&&(!q||(t.name+" "+t.use+" "+t.light).toLowerCase().includes(q)));
   document.getElementById("tkCount").textContent=`${list.length} of ${TOKENS.length} tokens`;
-  document.getElementById("tkTable").innerHTML=`<tr><th>Token</th><th>Category</th><th>Light or default</th><th>Dark</th><th>Use</th><th>Status</th></tr>`+(list.length?list.map(t=>`<tr><td><code>${t.name}</code></td><td>${t.cat}</td><td>${t.cat==="Colour"?swatchCell(t.light):""}<button class="copy" data-copy="${t.light}">${t.light}</button></td><td>${t.dark?(t.cat==="Colour"?swatchCell(t.dark):"")+`<button class="copy" data-copy="${t.dark}">${t.dark}</button>`:"—"}</td><td>${t.use}</td><td><span class="status ${t.status==="Stable"?"st-stable":"st-proposed"}">${t.status}</span></td></tr>`).join(""):`<tr><td colspan="6">No tokens match "${q}". Try a colour name or a category</td></tr>`);
+  document.getElementById("tkTable").innerHTML=`<tr><th>Token</th><th>Category</th><th>Light or default</th><th>Dark</th><th>Use</th><th>Status</th></tr>`+(list.length?list.map(t=>`<tr><td><code>${t.name}</code></td><td>${t.cat}</td><td>${t.cat==="Colour"?swatchCell(t.light):""}<button class="copy" data-copy="${t.light}">${t.light}</button></td><td>${t.dark?(t.cat==="Colour"?swatchCell(t.dark):"")+`<button class="copy" data-copy="${t.dark}">${t.dark}</button>`:"—"}</td><td>${t.use}</td><td><span class="status ${t.status==="Stable"?"st-stable":"st-proposed"}">${t.status}</span></td></tr>`).join(""):`<tr><td colspan="6">No tokens match "${escapeHtml(q)}". Try a colour name or a category</td></tr>`);
 }
 document.getElementById("tkSearch").addEventListener("input",renderTokens);
 document.getElementById("tkCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;tkCat=b.dataset.cat;document.querySelectorAll("#tkCats .fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTokens()});
