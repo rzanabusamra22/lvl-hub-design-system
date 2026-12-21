@@ -21,6 +21,7 @@
   --focus-ring: #4E41A6;
   --critical: #D92D20;
   --critical-text: #B42318;
+  --on-critical: #FFFFFF;
   --tint-orange: #FEEDE4;
   --tint-guild: #ECEAF7;
   --tint-lime: #F4F7D8;
@@ -60,6 +61,7 @@
     --focus-ring: #C7D93D;
     --critical: #F97066;
     --critical-text: #FDA29B;
+    --on-critical: #182240;
     --tint-orange: #3A2A2E;
     --tint-guild: #2C2D5E;
     --tint-lime: #2F3A35;
@@ -81,6 +83,7 @@
   --focus-ring: #C7D93D;
   --critical: #F97066;
   --critical-text: #FDA29B;
+  --on-critical: #182240;
   --tint-orange: #3A2A2E;
   --tint-guild: #2C2D5E;
   --tint-lime: #2F3A35;

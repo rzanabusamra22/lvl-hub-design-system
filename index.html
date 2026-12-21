@@ -128,7 +128,7 @@ a.card:hover{border-color:var(--orange)}
 .lh-btn.ghost:hover{background:var(--surface-sunk)}
 .lh-btn.reward{background:var(--xp-lime);color:var(--midnight)}
 .lh-btn.reward:hover{background:#D3E35A}
-.lh-btn.danger{background:var(--critical);color:var(--white)}
+.lh-btn.danger{background:var(--critical);color:var(--on-critical)}
 .lh-btn[disabled]{background:var(--surface-sunk);color:var(--text-muted);border-color:transparent;cursor:not-allowed;transform:none}
 .lh-btn svg{width:18px;height:18px}
 .lh-btn .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:sp 0.8s linear infinite}
@@ -1580,10 +1580,10 @@ a.crew:hover{border-color:var(--orange)}
   <div class="stage sunk" style="padding:14px"><button class="lh-btn primary sm" id="copyCss">Copy tokens.css</button><span class="count">Light values, with dark overrides</span></div>
   <h3>What the export contains</h3>
   <ul>
-    <li><b>41 of the 57 tokens</b> as custom properties with their canonical names, like <code>--orange</code>, <code>--surface-page</code>, <code>--focus-ring</code>, <code>--space-4</code> and <code>--radius-md</code>: every Colour, Spacing, Radius and Border token</li>
+    <li><b>42 of the 58 tokens</b> as custom properties with their canonical names, like <code>--orange</code>, <code>--surface-page</code>, <code>--focus-ring</code>, <code>--space-4</code> and <code>--radius-md</code>: every Colour, Spacing, Radius and Border token</li>
     <li><b>Four font stacks:</b> <code>--font-display</code>, <code>--font-text</code>, <code>--font-mono</code> and <code>--font-ar</code></li>
     <li><b>Aliases resolved:</b> <code>accent</code> becomes <code>var(--orange)</code> and <code>on-accent</code> becomes <code>var(--midnight)</code></li>
-    <li><b>Dark overrides</b> for the 17 colour tokens whose dark value differs, inside <code>@media (prefers-color-scheme: dark)</code></li>
+    <li><b>Dark overrides</b> for the 18 colour tokens whose dark value differs, inside <code>@media (prefers-color-scheme: dark)</code></li>
   </ul>
   <div class="callout warn"><span class="ic">!</span><div><p><b>Limits.</b> The 16 Type tokens are composite (family, weight, size and line height), so they aren't exported; use the values on <a href="#typography">Typography</a> and <a href="#arabic" data-jump="ar-scale">Arabic &amp; RTL</a>. The export follows the device's light or dark setting only, not this site's Light and Dark switch. It includes Proposed tokens, and copying one doesn't make it Stable</p></div></div>
   <p class="count">Checked on 16 Nov 2026: the output parses as valid CSS, every value matches the reference, and the light and dark values match the theme tables. One gap was fixed: <code>--font-ar</code> was used in examples on Typography and Arabic &amp; RTL but missing from the export. It now uses the stack documented on Arabic &amp; RTL</p>
@@ -1809,7 +1809,7 @@ a.crew:hover{border-color:var(--orange)}
   <details><summary>Secondary</summary><div><p>Alternative actions next to a primary. Transparent fill, 2 px border and label in <code>text-primary</code></p></div></details>
   <details><summary>Ghost</summary><div><p>Low-emphasis actions such as Cancel or Show more. No fill or border; hover fill <code>surface-sunk</code></p></div></details>
   <details><summary>Reward</summary><div><p>Only for progress tied to a real outcome: Mark step done, Finish budget, Complete a learning milestone. Fill <code>xp-lime</code>, label <code>midnight</code> (10:1), crown icon allowed. One per screen</p><div class="callout rule"><span class="ic">i</span><div><p>XP Lime means real progress. Using Reward for ordinary actions makes every finished step feel smaller</p></div></div></div></details>
-  <details><summary>Danger <span class="status st-proposed">Proposed</span></summary><div><p>Irreversible actions: Delete question, Leave the pilot. Fill <code>critical</code>, white label. Always confirm with a Dialog</p></div></details>
+  <details><summary>Danger <span class="status st-proposed">Proposed</span></summary><div><p>Irreversible actions: Delete question, Leave the pilot. Fill <code>critical</code>, label <code>on-critical</code> (white on light, Midnight on dark). Always confirm with a Dialog</p></div></details>
   <h2 id="button-s4">4. Sizes</h2>
   <div class="stage"><button class="lh-btn primary sm">Small · 36</button><button class="lh-btn primary">Medium · 44</button><button class="lh-btn primary lg">Large · 56</button></div>
   <div class="tbl-wrap"><table><tr><th>Size</th><th>Height</th><th>Padding</th><th>Use</th></tr>
@@ -1843,7 +1843,7 @@ a.crew:hover{border-color:var(--orange)}
   <li><b>Target size:</b> how big a button looks and how big its tap area is can differ. The Small button is 36 px tall, which passes WCAG 2.2 Target Size Minimum (24×24 px) but sits under our 44×44 px recommendation, so give it extra tap space around it. The 36 px look stays the same. Tap areas must never overlap, and touch and pointer use both need testing</li>
   <li>The live preview shows the looks only. It isn't proof of accessibility. See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
   <h2 id="button-s10">10. Tokens</h2>
-  <p><code>orange</code> <code>orange-hover</code> <code>orange-pressed</code> <code>midnight</code> <code>xp-lime</code> <code>critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-pill</code> <code>space-1</code></p>
+  <p><code>orange</code> <code>orange-hover</code> <code>orange-pressed</code> <code>midnight</code> <code>xp-lime</code> <code>critical</code> <code>on-critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-pill</code> <code>space-1</code></p>
   <h2 id="button-s11">11. Code</h2>
 <pre><span class="c">&lt;!-- HTML + tokens.css --&gt;</span>
 &lt;button class=<span class="s">"lh-btn primary"</span>&gt;Ask a question&lt;/button&gt;
