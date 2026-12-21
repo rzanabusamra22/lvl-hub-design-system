@@ -1,12 +1,14 @@
 // Safety checks for the design system. Run before every commit: node scripts/check.mjs
 // Exits with an error if anything an agent or a person could get wrong has slipped in.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const NAME_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const COLOR_PATTERN = /^(#[0-9A-Fa-f]{6}|rgba?\([0-9.,\s]+\)|\{[a-z0-9-]+\})$/;
 const STATUSES = ["Stable", "Proposed"];
 const MIN_TEXT_CONTRAST = 4.5;
+// Pages stay short enough to read in a couple of minutes (code examples and pictures don't count)
+const MAX_WORDS_PER_PAGE = 450;
 // Text/background pairs that must stay readable in BOTH themes: [text token, background token]
 const REQUIRED_PAIRS = [
   ["on-accent", "accent"],
@@ -28,7 +30,7 @@ const colors = ds.color.tokens;
 const byName = new Map(colors.map((t) => [t.name, t]));
 
 // 1. Every token: valid unique name, a usage note, a known status
-const allTokens = [...colors, ...ds.spacing.tokens, ...ds.radius.tokens, ...ds.border.tokens, ...ds.type.familyTokens,
+const allTokens = [...colors, ...ds.spacing.tokens, ...ds.radius.tokens, ...ds.border.tokens, ...ds.breakpoint.tokens, ...ds.duration.tokens, ...ds.type.familyTokens,
   ...ds.type.groups.flatMap((g) => g.styles)];
 const seen = new Set();
 for (const t of allTokens) {
@@ -70,8 +72,25 @@ for (const theme of ["light", "dark"]) for (const [text, ground] of REQUIRED_PAI
 try { execFileSync("node", ["scripts/build.mjs", "--check"], { stdio: "pipe" }); }
 catch (e) { problems.push(String(e.stderr || e.message).trim()); }
 
+// 4b. The docs site is up to date with the markdown pages
+try { execFileSync("node", ["scripts/build-site.mjs", "--check"], { stdio: "pipe" }); }
+catch (e) { problems.push(String(e.stderr || e.message).trim()); }
+
+// 4c. Every page stays under the word limit
+const pageFiles = [
+  ...readdirSync("docs").filter((f) => f.endsWith(".md")).map((f) => `docs/${f}`),
+  ...readdirSync("components").map((d) => `components/${d}/README.md`),
+];
+for (const file of pageFiles) {
+  const words = readFileSync(file, "utf8")
+    .replace(/^---\n[\s\S]*?\n---\n/, "").replace(/```[\s\S]*?```/g, "").replace(/<!--[\s\S]*?-->/g, "")
+    .match(/[\p{L}\p{N}'’-]+/gu) ?? [];
+  if (words.length > MAX_WORDS_PER_PAGE) problems.push(`${file} has ${words.length} words (limit ${MAX_WORDS_PER_PAGE}). Cut, or split the page`);
+}
+
 // 5. No raw brand hex inside styles in index.html (shown-as-text examples are fine)
-const html = readFileSync("index.html", "utf8");
+// Code examples (<pre>) may show a raw value on purpose, as a "Don't"
+const html = readFileSync("index.html", "utf8").replace(/<pre>[\s\S]*?<\/pre>/g, "");
 const styleChunks = [...html.matchAll(/style="[^"]*"|style:[^;"]*|background:[^;"}]*|color:[^;"}]*/g)].map((m) => m[0]);
 for (const hex of BRAND_HEX) {
   const hits = styleChunks.filter((c) => c.toUpperCase().includes(hex)).length;
@@ -82,4 +101,4 @@ if (problems.length) {
   console.error(`✗ ${problems.length} problem(s):\n- ` + problems.join("\n- "));
   process.exit(1);
 }
-console.log(`✓ All checks passed: ${allTokens.length} tokens, ${REQUIRED_PAIRS.length * 2} contrast pairs, generated files fresh, no raw brand hex`);
+console.log(`✓ All checks passed: ${allTokens.length} tokens, ${REQUIRED_PAIRS.length * 2} contrast pairs, ${pageFiles.length} pages under ${MAX_WORDS_PER_PAGE} words, generated files fresh, no raw brand hex`);
