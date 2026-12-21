@@ -19,6 +19,7 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nav-muted:#8C92AE; color-scheme:dark;}}
 :root[data-theme="dark"]{--nav-muted:#8C92AE; color-scheme:dark;}
 
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--surface-page);color:var(--text-body);font-family:var(--f-text);font-size:16px;line-height:1.6}
@@ -420,8 +421,9 @@ a.crew:hover{border-color:var(--orange)}
 <section class="page" data-page="home" data-title="Overview">
   <div class="cover" role="img" aria-label="LVL HUB cover: the logo beside flat blocks of orange, Midnight, Power-up, Guild and XP Lime">
     <div class="cv-main">
-      <span class="eyebrow">Design system · v0.4.19</span>
-      <svg viewBox="0 0 628.00 544.00" class="cv-logo"><use href="#logo"/></svg>
+      <h1 class="sr-only">LVL HUB Design System</h1>
+      <span class="eyebrow">Design system · v<span data-version>0.4.19</span></span>
+      <svg viewBox="0 0 628.00 544.00" class="cv-logo" aria-hidden="true"><use href="#logo"/></svg>
       <p class="cv-motto">Your next step starts with us</p>
       <p>The design system for an Arabic-first youth community</p>
     </div>
@@ -588,7 +590,7 @@ a.crew:hover{border-color:var(--orange)}
 
   <h2 id="p-nav">Finding your way</h2>
   <ul>
-    <li>The sidebar has six groups: Getting started, Foundations, Characters, Reference, Components. The current page is marked with a dot</li>
+    <li>The sidebar has five groups: Getting started, Foundations, Characters, Reference, Components. The current page is marked with a dot</li>
     <li>Most pages have a row of section links under the title, and Previous and Next buttons at the bottom that follow the sidebar order</li>
     <li>Draft components open a shared Draft page from the <a href="#components">gallery</a>. Unknown addresses go to Overview</li>
     <li>On phones, use Menu to open the sidebar and Close to shut it</li>
