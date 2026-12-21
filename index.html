@@ -1795,28 +1795,28 @@ a.crew:hover{border-color:var(--orange)}
   <p class="lead">Buttons start an action: ask a question, save an answer, finish a step</p>
   <div class="toc"></div></div>
   <div class="stage"><span class="cap">Live preview</span><button class="lh-btn primary">Ask a question</button><button class="lh-btn secondary">Save answer</button><button class="lh-btn ghost">Cancel</button><button class="lh-btn reward"><svg viewBox="0 0 379.99 309.99"><use href="#crown"/></svg>Mark step done</button><button class="lh-btn danger">Delete question</button><button class="lh-btn primary" disabled>Pilot full</button><button class="lh-btn primary" aria-busy="true"><span class="spin"></span>Posting</button><span class="cap" style="margin-top:6px">Arabic</span><div dir="rtl" lang="ar" style="display:flex;gap:14px;flex-wrap:wrap"><button class="lh-btn primary" style="font-family:var(--f-ar);font-weight:700">اسأل سؤالك</button><button class="lh-btn reward" style="font-family:var(--f-ar);font-weight:700"><svg viewBox="0 0 379.99 309.99"><use href="#crown"/></svg>خلّصت الخطوة</button><button class="lh-btn ghost" style="font-family:var(--f-ar);font-weight:700">إلغاء</button></div></div>
-  <h2 id="s1">1. Overview</h2>
+  <h2 id="button-s1">1. Overview</h2>
   <p><b>Use it</b> to perform an action on the current screen or in a dialog</p>
   <p><b>Don't use it</b> to go to another page (use Link) or to switch a setting on or off (use Switch)</p>
-  <h2 id="s2">2. Anatomy</h2>
+  <h2 id="button-s2">2. Anatomy</h2>
   <div class="tbl-wrap"><table><tr><th>#</th><th>Part</th><th>Required</th><th>Notes</th></tr>
   <tr><td>1</td><td>Container</td><td>Yes</td><td><code>radius-pill</code>, fill by variant</td></tr>
   <tr><td>2</td><td>Label</td><td>Yes</td><td><code>ui-label</code>, Nunito Sans 800, sentence case</td></tr>
   <tr><td>3</td><td>Leading icon</td><td>No</td><td>18 px rounded-stroke icon, or the crown on Reward only</td></tr>
   <tr><td>4</td><td>Spinner</td><td>Loading only</td><td>Replaces the icon, width stays the same</td></tr></table></div>
-  <h2 id="s3">3. Variants</h2>
+  <h2 id="button-s3">3. Variants</h2>
   <details open><summary>Primary</summary><div><p>The single main action on a screen. Fill <code>orange</code>, label <code>midnight</code> (4.7:1). White labels are not allowed at button size because white on orange is only 3.3:1</p></div></details>
   <details><summary>Secondary</summary><div><p>Alternative actions next to a primary. Transparent fill, 2 px border and label in <code>text-primary</code></p></div></details>
   <details><summary>Ghost</summary><div><p>Low-emphasis actions such as Cancel or Show more. No fill or border; hover fill <code>surface-sunk</code></p></div></details>
   <details><summary>Reward</summary><div><p>Only for progress tied to a real outcome: Mark step done, Finish budget, Complete a learning milestone. Fill <code>xp-lime</code>, label <code>midnight</code> (10:1), crown icon allowed. One per screen</p><div class="callout rule"><span class="ic">i</span><div><p>XP Lime means real progress. Using Reward for ordinary actions makes every finished step feel smaller</p></div></div></div></details>
   <details><summary>Danger <span class="status st-proposed">Proposed</span></summary><div><p>Irreversible actions: Delete question, Leave the pilot. Fill <code>critical</code>, white label. Always confirm with a Dialog</p></div></details>
-  <h2 id="s4">4. Sizes</h2>
+  <h2 id="button-s4">4. Sizes</h2>
   <div class="stage"><button class="lh-btn primary sm">Small · 36</button><button class="lh-btn primary">Medium · 44</button><button class="lh-btn primary lg">Large · 56</button></div>
   <div class="tbl-wrap"><table><tr><th>Size</th><th>Height</th><th>Padding</th><th>Use</th></tr>
   <tr><td>sm</td><td>36 px</td><td>16 px</td><td>Cards, tables, dense lists</td></tr>
   <tr><td>md</td><td>44 px</td><td>22 px</td><td>Default</td></tr>
   <tr><td>lg</td><td>56 px</td><td>28 px</td><td>Mobile main action, hero call to action</td></tr></table></div>
-  <h2 id="s5">5. States</h2>
+  <h2 id="button-s5">5. States</h2>
   <div class="tbl-wrap"><table><tr><th>State</th><th>Primary</th><th>Tokens</th></tr>
   <tr><td>Default</td><td>Orange fill</td><td><code>orange</code>, <code>midnight</code></td></tr>
   <tr><td>Hover</td><td>Lighter orange (keeps Midnight above 4.5:1)</td><td><code>orange-hover</code> <span class="status st-proposed">Proposed</span></td></tr>
@@ -1825,7 +1825,7 @@ a.crew:hover{border-color:var(--orange)}
   <tr><td>Loading</td><td>Spinner, label stays, not clickable</td><td>—</td></tr>
   <tr><td>Disabled</td><td>Flat grey fill, muted label</td><td><code>surface-sunk</code>, <code>text-muted</code></td></tr>
   <tr><td>Error</td><td>Not applicable: a failed action ends Loading and reports through an Alert (see Behaviour)</td><td>—</td></tr></table></div>
-  <h2 id="s6">6. Behaviour</h2>
+  <h2 id="button-s6">6. Behaviour</h2>
   <ul><li>Width hugs the label, minimum 96 px</li><li>Switch to Loading on click until the request finishes, so a question isn't posted twice</li><li>In a group, the primary sits at the end; gap <code>space-1</code></li><li>Right-to-left (Arabic): icon and order mirror</li></ul>
   <h3>From click to result</h3>
   <div class="tbl-wrap"><table><tr><th>Stage</th><th>What happens</th></tr>
@@ -1834,17 +1834,17 @@ a.crew:hover{border-color:var(--orange)}
   <tr><td>Success</td><td>Loading ends and the result shows in the right feedback component, such as an <a href="#alert">Alert</a>. Ordinary success never uses Reward styling</td></tr>
   <tr><td>Failure</td><td>Loading ends, the button works again if retrying makes sense, the message says what failed and how to fix it, and anything typed is kept. Never leave the button stuck disabled</td></tr>
   <tr><td>Disabled</td><td>Can't be activated and must look clearly different. It never explains itself, so add nearby text saying what's needed, for example "Add a title to post your question"</td></tr></table></div>
-  <h2 id="s7">7. Content</h2>
+  <h2 id="button-s7">7. Content</h2>
   <ul><li>Start with a verb: "Ask a question", "Mark step done"</li><li>One to three words, sentence case, no full stop</li><li>Be specific: "Delete question", not "OK"</li></ul>
-  <h2 id="s8">8. Do and don't</h2>
+  <h2 id="button-s8">8. Do and don't</h2>
   <div class="dodont"><div class="dd do"><h4>Do</h4><ul><li>One Primary per screen</li><li>Pair Danger with a confirmation Dialog</li><li>Keep Reward for real progress</li></ul></div><div class="dd dont"><h4>Don't</h4><ul><li>Put white text on an orange button</li><li>Add shadows or gradients</li><li>Use all caps</li></ul></div></div>
-  <h2 id="s9">9. Accessibility</h2>
+  <h2 id="button-s9">9. Accessibility</h2>
   <ul><li>Use a native <code>&lt;button&gt;</code>; Enter and Space activate it</li><li>Icon-only buttons need <code>aria-label</code></li><li>Loading sets <code>aria-busy="true"</code></li><li>Targets at least 44×44 px</li>
   <li><b>Target size:</b> how big a button looks and how big its tap area is can differ. The Small button is 36 px tall, which passes WCAG 2.2 Target Size Minimum (24×24 px) but sits under our 44×44 px recommendation, so give it extra tap space around it. The 36 px look stays the same. Tap areas must never overlap, and touch and pointer use both need testing</li>
   <li>The live preview shows the looks only. It isn't proof of accessibility. See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
-  <h2 id="s10">10. Tokens</h2>
+  <h2 id="button-s10">10. Tokens</h2>
   <p><code>orange</code> <code>orange-hover</code> <code>orange-pressed</code> <code>midnight</code> <code>xp-lime</code> <code>critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-pill</code> <code>space-1</code></p>
-  <h2 id="s11">11. Code</h2>
+  <h2 id="button-s11">11. Code</h2>
 <pre><span class="c">&lt;!-- HTML + tokens.css --&gt;</span>
 &lt;button class=<span class="s">"lh-btn primary"</span>&gt;Ask a question&lt;/button&gt;
 &lt;button class=<span class="s">"lh-btn reward"</span>&gt;Mark step done&lt;/button&gt;
@@ -1854,7 +1854,7 @@ a.crew:hover{border-color:var(--orange)}
 .lh-btn.primary { background: var(<span class="k">--orange</span>); color: var(<span class="k">--midnight</span>); }
 .lh-btn.primary:hover { background: var(<span class="k">--orange-hover</span>); }
 .lh-btn.reward { background: var(<span class="k">--xp-lime</span>); color: var(<span class="k">--midnight</span>); }</pre>
-  <h2 id="s12">12. Related</h2>
+  <h2 id="button-s12">12. Related</h2>
   <p><a href="#dialog">Dialog</a> · Icon button · Link · Button group</p>
 </section>
 
@@ -1868,28 +1868,28 @@ a.crew:hover{border-color:var(--orange)}
     <div class="lh-field"><label for="tf2">Email</label><input id="tf2" class="lh-input invalid" value="dana@" aria-invalid="true" aria-describedby="tf2e"><span class="err" id="tf2e">Add the part after @, like gmail.com</span></div>
     <div class="lh-field"><label for="tf3">Graduation year</label><input id="tf3" class="lh-input" value="2025" disabled></div>
   </div>
-  <h2 id="s1">1. Overview</h2>
+  <h2 id="text-field-s1">1. Overview</h2>
   <p><b>Use it</b> for free text on one line, or several lines with Multiline</p>
   <p><b>Don't use it</b> to choose from a known list (use Select) or for dates (use Date picker)</p>
-  <h2 id="s2">2. Anatomy</h2>
+  <h2 id="text-field-s2">2. Anatomy</h2>
   <div class="tbl-wrap"><table><tr><th>#</th><th>Part</th><th>Required</th><th>Notes</th></tr>
   <tr><td>1</td><td>Label</td><td>Yes</td><td>Nunito Sans 700, <code>text-primary</code>, always above the field</td></tr>
   <tr><td>2</td><td>Container</td><td>Yes</td><td>44 px, <code>radius-sm</code>, 2 px <code>line</code>, fill <code>surface-card</code></td></tr>
   <tr><td>3</td><td>Value / placeholder</td><td>Yes</td><td><code>ui-body</code>; placeholder <code>text-muted</code></td></tr>
   <tr><td>4</td><td>Icon or action</td><td>No</td><td>Search, clear, show password</td></tr>
   <tr><td>5</td><td>Hint or error</td><td>No</td><td><code>ui-small</code> below the field</td></tr></table></div>
-  <h2 id="s3">3. Variants</h2>
+  <h2 id="text-field-s3">3. Variants</h2>
   <details open><summary>Default</summary><div><p>One line of text</p></div></details>
   <details><summary>With icon</summary><div><p>A leading icon (search, @) or trailing action (clear, show password)</p></div></details>
   <details><summary>Multiline</summary><div><p>For question details and answers. Starts at 3 rows, grows to 8, then scrolls. Shows a character count</p></div></details>
   <details><summary>Read-only</summary><div><p>Can be selected and copied but not changed. Fill <code>surface-sunk</code></p></div></details>
-  <h2 id="s4">4. Sizes</h2><p>One size: 44 px. On dense admin tables a 36 px version may be used</p>
-  <h2 id="s5">5. States</h2>
+  <h2 id="text-field-s4">4. Sizes</h2><p>One size: 44 px. On dense admin tables a 36 px version may be used</p>
+  <h2 id="text-field-s5">5. States</h2>
   <div class="tbl-wrap"><table><tr><th>State</th><th>Change</th><th>Tokens</th></tr>
   <tr><td>Default</td><td>2 px border</td><td><code>line</code></td></tr><tr><td>Hover</td><td>Darker border</td><td><code>text-muted</code></td></tr>
   <tr><td>Focus</td><td>Border and soft ring</td><td><code>focus-ring</code></td></tr><tr><td>Error</td><td>Red border, message below</td><td><code>critical</code>, <code>critical-text</code> <span class="status st-proposed">Proposed</span></td></tr>
   <tr><td>Disabled</td><td>Sunk fill, muted text</td><td><code>surface-sunk</code>, <code>text-muted</code></td></tr></table></div>
-  <h2 id="s6">6. Behaviour</h2><ul><li>Check the value when people leave the field, not on every key</li><li>Labels never float or disappear</li><li>Emails and phone numbers stay left-to-right in Arabic layouts</li></ul>
+  <h2 id="text-field-s6">6. Behaviour</h2><ul><li>Check the value when people leave the field, not on every key</li><li>Labels never float or disappear</li><li>Emails and phone numbers stay left-to-right in Arabic layouts</li></ul>
   <h3>Validation</h3>
   <ul>
     <li><b>When:</b> when someone leaves the field, and again when they submit. Never before they've typed anything</li>
@@ -1903,18 +1903,18 @@ a.crew:hover{border-color:var(--orange)}
   <p>Starts at 3 rows, grows to 8, then scrolls, with a character count. Where a limit applies, link the count to the field with <code>aria-describedby</code>, and announce it only near the limit, not on every key. No limit is set yet</p>
   <h3>Arabic and mixed input</h3>
   <p>Arabic fields accept RTL input, while emails and phone numbers stay LTR. Mixed values keep their characters in readable order, labels and errors follow the interface language, direction never changes the stored or copied value, and paste always works. More on <a href="#arabic" data-jump="ar-forms">Arabic &amp; RTL</a></p>
-  <h2 id="s7">7. Content</h2><ul><li>Labels are short nouns: "Field of study", not "Please enter your field of study"</li><li>Errors say how to fix it: "Add the part after @", not "Invalid input"</li></ul>
-  <h2 id="s8">8. Do and don't</h2>
+  <h2 id="text-field-s7">7. Content</h2><ul><li>Labels are short nouns: "Field of study", not "Please enter your field of study"</li><li>Errors say how to fix it: "Add the part after @", not "Invalid input"</li></ul>
+  <h2 id="text-field-s8">8. Do and don't</h2>
   <div class="dodont"><div class="dd do"><h4>Do</h4><ul><li>Always show a visible label</li><li>Put the error right under its field</li></ul></div><div class="dd dont"><h4>Don't</h4><ul><li>Use the placeholder as the label</li><li>Block paste</li><li>Show errors before someone has typed</li></ul></div></div>
-  <h2 id="s9">9. Accessibility</h2><ul><li>Link label with <code>for</code>/<code>id</code>, hint and error with <code>aria-describedby</code></li><li>Errors set <code>aria-invalid="true"</code></li><li>Set <code>autocomplete</code> and <code>inputmode</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
-  <h2 id="s10">10. Tokens</h2><p><code>surface-card</code> <code>surface-sunk</code> <code>line</code> <code>text-primary</code> <code>text-muted</code> <code>focus-ring</code> <code>critical</code> <code>critical-text</code> <code>radius-sm</code> <code>space-1</code></p>
-  <h2 id="s11">11. Code</h2>
+  <h2 id="text-field-s9">9. Accessibility</h2><ul><li>Link label with <code>for</code>/<code>id</code>, hint and error with <code>aria-describedby</code></li><li>Errors set <code>aria-invalid="true"</code></li><li>Set <code>autocomplete</code> and <code>inputmode</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
+  <h2 id="text-field-s10">10. Tokens</h2><p><code>surface-card</code> <code>surface-sunk</code> <code>line</code> <code>text-primary</code> <code>text-muted</code> <code>focus-ring</code> <code>critical</code> <code>critical-text</code> <code>radius-sm</code> <code>space-1</code></p>
+  <h2 id="text-field-s11">11. Code</h2>
 <pre>&lt;div class=<span class="s">"lh-field"</span>&gt;
   &lt;label for=<span class="s">"tag"</span>&gt;Field of study&lt;/label&gt;
   &lt;input id=<span class="s">"tag"</span> class=<span class="s">"lh-input"</span> aria-describedby=<span class="s">"tag-hint"</span>&gt;
   &lt;span id=<span class="s">"tag-hint"</span> class=<span class="s">"hint"</span>&gt;So we match you with your field&lt;/span&gt;
 &lt;/div&gt;</pre>
-  <h2 id="s12">12. Related</h2><p><a href="#select">Select</a> · Search field · Date picker</p>
+  <h2 id="text-field-s12">12. Related</h2><p><a href="#select">Select</a> · Search field · Date picker</p>
 </section>
 
 <!-- SELECT -->
@@ -1927,24 +1927,24 @@ a.crew:hover{border-color:var(--orange)}
     <div class="lh-list" role="listbox" aria-label="City example"><div class="lh-opt">Ramallah</div><div class="lh-opt hover">Hebron</div><div class="lh-opt sel" aria-selected="true">Nablus</div><div class="lh-opt">Jenin</div></div>
     <span class="cap">The list on the right is a visual illustration only. Its options can't be focused or chosen, so it isn't an accessible implementation</span>
   </div>
-  <h2 id="s1">1. Overview</h2><p><b>Use it</b> when there are 5 or more options or space is tight</p><p><b>Don't use it</b> for 2–4 options (use Radio or Segmented control) or to trigger actions (use Menu)</p>
-  <h2 id="s2">2. Anatomy</h2>
+  <h2 id="select-s1">1. Overview</h2><p><b>Use it</b> when there are 5 or more options or space is tight</p><p><b>Don't use it</b> for 2–4 options (use Radio or Segmented control) or to trigger actions (use Menu)</p>
+  <h2 id="select-s2">2. Anatomy</h2>
   <div class="tbl-wrap"><table><tr><th>#</th><th>Part</th><th>Notes</th></tr>
   <tr><td>1</td><td>Label</td><td>Same as Text field</td></tr><tr><td>2</td><td>Trigger</td><td>Same container as Text field, chevron at the end</td></tr>
   <tr><td>3</td><td>List</td><td><code>surface-card</code>, 2 px <code>line</code>, <code>radius-md</code>, max 320 px tall</td></tr>
   <tr><td>4</td><td>Option</td><td>40 px, <code>radius-sm</code>; selected fill <code>tint-orange</code> with a check</td></tr></table></div>
-  <h2 id="s3">3. Variants</h2>
+  <h2 id="select-s3">3. Variants</h2>
   <details open><summary>Single</summary><div><p>One value. Picking an option closes the list</p></div></details>
   <details><summary>Multi</summary><div><p>Several values shown as pills in the trigger. Options have checkboxes and the list stays open</p></div></details>
   <details><summary>Searchable</summary><div><p>Adds a search box for lists over 10 options, such as fields of study or universities. Shows "No fields match 'xyz'" when empty</p></div></details>
-  <h2 id="s4">4. Sizes</h2><p>Matches Text field: 44 px</p>
-  <h2 id="s5">5. States</h2>
+  <h2 id="select-s4">4. Sizes</h2><p>Matches Text field: 44 px</p>
+  <h2 id="select-s5">5. States</h2>
   <div class="tbl-wrap"><table><tr><th>State</th><th>Tokens</th></tr><tr><td>Option hover</td><td><code>surface-sunk</code></td></tr><tr><td>Option selected</td><td><code>tint-orange</code> <span class="status st-proposed">Proposed</span>, check in <code>orange-text</code></td></tr><tr><td>Focus / open</td><td><code>focus-ring</code></td></tr><tr><td>Error</td><td><code>critical</code></td></tr></table></div>
-  <h2 id="s6">6. Behaviour</h2><ul><li>Opens below the trigger, flips above when there isn't room</li><li>On phones, opens as a bottom sheet</li><li>Most-used options first, "Other" last</li></ul>
-  <h2 id="s7">7. Content</h2><ul><li>Placeholder: "Choose a topic"</li><li>Keep options short and parallel</li></ul>
-  <h2 id="s8">8. Do and don't</h2>
+  <h2 id="select-s6">6. Behaviour</h2><ul><li>Opens below the trigger, flips above when there isn't room</li><li>On phones, opens as a bottom sheet</li><li>Most-used options first, "Other" last</li></ul>
+  <h2 id="select-s7">7. Content</h2><ul><li>Placeholder: "Choose a topic"</li><li>Keep options short and parallel</li></ul>
+  <h2 id="select-s8">8. Do and don't</h2>
   <div class="dodont"><div class="dd do"><h4>Do</h4><ul><li>Use Searchable for long lists</li><li>Pre-select a sensible default</li></ul></div><div class="dd dont"><h4>Don't</h4><ul><li>Use Select for fewer than 5 options</li><li>Hide actions inside the list</li></ul></div></div>
-  <h2 id="s9">9. Accessibility</h2><ul><li>Follows the combobox / listbox pattern</li><li>Arrow keys move, Enter picks, Esc closes and returns focus</li><li>Selected option has <code>aria-selected="true"</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
+  <h2 id="select-s9">9. Accessibility</h2><ul><li>Follows the combobox / listbox pattern</li><li>Arrow keys move, Enter picks, Esc closes and returns focus</li><li>Selected option has <code>aria-selected="true"</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
   <h3>Native or custom</h3>
   <p>The preview shows two different things. The native <code>&lt;select&gt;</code> gets keyboard, focus and screen reader behaviour from the platform. A custom list gets none of that: every behaviour below has to be built and tested. Use one pattern per variant, and don't mix roles</p>
   <div class="tbl-wrap"><table><tr><th>Variant</th><th>Pattern</th></tr>
@@ -1957,14 +1957,14 @@ a.crew:hover{border-color:var(--orange)}
   <ul><li>Typing filters the list, and arrow keys move through the results</li><li>An empty result says so, as in "No fields match 'xyz'", and is announced</li><li>The chosen option is clearly confirmed, and long labels wrap rather than being cut off</li><li>Use it for lists over 10 options</li></ul>
   <h3>Multi</h3>
   <ul><li>Each option toggles on its own, and the list stays open</li><li>Chosen values show as pills in the trigger, each with a remove button that has an accessible name</li><li>Adding or removing a value is announced</li></ul>
-  <h2 id="s10">10. Tokens</h2><p><code>surface-card</code> <code>surface-sunk</code> <code>tint-orange</code> <code>orange-text</code> <code>line</code> <code>focus-ring</code> <code>radius-sm</code> <code>radius-md</code></p>
-  <h2 id="s11">11. Code</h2>
+  <h2 id="select-s10">10. Tokens</h2><p><code>surface-card</code> <code>surface-sunk</code> <code>tint-orange</code> <code>orange-text</code> <code>line</code> <code>focus-ring</code> <code>radius-sm</code> <code>radius-md</code></p>
+  <h2 id="select-s11">11. Code</h2>
 <pre>&lt;label for=<span class="s">"topic"</span>&gt;Topic&lt;/label&gt;
 &lt;select id=<span class="s">"topic"</span> class=<span class="s">"lh-input"</span>&gt;
   &lt;option&gt;Career&lt;/option&gt;
   &lt;option&gt;Money&lt;/option&gt;
 &lt;/select&gt;</pre>
-  <h2 id="s12">12. Related</h2><p><a href="#text-field">Text field</a> · Radio group · Menu · Chip</p>
+  <h2 id="select-s12">12. Related</h2><p><a href="#text-field">Text field</a> · Radio group · Menu · Chip</p>
 </section>
 
 <!-- DIALOG -->
@@ -1974,21 +1974,21 @@ a.crew:hover{border-color:var(--orange)}
   <p class="lead">Pauses the current task to ask for a decision or a short input</p><div class="toc"></div></div>
   <div class="dlg-demo"><div class="lh-dialog" role="dialog" aria-labelledby="dlgT" aria-modal="false"><button class="x" aria-label="Close">×</button><h3 id="dlgT">Delete your question?</h3><p>It has 3 answers from graduates a year or two ahead of you. They'll be deleted too, and you can't undo this</p><div class="acts"><button class="lh-btn ghost">Keep it</button><button class="lh-btn danger">Delete question</button></div></div></div>
   <p class="count">Static preview, not a working modal, so it uses <code>aria-modal="false"</code>. A real modal Dialog sets <code>aria-modal="true"</code>, but only once modal behaviour is actually built</p>
-  <h2 id="s1">1. Overview</h2><p><b>Use it</b> to confirm something important or for short forms of 1–4 fields</p><p><b>Don't use it</b> for long forms (use a page) or for success messages (use Toast)</p>
-  <h2 id="s2">2. Anatomy</h2>
+  <h2 id="dialog-s1">1. Overview</h2><p><b>Use it</b> to confirm something important or for short forms of 1–4 fields</p><p><b>Don't use it</b> for long forms (use a page) or for success messages (use Toast)</p>
+  <h2 id="dialog-s2">2. Anatomy</h2>
   <div class="tbl-wrap"><table><tr><th>#</th><th>Part</th><th>Notes</th></tr>
   <tr><td>1</td><td>Scrim</td><td><code>scrim</code> <span class="status st-proposed">Proposed</span>: Midnight at 60%</td></tr>
   <tr><td>2</td><td>Container</td><td><code>surface-card</code>, <code>radius-lg</code>, 2 px <code>line</code>, padding 28 px. No shadow</td></tr>
   <tr><td>3</td><td>Title</td><td><code>ui-h2</code>, Fredoka</td></tr><tr><td>4</td><td>Body</td><td><code>ui-body</code>, <code>text-body</code></td></tr>
   <tr><td>5</td><td>Actions</td><td>End-aligned, main action last</td></tr><tr><td>6</td><td>Close</td><td>Round 36 px button, top end</td></tr></table></div>
-  <h2 id="s3">3. Variants</h2>
+  <h2 id="dialog-s3">3. Variants</h2>
   <details open><summary>Default</summary><div><p>Information with one or two actions</p></div></details>
   <details><summary>Confirmation</summary><div><p>Title is a question, body explains what happens, buttons name the action</p></div></details>
   <details><summary>Danger</summary><div><p>For things that can't be undone. Main action is the Danger button. Closes only through its buttons</p></div></details>
   <details><summary>Form</summary><div><p>1–4 fields. Stays open until the form saves</p></div></details>
-  <h2 id="s4">4. Sizes</h2><div class="tbl-wrap"><table><tr><th>Size</th><th>Width</th><th>Use</th></tr><tr><td>sm</td><td>440 px</td><td>Confirmations</td></tr><tr><td>md</td><td>560 px</td><td>Forms</td></tr><tr><td>Phone</td><td>Full width</td><td>Bottom sheet with <code>radius-lg</code> top corners</td></tr></table></div>
-  <h2 id="s5">5. States</h2><ul><li>Opening: scrim fades in, dialog scales from 96%, 200 ms</li><li>Saving: main button shows Loading; others are disabled</li></ul>
-  <h2 id="s6">6. Behaviour</h2><ul><li>Focus moves into the dialog and stays there; returns to the trigger on close</li><li>Esc and the scrim close Default and Form dialogs</li><li>Never stack dialogs</li></ul>
+  <h2 id="dialog-s4">4. Sizes</h2><div class="tbl-wrap"><table><tr><th>Size</th><th>Width</th><th>Use</th></tr><tr><td>sm</td><td>440 px</td><td>Confirmations</td></tr><tr><td>md</td><td>560 px</td><td>Forms</td></tr><tr><td>Phone</td><td>Full width</td><td>Bottom sheet with <code>radius-lg</code> top corners</td></tr></table></div>
+  <h2 id="dialog-s5">5. States</h2><ul><li>Opening: scrim fades in, dialog scales from 96%, 200 ms</li><li>Saving: main button shows Loading; others are disabled</li></ul>
+  <h2 id="dialog-s6">6. Behaviour</h2><ul><li>Focus moves into the dialog and stays there; returns to the trigger on close</li><li>Esc and the scrim close Default and Form dialogs</li><li>Never stack dialogs</li></ul>
   <h3>Focus</h3>
   <ul><li>On open, focus moves into the dialog to a sensible first target; for Danger, the safe action ("Keep it") or the title, never the destructive button</li><li>Focus stays inside while it's open, and keyboard order is logical in both directions and in RTL</li><li>On close, focus returns to the button that opened it, if it still exists</li></ul>
   <h3>Closing</h3>
@@ -2002,12 +2002,12 @@ a.crew:hover{border-color:var(--orange)}
   <p>Content stays usable on small screens, long content scrolls inside the dialog, focus stays visible, the bottom sheet stays readable, and the page behind can't be used while a modal is open. Sizes don't change</p>
   <h3>Reduced motion</h3>
   <p>The 200 ms opening stays as it is. People who ask for reduced motion shouldn't get the scale-up; this site already turns animation off for them</p>
-  <h2 id="s7">7. Content</h2><ul><li>Title: "Delete your question?"</li><li>Body: what changes, in numbers people care about</li><li>Buttons: verbs that match the title, never "Yes / No"</li></ul>
-  <h2 id="s8">8. Do and don't</h2>
+  <h2 id="dialog-s7">7. Content</h2><ul><li>Title: "Delete your question?"</li><li>Body: what changes, in numbers people care about</li><li>Buttons: verbs that match the title, never "Yes / No"</li></ul>
+  <h2 id="dialog-s8">8. Do and don't</h2>
   <div class="dodont"><div class="dd do"><h4>Do</h4><ul><li>Say what will be lost</li><li>Offer a friendly way out ("Keep it")</li></ul></div><div class="dd dont"><h4>Don't</h4><ul><li>Open a dialog on page load</li><li>Add a drop shadow</li><li>Use it to celebrate; use the Progress Alert or Toast</li></ul></div></div>
-  <h2 id="s9">9. Accessibility</h2><ul><li><code>role="dialog"</code> (or <code>alertdialog</code> for Danger) with <code>aria-modal="true"</code></li><li><code>aria-labelledby</code> points to the title</li><li>Close button has <code>aria-label="Close"</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
-  <h2 id="s10">10. Tokens</h2><p><code>scrim</code> <code>surface-card</code> <code>line</code> <code>text-primary</code> <code>text-body</code> <code>radius-lg</code> <code>critical</code></p>
-  <h2 id="s11">11. Code</h2>
+  <h2 id="dialog-s9">9. Accessibility</h2><ul><li><code>role="dialog"</code> (or <code>alertdialog</code> for Danger) with <code>aria-modal="true"</code></li><li><code>aria-labelledby</code> points to the title</li><li>Close button has <code>aria-label="Close"</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
+  <h2 id="dialog-s10">10. Tokens</h2><p><code>scrim</code> <code>surface-card</code> <code>line</code> <code>text-primary</code> <code>text-body</code> <code>radius-lg</code> <code>critical</code></p>
+  <h2 id="dialog-s11">11. Code</h2>
 <pre>&lt;dialog class=<span class="s">"lh-dialog"</span> aria-labelledby=<span class="s">"t"</span>&gt;
   &lt;h3 id=<span class="s">"t"</span>&gt;Delete your question?&lt;/h3&gt;
   &lt;p&gt;Its 3 answers will be deleted too.&lt;/p&gt;
@@ -2015,7 +2015,7 @@ a.crew:hover{border-color:var(--orange)}
   &lt;button class=<span class="s">"lh-btn danger"</span>&gt;Delete question&lt;/button&gt;
 &lt;/dialog&gt;
 <span class="c">// dialog.showModal() gives focus trapping and Esc for free</span></pre>
-  <h2 id="s12">12. Related</h2><p><a href="#button">Button</a> · <a href="#alert">Alert</a> · Bottom sheet · Toast</p>
+  <h2 id="dialog-s12">12. Related</h2><p><a href="#button">Button</a> · <a href="#alert">Alert</a> · Bottom sheet · Toast</p>
 </section>
 
 <!-- ALERT -->
@@ -2029,26 +2029,26 @@ a.crew:hover{border-color:var(--orange)}
     <div class="lh-alert warn"><span class="dot">!</span><div><b>Only 3 pilot spots left</b><p>Sign up by Thursday to join the first group</p></div></div>
     <div class="lh-alert crit"><span class="dot">×</span><div><b>Your question wasn't posted</b><p>Check your connection and try again. We kept what you wrote</p></div></div>
   </div>
-  <h2 id="s1">1. Overview</h2><p><b>Use it</b> for messages that should stay visible: a new answer, a finished step, a failed post</p><p><b>Don't use it</b> for quick confirmations (use Toast) or decisions that block progress (use Dialog)</p>
-  <h2 id="s2">2. Anatomy</h2>
+  <h2 id="alert-s1">1. Overview</h2><p><b>Use it</b> for messages that should stay visible: a new answer, a finished step, a failed post</p><p><b>Don't use it</b> for quick confirmations (use Toast) or decisions that block progress (use Dialog)</p>
+  <h2 id="alert-s2">2. Anatomy</h2>
   <div class="tbl-wrap"><table><tr><th>#</th><th>Part</th><th>Notes</th></tr>
   <tr><td>1</td><td>Container</td><td>Flat tint, <code>radius-md</code>, padding 14–16 px. No border, no shadow</td></tr>
   <tr><td>2</td><td>Icon dot</td><td>26 px circle in the variant colour</td></tr>
   <tr><td>3</td><td>Title</td><td>Nunito Sans 800, <code>text-primary</code></td></tr>
   <tr><td>4</td><td>Message</td><td><code>ui-small</code>, <code>text-body</code></td></tr>
   <tr><td>5</td><td>Action / close</td><td>Optional; at most two actions</td></tr></table></div>
-  <h2 id="s3">3. Variants <span class="status st-proposed">Proposed</span></h2>
+  <h2 id="alert-s3">3. Variants <span class="status st-proposed">Proposed</span></h2>
   <details open><summary>Info</summary><div><p>Neutral news and tips. Tint <code>tint-guild</code>, dot <code>guild</code> with white</p></div></details>
   <details><summary>Progress</summary><div><p>A real step finished: a budget made, a CV updated, a learning milestone reached. Tint <code>tint-lime</code>, dot <code>xp-lime</code> with Midnight. The LVL HUB version of "success"</p></div></details>
   <details><summary>Warning</summary><div><p>Needs attention soon. Tint <code>tint-orange</code>, dot <code>orange</code> with Midnight</p></div></details>
   <details><summary>Critical</summary><div><p>Something failed or blocks progress. Tint <code>tint-critical</code>, dot <code>critical</code>, title <code>critical-text</code>. Not dismissible</p></div></details>
-  <h2 id="s4">4. Sizes</h2><p>One size; width fills its container. A compact one-line version is allowed in cards</p>
-  <h2 id="s5">5. States</h2><ul><li>Added after load: fades in</li><li>Dismissed: collapses in 150 ms and stays dismissed for the session</li></ul>
-  <h2 id="s6">6. Behaviour</h2><ul><li>Place it next to what it's about; page-wide messages go at the top</li><li>Stack at most three, most serious first, gap <code>space-1</code></li></ul>
-  <h2 id="s7">7. Content</h2><ul><li>Say what happened, then what to do: "Your question wasn't posted. Check your connection and try again."</li><li>Progress celebrates without shouting: "You finished your first budget"</li></ul>
-  <h2 id="s8">8. Do and don't</h2>
+  <h2 id="alert-s4">4. Sizes</h2><p>One size; width fills its container. A compact one-line version is allowed in cards</p>
+  <h2 id="alert-s5">5. States</h2><ul><li>Added after load: fades in</li><li>Dismissed: collapses in 150 ms and stays dismissed for the session</li></ul>
+  <h2 id="alert-s6">6. Behaviour</h2><ul><li>Place it next to what it's about; page-wide messages go at the top</li><li>Stack at most three, most serious first, gap <code>space-1</code></li></ul>
+  <h2 id="alert-s7">7. Content</h2><ul><li>Say what happened, then what to do: "Your question wasn't posted. Check your connection and try again."</li><li>Progress celebrates without shouting: "You finished your first budget"</li></ul>
+  <h2 id="alert-s8">8. Do and don't</h2>
   <div class="dodont"><div class="dd do"><h4>Do</h4><ul><li>Match the variant to how serious it is</li><li>Always show the icon dot, not colour alone</li></ul></div><div class="dd dont"><h4>Don't</h4><ul><li>Use Progress for ordinary success messages</li><li>Use Alert for ads or announcements</li></ul></div></div>
-  <h2 id="s9">9. Accessibility</h2><ul><li>Added on the fly: <code>role="status"</code> for Info and Progress, <code>role="alert"</code> for Warning and Critical</li><li>The dot is decorative; the variant is in the text</li><li>Close button: <code>aria-label="Dismiss"</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
+  <h2 id="alert-s9">9. Accessibility</h2><ul><li>Added on the fly: <code>role="status"</code> for Info and Progress, <code>role="alert"</code> for Warning and Critical</li><li>The dot is decorative; the variant is in the text</li><li>Close button: <code>aria-label="Dismiss"</code></li><li>See the <a href="#components" data-jump="cm-a11y">shared accessibility and RTL checklist</a></li></ul>
   <h3>Announcements</h3>
   <ul><li>Keep the existing roles: <code>status</code> for Info and Progress, <code>alert</code> for Warning and Critical</li><li>Only announce what matters, don't repeat the same message, and announce important errors as they happen</li><li>Keep the icon dot hidden from screen readers, and make the message clear without colour</li></ul>
   <h3>Dismissing</h3>
@@ -2060,14 +2060,14 @@ a.crew:hover{border-color:var(--orange)}
   <p>At most three, most serious first, <code>space-1</code> apart: Critical first, then Warning by relevance. Info and Progress never hide urgent messages. Avoid announcing too many at once</p>
   <h3>Progress, responsibly</h3>
   <p>XP Lime marks real achievements, like finishing a budget or a practical step. Don't use Progress for ordinary confirmations or to push engagement. See <a href="#principles" data-jump="p-gamification">Responsible gamification</a></p>
-  <h2 id="s10">10. Tokens</h2><p><code>tint-guild</code> <code>tint-lime</code> <code>tint-orange</code> <code>tint-critical</code> <code>guild</code> <code>xp-lime</code> <code>orange</code> <code>critical</code> <code>critical-text</code> <code>text-primary</code> <code>text-body</code> <code>radius-md</code></p>
-  <h2 id="s11">11. Code</h2>
+  <h2 id="alert-s10">10. Tokens</h2><p><code>tint-guild</code> <code>tint-lime</code> <code>tint-orange</code> <code>tint-critical</code> <code>guild</code> <code>xp-lime</code> <code>orange</code> <code>critical</code> <code>critical-text</code> <code>text-primary</code> <code>text-body</code> <code>radius-md</code></p>
+  <h2 id="alert-s11">11. Code</h2>
 <pre>&lt;div class=<span class="s">"lh-alert levelup"</span> role=<span class="s">"status"</span>&gt;
   &lt;span class=<span class="s">"dot"</span> aria-hidden=<span class="s">"true"</span>&gt;↑&lt;/span&gt;
   &lt;div&gt;&lt;b&gt;You finished your first budget&lt;/b&gt;
     &lt;p&gt;Next: open a savings account.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</pre>
-  <h2 id="s12">12. Related</h2><p><a href="#dialog">Dialog</a> · Toast · Trust label · Step progress</p>
+  <h2 id="alert-s12">12. Related</h2><p><a href="#dialog">Dialog</a> · Toast · Trust label · Step progress</p>
 </section>
 
 <!-- TEMPLATE -->
