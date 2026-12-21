@@ -16,7 +16,7 @@ const declare = (name, value, indent) => `${indent}--${name}: ${toCss(value)};`;
 
 function buildCss() {
   const colors = ds.color.tokens;
-  const structural = [...ds.spacing.tokens, ...ds.radius.tokens, ...ds.border.tokens];
+  const structural = [...ds.spacing.tokens, ...ds.radius.tokens, ...ds.border.tokens, ...ds.breakpoint.tokens, ...ds.duration.tokens];
   const themed = colors.filter((t) => darkOf(t) !== lightOf(t));
   const fonts = Object.entries(FONT_STACKS).map(([key, name]) => `  ${name}: ${ds.type.families[key]};`);
   const darkLines = (indent) => themed.map((t) => declare(t.name, darkOf(t), indent)).join("\n");
