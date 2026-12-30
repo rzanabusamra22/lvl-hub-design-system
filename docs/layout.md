@@ -31,13 +31,13 @@ The same relationship always gets the same space. Never invent a value; propose 
 
 | Element | Token |
 |---|---|
-| Chips, tags, inputs | `radius-sm` |
+| Buttons, chips, tags, inputs | `radius-sm` |
 | Cards, image frames, alerts, menus | `radius-md` |
 | Large panels, dialogs | `radius-lg` |
-| Buttons, badges, avatars | `radius-pill` |
+| Badges, avatars | `radius-pill` |
 | App icon tile only | `radius-icon` |
 
-A shape inside another uses a smaller radius. Never mix pill and square buttons in one group.
+A shape inside another uses a smaller radius. Every button has the same `radius-sm` corners: never a pill or a square button.
 
 ## Layers
 

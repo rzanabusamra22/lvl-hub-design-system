@@ -2,6 +2,10 @@
 
 Each entry records what changed, why, and its approval status. Token changes also give the old and new values.
 
+## Unreleased (30 Dec 2026)
+
+- **Button corners:** `radius-pill` (999 px) → `radius-sm` (12 px), for every button. Why: the landing page and the quiz app already use 12 px. Affects the Button page, the corner table, the sample code and this site's own buttons. Badges and avatars keep `radius-pill`. No token value changed, only the usage notes of `radius-sm` and `radius-pill`. *Approved by the owner, 30 Dec 2026.*
+
 ## v0.7.0 (21 Dec 2026)
 
 Brand refresh from the four-stage review (brand, colour, logo, design system). Approved by the owner on 21 Dec 2026 ("Apply and fix all"). Visual comparison: the "LVL HUB brand refresh review" canvas in Claude Design.

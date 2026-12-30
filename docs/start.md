@@ -39,5 +39,5 @@ Phone first, Arabic first, work words in English (CV, LinkedIn). The research be
 
 ```html
 <link rel="stylesheet" href="https://rzanabusamra22.github.io/lvl-hub-design-system/tokens.css">
-<style>.cta { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-pill); }</style>
+<style>.cta { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); }</style>
 ```
