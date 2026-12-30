@@ -53,7 +53,7 @@ Warm, honest about mistakes, practical, never lecturing. Short sentences, active
 
 | Visual | Use for | Rule |
 |---|---|---|
-| Photos | Community stories, events | Real people and places, warm and bright, in `radius-md` frames. Text on a photo only on a solid colour panel. No staged stock |
+| Photos | Community stories, events | Real people and places, warm and bright, in `radius-md` frames, or people cut out without a frame. Text on a photo only on a solid colour panel. No staged stock |
 | [Crew](#crew) | Series, relatable scenarios | Follow each character's rules |
 | Icons | Navigation, actions | One rounded-stroke set, 2 px at 24 px, in `text-primary` or `white`. Always with a label |
 | [Brand shapes](#layout) | Covers, slides, empty states | Behind content, never carrying meaning |

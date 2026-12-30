@@ -2,14 +2,27 @@
 
 Each entry records what changed, why, and its approval status. Token changes also give the old and new values.
 
-## Unreleased (30 Dec 2026)
+## v0.7.1 (30 Dec 2026)
+
+New page, new character and rules the website already follows. No token value, name or status changed, only usage notes. The old v0.6 names still work and still go in v0.8.0. *Approved by the owner, 30 Dec 2026.*
 
 - **Crew:** Captain Koko (green parrot) → Captain Shams, كابتن شمس (blue bird). Same personality and story. New avatar and crew line-up. Shams has no banner or character sheet yet. Old pictures stay in `assets/crew/` but are no longer shown. *Approved by the owner.*
 - **Motto:** added the working Arabic version, «خطوتك القادمة تبدأ معنا». *Approved by the owner "for now".*
 - **First focus:** West Bank graduates aged 21–25 → Palestinian students and graduates, from توجيهي to the first job. Why: it's who the website speaks to. *Approved by the owner.*
-- **New page, Worlds:** each level gets its own world on a fixed core. The amusement park is the world of LVL 1. No tokens added. *Idea from the owner; the page is waiting for approval.*
-
+- **New page, Worlds:** each level gets its own world on a fixed core. The amusement park is the world of LVL 1. No tokens added. *Approved by the owner, 30 Dec 2026.*
 - **Button corners:** `radius-pill` (999 px) → `radius-sm` (12 px), for every button. Why: the landing page and the quiz app already use 12 px. Affects the Button page, the corner table, the sample code and this site's own buttons. Badges and avatars keep `radius-pill`. No token value changed, only the usage notes of `radius-sm` and `radius-pill`. *Approved by the owner, 30 Dec 2026.*
+- **Dana's Arabic name:** دانة → دانا, everywhere on the live pages. *Approved by the owner, 30 Dec 2026.*
+
+Rules matched to the live website, each *approved by the owner, 30 Dec 2026*:
+
+- **Arabic titles, website and app:** Rubik 700 → 500 for the main headline, 600 for section titles. Slides and reels stay the same. Affects Arabic & RTL and the `font-ar` note.
+- **Cards:** 1 px `line` border → no border; they stand out by background colour. On white that is `guild-100`, because `surface-card` is white too. Form fields keep their line. Affects Space, Colour, the notes of `surface-card` and `line`, and this site's own cards. Lines stay around tables and samples.
+- **Orange:** never a big fill → a big fill for LVL 3 only. Affects Colour and the `orange` note.
+- **Text field and Select on the website:** 44 px with 16 px text → 58 px with 18 px text. The app keeps 44 and 16.
+- **Website header:** wide logo → stacked logo. The app header keeps the wide one.
+- **Photos:** people cut out without a frame are allowed too.
+- **Shadows:** none → none, except a solid edge with no blur under the ticket and the phone menu.
+- **Fix, field borders on this site:** `line` (1.3:1) → `line-input` (4.6:1), as the Text field page already said.
 
 ## v0.7.0 (21 Dec 2026)
 

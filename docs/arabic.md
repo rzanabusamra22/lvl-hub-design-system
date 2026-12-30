@@ -15,6 +15,8 @@ lead: Arabic is designed first, never translated. Rubik sets every Arabic role
 | Text | Nunito Sans 400 / 700 | Rubik 400 / 500 |
 | Labels | DM Mono 400 | Rubik 500, no tracking |
 
+Those display weights are for slides and reels. **On the website and app**, Arabic titles are lighter: Rubik 500 for the main headline, 600 for section titles.
+
 ## Arabic scale
 
 Same names with an `ar-` prefix. Same sizes as Latin, taller lines for dots and descenders.
@@ -75,6 +77,6 @@ Arabic names RTL; free text `dir="auto"`; email, URL and phone LTR. Labels above
 |---|---|
 | Title | Rubik 800, 90 px, white, fixed at the top |
 | Subtitle | Rubik 500, 54 px, under the title |
-| Legibility | Soft ink text shadow, no box. The only shadow in the brand |
+| Legibility | Soft ink text shadow, no box. The only soft shadow in the brand |
 
 Check every frame on bright and dark footage, and keep text clear of captions and buttons in the platform's preview.

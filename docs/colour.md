@@ -2,7 +2,7 @@
 id: color
 title: Colour
 group: Foundations
-lead: Guild leads, yellow sparks, sky supports, orange is a hint. Matched to Shams
+lead: Guild leads, yellow sparks, sky supports, orange is a hint, except on LVL 3. Matched to Shams
 ---
 
 ## Palette
@@ -14,7 +14,7 @@ lead: Guild leads, yellow sparks, sky supports, orange is a hint. Matched to Sha
 | `guild` | The main colour: logo, main buttons, links, bold blocks |
 | `yellow` | The spark: highlights, done, real progress, the crown on Guild |
 | `sky` | Support: info, illustrations, Shams |
-| `orange` | A hint only: small marks, underlines, warnings |
+| `orange` | A hint: small marks, underlines, warnings. The big fill of LVL 3 only |
 | `ink` | Text on light grounds, dark slides |
 | `white` | Page background |
 
@@ -25,7 +25,7 @@ Every colour has shades from 50 (lightest) to 900 (darkest). The same number mea
 <!-- visual: shades -->
 
 - 50–200: backgrounds and tints. 300: accents on dark grounds. 600–900: text, fills and hover.
-- Yellow and sky are never text on white. Orange is never a big fill.
+- Yellow and sky are never text on white. Orange is a big fill for LVL 3 only, with `ink` text (the website uses `orange-400`).
 
 ## Light to dark levels
 
@@ -46,7 +46,7 @@ Every colour has shades from 50 (lightest) to 900 (darkest). The same number mea
 
 <!-- visual: pairs-never -->
 
-- At most two accents per screen or slide. No gradients, shadows or glows.
+- At most two accents per screen or slide. No gradients or glows. Shadows: see [Layers](#layout).
 
 ## Tokens for screens
 
@@ -54,9 +54,9 @@ Use these in components, never the brand colours directly. They switch for dark 
 
 | Token | Use |
 |---|---|
-| `surface-page` · `surface-card` · `surface-sunk` | Page (white), cards, disabled and hover fills |
+| `surface-page` · `surface-card` · `surface-sunk` | Page (white), cards on a coloured ground, disabled and hover fills |
 | `text-primary` · `text-body` · `text-muted` | Headlines, body, captions |
-| `line` · `line-input` | Card borders; form field borders (3:1 or more) |
+| `line` · `line-input` | Table lines and hairlines, never cards; form field borders (3:1 or more) |
 | `accent` · `on-accent` · `accent-hover` · `accent-pressed` | Main action: Guild with white label |
 | `accent-text` · `tint-accent` | Links; selected rows |
 | `spark` · `on-spark` · `tint-spark` | Done buttons, real progress, level-ups |
@@ -70,8 +70,8 @@ Use these in components, never the brand colours directly. They switch for dark 
 Old v0.6 names (`midnight`, `xp-lime`, `power-up`, `orange-hover` and the old tints) still work but are Deprecated: see [How we work](#how-we-work).
 
 ```css
-/* Do */   .card { background: var(--surface-card); color: var(--text-primary); }
-/* Don't */ .card { background: #FFFFFF; color: #14122C; }
+/* Do */   .dialog { background: var(--surface-card); color: var(--text-primary); }
+/* Don't */ .dialog { background: #FFFFFF; color: #14122C; }
 ```
 
 ## Do and don't

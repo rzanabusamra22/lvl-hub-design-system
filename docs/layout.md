@@ -2,7 +2,7 @@
 id: layout
 title: Space, shape & layers
 group: Foundations
-lead: Generous space, rounded corners, flat layers. No shadows
+lead: Generous space, rounded corners, flat layers. No borders on cards
 ---
 
 ## Spacing
@@ -44,11 +44,13 @@ A shape inside another uses a smaller radius. Every button has the same `radius-
 | Level | How | Use |
 |---|---|---|
 | Page | `surface-page` | Backgrounds |
-| Card | `surface-card` + 1 px `line` | Cards, panels |
+| Card | A background colour, no border. On white: `guild-100`. On a colour, or in dark mode: `surface-card` | Cards, panels |
 | Raised | `surface-card` + 2 px `line` | Menus, popovers |
 | Overlay (Proposed) | `scrim` behind `surface-card` | Dialogs, bottom sheets |
 
-No drop shadows, glows, blur or gradients for depth.
+Cards stand out by background colour, never by a line. Form fields keep their thin `line-input` line, so people can see where to type.
+
+No drop shadows, glows, blur or gradients for depth. One exception: a solid edge with no blur, under the ticket and the phone menu.
 
 ## Focus
 

@@ -23,7 +23,7 @@ These rules apply to any AI agent that builds screens, posts, decks or graphics 
 |---|---|
 | **Instagram post** | Arabic first, social voice (`docs/brand.md`) · at most two accents, approved pairings only, any light level 1–5 (`docs/colour.md`) · small logo in a bottom corner, same corner across a series (`docs/logo.md`) · optional: one brand shape behind the content, one character leading (`docs/layout.md`, `docs/crew.md`) · no hashtags · facts with source |
 | **Slide deck** | Only the seven layouts (`components/Slides/README.md`) · open and close on Guild · one message per slide, at most five bullets · never shrink type to fit |
-| **App screen** | Load `tokens.css` · semantic tokens (`surface-*`, `text-*`, `accent`) · light levels 1–3 only, white page · screen type (`ui-*`) and spacing tokens · components from `components/` · empty, loading, error and success states · one main button · works RTL and at phone width |
+| **App screen** | Load `tokens.css` · semantic tokens (`surface-*`, `text-*`, `accent`) · light levels 1–3 only, white page · cards without borders (`docs/layout.md`) · screen type (`ui-*`) and spacing tokens · Arabic titles in Rubik 500, section titles 600 · components from `components/` · empty, loading, error and success states · one main button · works RTL and at phone width |
 | **Reel text** | Rubik 800 90 px title, Rubik 500 54 px subtitle, white with the soft ink shadow (`docs/arabic.md`) · no logo on screen · motto in the caption, not on screen |
 
 ## Never without the owner's approval
