@@ -20,7 +20,7 @@ One kit for everything LVL HUB makes: the app, Instagram posts and reels, decks 
 | The crew (characters) | `docs/crew.md` |
 | Components: what's ready | `docs/components.md`, then `components/<Name>/README.md` |
 | Statuses, changes, evidence labels, open decisions | `docs/how-we-work.md` |
-| Images | `assets/crew/`, logo files in `assets/logo/` |
+| Images | `assets/crew/`, logo files in `assets/logo/` (never use its `old/` folder) |
 | Audience research (strategy, not rules) | `docs/research/audience.md` |
 
 ## The rules that matter most

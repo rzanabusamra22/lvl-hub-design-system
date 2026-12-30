@@ -64,5 +64,6 @@ Start means right in Arabic, left in English. **Never mirror the logo or the cro
 
 <!-- visual: crown-versions -->
 
+- Redrawn on 29 Dec 2026: solid, with a separate bar underneath. The old one, with a hole in the middle, is kept in `assets/logo/old/`. Never use it.
 - **Do:** use it alone, one per slide, 64–120 px tall as a section marker.
 - **Don't:** lock it to the stacked logo, tilt, outline or stretch it, or use it as a bullet.
