@@ -2,8 +2,11 @@
 
 Each entry records what changed, why, and its approval status. Token changes also give the old and new values.
 
-## Unreleased
+## v0.7.2 (30 Dec 2026)
 
+- **Crown:** the old crown with a hole → the solid crown with a separate bar, already on lvlhub.org since 29 Dec 2026. Changed in the crown and wide logo files, app icon, avatar, favicons, slides, buttons and the Logo page. File names and proportions stay the same. The stacked logo has no crown, so it didn't change. Old files are kept in `assets/logo/old/`. *Approved by the owner, 30 Dec 2026.*
+- **Arabic weights on this site:** 700 → 500 for the motto, 600 for character names and quotes, and the website examples now show 500 and 600. Slides, reels and marketing examples stay bold. Why: v0.7.1 wrote the rule but the site didn't follow it. *Approved by the owner, 30 Dec 2026.*
+- **Fix, Arabic inside English text on this site:** system font → Rubik. *Approved by the owner, 30 Dec 2026.*
 - **Fix, Arabic examples in tables:** text that starts with a number, such as «3 من 5 خطوات», was laid out left to right and read scrambled. The site builder now looks at the letters, not the first character. No rule or token changed. *Approved by the owner, 30 Dec 2026.*
 
 ## v0.7.1 (30 Dec 2026)

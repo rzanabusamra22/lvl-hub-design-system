@@ -11,11 +11,10 @@ lead: Arabic is designed first, never translated. Rubik sets every Arabic role
 
 | Role | Latin | Arabic |
 |---|---|---|
-| Display | Fredoka 600 | Rubik 700 (800 for reels) |
+| Website and app titles | Fredoka 600 | Rubik 500 main headline, 600 section titles |
+| Slide titles | Fredoka 600 | Rubik 700 (800 for reels) |
 | Text | Nunito Sans 400 / 700 | Rubik 400 / 500 |
 | Labels | DM Mono 400 | Rubik 500, no tracking |
-
-Those display weights are for slides and reels. **On the website and app**, Arabic titles are lighter: Rubik 500 for the main headline, 600 for section titles.
 
 ## Arabic scale
 
