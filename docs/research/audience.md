@@ -1,13 +1,13 @@
 # Who we design for (research)
 
-**Status: Working hypothesis.** Backed by public data, not yet validated with our own users. Moved here from the design system in v0.6 because it's strategy, not design rules. Candidate to move to Notion.
+**Status: Working hypothesis.** Backed by public data, not yet validated with our own users. The research below was done for graduates aged 21–25; توجيهي and university students still need their own. Moved here from the design system in v0.6 because it's strategy, not design rules. Candidate to move to Notion.
 
 ## Three levels of audience
 
 | Level | Who | Use it for |
 |---|---|---|
 | Brand audience (long-term vision) | Young Arab adults facing decisions on career, money, AI, mental wellbeing and everyday life | Logo, colour, voice, the crew. Never made only for one city, age or degree |
-| Initial audience (MVP focus) | Recent graduates in the West Bank, aged 21–25, first 0–18 months after graduating | Research, examples, onboarding, pilots, which features come first |
+| Initial audience (MVP focus) | Palestinian students and graduates, from توجيهي to the first job (owner's decision, 30 Dec 2026) | Research, examples, onboarding, pilots, which features come first |
 | Future expansion (not validated) | Other life stages and Arabic-speaking markets | Nothing yet: a direction to test |
 
 ## The initial audience
@@ -15,7 +15,7 @@
 - **Device:** phone first.
 - **Language:** Arabic first, with work words in English (CV, LinkedIn, payslip).
 - **Often:** the first in their family to face today's job market.
-- **Outside the MVP scope:** Gaza, the wider Arab region, students and mid-career professionals. Boundaries for the MVP, not exclusions from LVL HUB.
+- **Outside the MVP scope:** Gaza, the wider Arab region and mid-career professionals. Boundaries for the MVP, not exclusions from LVL HUB.
 
 **The stack of firsts:** the first job search, the first salary, new skills university didn't teach, and the pressure (stress, comparison, feeling behind). They land at once and affect each other.
 

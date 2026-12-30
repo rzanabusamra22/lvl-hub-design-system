@@ -11,7 +11,7 @@ lead: One voice, the older sibling: someone 1–3 years ahead who just did it
 
 - Use it word for word, in sentence case, with no full stop.
 - It closes decks, sits under the logo on profiles and ends reels in the caption, never on screen.
-- There's no approved Arabic version yet. Never translate it word for word: Arabic needs its own wording and sign-off.
+- The Arabic version is the working choice for now (30 Dec 2026) and may change.
 
 ## Voice
 

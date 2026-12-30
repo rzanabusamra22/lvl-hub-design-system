@@ -348,6 +348,9 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .mu svg{width:44%;height:auto}
 .mu::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--critical) 50%,transparent calc(50% + 1px));opacity:.55}
 .motto-block{border:1px solid var(--line);background:var(--surface-card);border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.motto-block p.ar{font-family:var(--f-ar);font-weight:700;line-height:1.35;text-align:start}
+.motto-lines{display:grid;gap:12px;flex:1 1 280px}
+.world{display:block;width:100%;height:auto;border-radius:20px}
 .motto-block svg{width:110px;height:auto;color:var(--accent);flex:none}
 .motto-block p{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--text-primary);line-height:1.1}
 .char-hero{border-radius:28px;padding:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:24px}
@@ -366,9 +369,9 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .char-hero.has-banner{display:block;padding:0;color:var(--text-primary)}
 .char-hero.has-banner .banner{display:block;width:100%;height:auto;border-radius:28px;margin-bottom:20px}
 .char-hero.has-banner .eyebrow{color:var(--text-muted);opacity:1}
-.crew-group{margin:0;padding:0;overflow:hidden;gap:0;grid-row:span 3}
+.crew-group{margin:0;padding:0;overflow:hidden;gap:0;grid-column:1/-1}
 #crewGrid{grid-auto-rows:minmax(0,auto);align-items:stretch}
-.crew-group img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:center top}
+.crew-group img{display:block;width:100%;height:auto;padding:28px 28px 0;box-sizing:border-box;background:var(--guild-100)}
 .crew-group figcaption{padding:12px 20px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);border-top:1px solid var(--line)}
 .bs-kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin:1rem 0 1.5rem}
 .bs-card{background:var(--surface-card);border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:2px}
@@ -436,7 +439,7 @@ a.crew:hover{border-color:var(--accent)}
 <div class="tbl-wrap"><table>
 <tr><th>Audience</th><th>Use it for</th></tr>
 <tr><td><b>Brand:</b> young Arab adults facing big decisions</td><td>Logo, colour, voice, the crew. Never make it feel like it's for one city or one degree</td></tr>
-<tr><td><b>First focus:</b> West Bank graduates, 21–25, first 18 months after graduating</td><td>Research, examples, onboarding, pilots, which features come first</td></tr>
+<tr><td><b>First focus:</b> Palestinian students and graduates, from توجيهي to the first job</td><td>Research, examples, onboarding, pilots, which features come first</td></tr>
 </table></div>
 <p>Phone first, Arabic first, work words in English (CV, LinkedIn). The research behind this is in <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/research/audience.md">docs/research/audience.md</a>.</p>
 <h2 id="home-seven-principles">Seven principles</h2>
@@ -465,8 +468,8 @@ a.crew:hover{border-color:var(--accent)}
 <section class="page" data-page="brand" data-title="Brand" hidden>
 <div class="page-head"><span class="eyebrow">Foundations</span><h1>Brand</h1><p class="lead">One voice, the older sibling: someone 1–3 years ahead who just did it</p><div class="toc"><a href="#brand" data-jump="brand-motto">Motto</a><a href="#brand" data-jump="brand-voice">Voice</a><a href="#brand" data-jump="brand-one-voice-five-moods">One voice, five moods</a><a href="#brand" data-jump="brand-arabic-by-channel">Arabic by channel</a><a href="#brand" data-jump="brand-imagery">Imagery</a></div></div>
 <h2 id="brand-motto">Motto</h2>
-<div class="motto-block"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><p>Your next step starts with us</p></div>
-<ul><li>Use it word for word, in sentence case, with no full stop.</li><li>It closes decks, sits under the logo on profiles and ends reels in the caption, never on screen.</li><li>There's no approved Arabic version yet. Never translate it word for word: Arabic needs its own wording and sign-off.</li></ul>
+<div class="motto-block"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><div class="motto-lines"><p class="ar" lang="ar" dir="rtl">خطوتك القادمة تبدأ معنا</p><p>Your next step starts with us</p></div></div>
+<ul><li>Use it word for word, in sentence case, with no full stop.</li><li>It closes decks, sits under the logo on profiles and ends reels in the caption, never on screen.</li><li>The Arabic version is the working choice for now (30 Dec 2026) and may change.</li></ul>
 <h2 id="brand-voice">Voice</h2>
 <p>Warm, honest about mistakes, practical, never lecturing. Short sentences, active verbs, local words.</p>
 <div class="tbl-wrap"><table>
@@ -838,6 +841,53 @@ a.crew:hover{border-color:var(--accent)}
 <div class="dodont"><div class="dd do"><h4>Do</h4><p>One large shape plus one or two small ones, behind the content, bleeding off the edge. Use on covers, slides, stories, empty states.</p></div><div class="dd dont"><h4>Don't</h4><p>Put a shape behind text, draw new ones, stretch or tilt them, use them as icons, or add them to reading screens and forms. Never mirror them.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/layout.md"><code>docs/layout.md</code></a></p>
 </section>
+<section class="page" data-page="worlds" data-title="Worlds" hidden>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Worlds</h1><div class="meta-row"><span class="status st-review">In review</span></div><p class="lead">Every level lives in its own world. The core stays the same, so it always feels like LVL HUB</p><div class="toc"><a href="#worlds" data-jump="worlds-the-three-worlds">The three worlds</a><a href="#worlds" data-jump="worlds-what-stays-what-changes">What stays, what changes</a><a href="#worlds" data-jump="worlds-lvl-1-today">LVL 1 today</a><a href="#worlds" data-jump="worlds-whatever-the-world">Whatever the world</a><a href="#worlds" data-jump="worlds-starting-a-new-world">Starting a new world</a></div></div>
+<svg class="world" viewBox="0 0 1000 340" role="img" aria-label="The world of LVL 1: three carts on a roller coaster under a sun, with a big wheel and hills behind">
+<rect width="1000" height="340" style="fill:var(--sky-100)"/>
+<circle cx="110" cy="74" r="38" style="fill:var(--yellow)"/>
+<g style="stroke:var(--yellow);stroke-width:7;stroke-linecap:round"><path d="M110 8v14M110 126v14M44 74h14M162 74h14M64 28l9 9M147 111l9 9M156 28l-9 9M73 111l-9 9"/></g>
+<g style="fill:none;stroke:var(--sky-200);stroke-width:7"><circle cx="850" cy="150" r="92"/><circle cx="850" cy="150" r="56"/><path d="M758 150h184M850 58v184M785 85l130 130M915 85L785 215M850 150l-60 170M850 150l60 170"/></g>
+<circle cx="850" cy="58" r="13" style="fill:var(--yellow)"/><circle cx="915" cy="85" r="13" style="fill:var(--guild-500)"/><circle cx="942" cy="150" r="13" style="fill:var(--orange)"/><circle cx="785" cy="85" r="13" style="fill:var(--sky)"/>
+<path d="M0 290Q180 220 420 270T1000 240V340H0z" style="fill:var(--sky-200)"/>
+<g style="stroke:var(--white);stroke-width:8"><path d="M80 160V340M260 190V340M440 262V340M620 292V340M800 278V340M940 220V340"/></g>
+<path d="M0 158C190 150 270 190 390 244S590 296 700 296 880 250 1000 196" style="fill:none;stroke:var(--guild-700);stroke-width:12"/>
+<g transform="translate(215 118) rotate(17)"><path d="M0 0h88l-13 52H13z" style="fill:var(--orange-400)"/><rect x="-7" y="-7" width="102" height="13" rx="6" style="fill:var(--orange-600)"/><circle cx="24" cy="56" r="12" style="fill:var(--guild-800)"/><circle cx="64" cy="56" r="12" style="fill:var(--guild-800)"/></g>
+<g transform="translate(440 206) rotate(16)"><path d="M0 0h88l-13 52H13z" style="fill:var(--guild-400)"/><rect x="-7" y="-7" width="102" height="13" rx="6" style="fill:var(--guild-800)"/><circle cx="24" cy="56" r="12" style="fill:var(--guild-800)"/><circle cx="64" cy="56" r="12" style="fill:var(--guild-800)"/></g>
+<g transform="translate(676 232) rotate(-6)"><path d="M0 0h88l-13 52H13z" style="fill:var(--sky)"/><rect x="-7" y="-7" width="102" height="13" rx="6" style="fill:var(--sky-600)"/><circle cx="24" cy="56" r="12" style="fill:var(--guild-800)"/><circle cx="64" cy="56" r="12" style="fill:var(--guild-800)"/></g>
+</svg>
+<h2 id="worlds-the-three-worlds">The three worlds</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Level</th><th>World</th><th>State</th></tr>
+<tr><td>LVL 1 توجيهي</td><td>Amusement park: roller coaster, train, big wheel, sky and hills</td><td>In use on lvlhub.org</td></tr>
+<tr><td>LVL 2 طالب جامعة</td><td>Not chosen</td><td>Design it when the level is next</td></tr>
+<tr><td>LVL 3 خريج جديد</td><td>Not chosen</td><td>Design it when the level is next</td></tr>
+</table></div>
+<p>Never carry the amusement park into LVL 2 or LVL 3. Never invent their worlds: ask the owner.</p>
+<h2 id="worlds-what-stays-what-changes">What stays, what changes</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Always the same</th><th>Free to change in each world</th></tr>
+<tr><td>Logo and crown</td><td>The scene and its objects</td></tr>
+<tr><td>Main button: Guild, 12 px corners</td><td>Background colours and patterns</td></tr>
+<tr><td>Rubik for Arabic</td><td>Colour of the level's cards</td></tr>
+<tr><td>Voice and motto</td><td>Shapes and page parts, such as the ticket or the train</td></tr>
+<tr><td>The crew: same faces, same personalities</td><td>What moves, and how</td></tr>
+</table></div>
+<p>The right column is not a set of rules. It depends on the design and how it looks, so nothing in it is a token.</p>
+<h2 id="worlds-lvl-1-today">LVL 1 today</h2>
+<p>A description of the website, not a rule. For example, the purple behind the join form isn't in the palette, and it may change with the design.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Part</th><th>On the website now</th></tr>
+<tr><td>Scene</td><td>Light sky, purple track, rolling hills</td></tr>
+<tr><td>Moving</td><td>Carts in the hero, the wheel, and the train as it rolls in</td></tr>
+<tr><td>Story</td><td>Each level is a cart, the sisters and the crew ride the train, and joining gives you a ticket</td></tr>
+</table></div>
+<h2 id="worlds-whatever-the-world">Whatever the world</h2>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Start from the palette, keep text at 4.5:1, let people pause movement, and respect "reduce motion".</p></div><div class="dd dont"><h4>Don't</h4><p>Let the scene cover words or buttons, or mix two worlds on one screen.</p></div></div>
+<h2 id="worlds-starting-a-new-world">Starting a new world</h2>
+<ol><li>Ask what the level feels like for the student. LVL 1 feels like a first ride.</li><li>Sketch two or three scenes that fit the feeling.</li><li>Check each beside LVL 1: different place, same family?</li><li>The owner chooses. Then add it here.</li></ol>
+<p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/worlds.md"><code>docs/worlds.md</code></a></p>
+</section>
 <section class="page" data-page="crew" data-title="The crew الفريق" hidden>
 <div class="page-head"><span class="eyebrow">Characters</span><h1>The crew الفريق</h1><p class="lead">Five characters for real situations young Arabs face, so members know they're not deciding alone</p><div class="toc"><a href="#crew" data-jump="crew-rules-for-every-character">Rules for every character</a><a href="#crew" data-jump="crew-using-them">Using them</a></div></div>
 <div class="crew-grid" id="crewGrid"></div>
@@ -852,7 +902,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>Product (Proposed)</td><td>Tips, onboarding, empty states</td></tr>
 <tr><td>Sensitive topics</td><td>Sparingly, only when it genuinely helps</td></tr>
 </table></div>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Let one character lead a post. Keep each personality the same everywhere. Place them on white, Guild or ink.</p></div><div class="dd dont"><h4>Don't</h4><p>Add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.</p></div></div>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Let one character lead a post. Keep each personality the same everywhere. Place them on white, Guild or ink, or inside a level's <a href="#worlds">world</a>.</p></div><div class="dd dont"><h4>Don't</h4><p>Add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.</p></div></div><ul><li>Captain Shams replaced Captain Koko, the green parrot, on 30 Dec 2026. Never use the old name or pictures.</li></ul>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/crew.md"><code>docs/crew.md</code></a></p>
 </section>
 <section class="page" data-page="components" data-title="Components" hidden>
@@ -1150,7 +1200,7 @@ a.crew:hover{border-color:var(--accent)}
 <h2 id="how-we-work-accessibility">Accessibility</h2>
 <p>The target is WCAG 2.2 AA. Most requirements are written down but not yet tested, so the system doesn't claim compliance.</p>
 <h2 id="how-we-work-open-decisions">Open decisions</h2>
-<ol><li>The <code>--font-display</code> stack in the site includes Nunito; the token doesn't.</li><li>Small logo position on Content slides.</li><li>Shams: the new look of Captain Koko, or a sixth character? Arabic name of the logo.</li><li>Who the owner and reviewer are.</li></ol>
+<ol><li>The <code>--font-display</code> stack in the site includes Nunito; the token doesn't.</li><li>Small logo position on Content slides.</li><li>Arabic name of the logo.</li><li>The final Arabic motto. «خطوتك القادمة تبدأ معنا» is the working choice.</li><li>The worlds of LVL 2 and LVL 3: see <a href="#worlds">Worlds</a>.</li><li>Who the owner and reviewer are.</li></ol>
 <h2 id="how-we-work-old-names-v0-6-v0-7">Old names (v0.6 → v0.7)</h2>
 <p>These still work until v0.8.0, as pointers. Don't use them in anything new; <code>check.mjs</code> fails if a page does.</p>
 <div class="tbl-wrap"><table>
@@ -1177,7 +1227,7 @@ a.crew:hover{border-color:var(--accent)}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const NAV=[["Getting started",[["home","Overview"]]],["Foundations",[["brand","Brand"],["logo","Logo"],["color","Colour"],["typography","Typography"],["arabic","Arabic & RTL"],["layout","Space, shape & layers"]]],["Characters",[["crew","The crew"],["ziko","Ziko"],["dana","Dana"],["abu-lvl","Abu LvL"],["al-ostaz","Al-Ostaz"],["captain-koko","Captain Koko"]]],["Components",[["components","Components"],["slides","Slide layouts"],["button","Button"],["text-field","Text field"],["select","Select"],["dialog","Dialog"],["alert","Alert"]]],["Reference",[["tokens","Tokens"],["agents","For agents"],["how-we-work","How we work"]]]];
+const NAV=[["Getting started",[["home","Overview"]]],["Foundations",[["brand","Brand"],["logo","Logo"],["color","Colour"],["typography","Typography"],["arabic","Arabic & RTL"],["layout","Space, shape & layers"],["worlds","Worlds"]]],["Characters",[["crew","The crew"],["ziko","Ziko"],["dana","Dana"],["abu-lvl","Abu LvL"],["al-ostaz","Al-Ostaz"],["shams","Captain Shams"]]],["Components",[["components","Components"],["slides","Slide layouts"],["button","Button"],["text-field","Text field"],["select","Select"],["dialog","Dialog"],["alert","Alert"]]],["Reference",[["tokens","Tokens"],["agents","For agents"],["how-we-work","How we work"]]]];
 const ORDER=NAV.flatMap(g=>g[1]);
 
 /* Token data comes from tokens.json via tokens.js (window.LVL_DS). Never write values here. */
@@ -1270,21 +1320,21 @@ document.querySelectorAll("[data-version]").forEach(e=>e.textContent=VERSION);
 document.querySelectorAll(".page .toc:empty").forEach(t=>{const p=t.closest(".page");t.innerHTML=[...p.querySelectorAll("h2[id]")].map(h=>`<a href="#${p.dataset.page}" data-jump="${h.id}">${h.textContent.replace(/^\d+\.\s*/,"").replace(/Proposed$/,"").trim()}</a>`).join("")});
 
 /* crew */
-const CREW_ART={"ziko": "assets/crew/ziko-avatar.webp", "dana": "assets/crew/dana-avatar.webp", "abu-lvl": "assets/crew/abu-lvl-avatar.webp", "captain-koko": "assets/crew/captain-koko-avatar.webp", "al-ostaz": "assets/crew/al-ostaz-avatar.webp"};
-const CREW_BANNER={"captain-koko": "assets/crew/captain-koko-banner.webp", "dana": "assets/crew/dana-banner.webp", "abu-lvl": "assets/crew/abu-lvl-banner.webp", "ziko": "assets/crew/ziko-banner.webp", "al-ostaz": "assets/crew/al-ostaz-banner.webp"};
-const CREW_BANNER_ALT={"captain-koko": "Captain Koko flying over a hillside town with a megaphone", "dana": "Dana writing in a notebook on campus steps", "abu-lvl": "Abu LvL relaxing under a tree with a coffee, looking out over the city", "ziko": "Ziko daydreaming at his desk in a classroom, writing in his notebook", "al-ostaz": "Al-Ostaz resting by a window with an open book and a cup of tea"};
-const CREW_GROUP="assets/crew/crew-group.webp";
-const CREW_EX={"ziko": "أول مرة بعمل <bdi style=\"font-family:var(--f-text)\">CV</bdi>… حدا بيعرف من وين ببلّش؟", "dana": "تعلّمت إنه الراحة كمان جزء من الشغل", "abu-lvl": "صرفت أول راتب بأسبوع. هاي تجربتي، مش قاعدة لكل الناس", "al-ostaz": "خذ نفس. الاستراحة مش فشل", "captain-koko": "ترند جديد: الشركات ما بتقرأ الـ <bdi style=\"font-family:var(--f-text)\">CV</bdi>! صح ولا لأ؟ خلّينا نتأكد"};
-const CREW_LIM={"ziko": ["Ask beginner questions and admit what he doesn't know", "Mock others for not knowing; learning is a process"], "dana": ["Talk about ambition and career growth", "Glorify burnout or unhealthy work habits"], "abu-lvl": ["Share a money mistake and what he learned", "Present his experience as financial advice that fits everyone"], "al-ostaz": ["Encourage reflection and healthy ways to cope", "Act as a therapist or suggest a diagnosis. Al-Ostaz speaks only through captions"], "captain-koko": ["Bring up rumours and trending claims as things to check", "Present unchecked information as fact; it's always labelled \"is it true?\""]};
-const CREW_SHEET={"abu-lvl": "assets/crew/abu-lvl-sheet.webp", "ziko": "assets/crew/ziko-sheet.webp", "dana": "assets/crew/dana-sheet.webp", "al-ostaz": "assets/crew/al-ostaz-sheet.webp", "captain-koko": "assets/crew/captain-koko-sheet.webp"};
+const CREW_ART={"ziko": "assets/crew/ziko-avatar.webp", "dana": "assets/crew/dana-avatar.webp", "abu-lvl": "assets/crew/abu-lvl-avatar.webp", "shams": "assets/crew/shams-avatar.webp", "al-ostaz": "assets/crew/al-ostaz-avatar.webp"};
+const CREW_BANNER={"dana": "assets/crew/dana-banner.webp", "abu-lvl": "assets/crew/abu-lvl-banner.webp", "ziko": "assets/crew/ziko-banner.webp", "al-ostaz": "assets/crew/al-ostaz-banner.webp"};
+const CREW_BANNER_ALT={"dana": "Dana writing in a notebook on campus steps", "abu-lvl": "Abu LvL relaxing under a tree with a coffee, looking out over the city", "ziko": "Ziko daydreaming at his desk in a classroom, writing in his notebook", "al-ostaz": "Al-Ostaz resting by a window with an open book and a cup of tea"};
+const CREW_GROUP="assets/crew/crew-lineup.webp";
+const CREW_EX={"ziko": "أول مرة بعمل <bdi style=\"font-family:var(--f-text)\">CV</bdi>… حدا بيعرف من وين ببلّش؟", "dana": "تعلّمت إنه الراحة كمان جزء من الشغل", "abu-lvl": "صرفت أول راتب بأسبوع. هاي تجربتي، مش قاعدة لكل الناس", "al-ostaz": "خذ نفس. الاستراحة مش فشل", "shams": "ترند جديد: الشركات ما بتقرأ الـ <bdi style=\"font-family:var(--f-text)\">CV</bdi>! صح ولا لأ؟ خلّينا نتأكد"};
+const CREW_LIM={"ziko": ["Ask beginner questions and admit what he doesn't know", "Mock others for not knowing; learning is a process"], "dana": ["Talk about ambition and career growth", "Glorify burnout or unhealthy work habits"], "abu-lvl": ["Share a money mistake and what he learned", "Present his experience as financial advice that fits everyone"], "al-ostaz": ["Encourage reflection and healthy ways to cope", "Act as a therapist or suggest a diagnosis. Al-Ostaz speaks only through captions"], "shams": ["Bring up rumours and trending claims as things to check", "Present unchecked information as fact; it's always labelled \"is it true?\""]};
+const CREW_SHEET={"abu-lvl": "assets/crew/abu-lvl-sheet.webp", "ziko": "assets/crew/ziko-sheet.webp", "dana": "assets/crew/dana-sheet.webp", "al-ostaz": "assets/crew/al-ostaz-sheet.webp"};
 const CREW=[
  {id:"ziko",n:"Ziko",ar:"زيكو",role:"The Beginner",c:"var(--orange)",ink:"var(--ink)",line:"Figuring out his next step",age:"Around 20, student or fresh graduate",who:"Optimistic, curious, impatient, honest about what he doesn't know",look:"Curly dark hair, bright orange hoodie, blue cargo jeans, backpack, a phone with a cracked screen and a low battery",rep:"The uncertainty of starting out. His cracked phone on 12% battery means running on low energy and a tight budget while figuring everything out",voice:"Casual, excited, full of questions. He asks what everyone wonders but is too shy to ask",use:["Beginner questions","First-job topics","\"Things nobody told me\" posts","Polls","Relatable everyday situations"]},
  {id:"dana",n:"Dana",ar:"دانة",role:"The Hustler",c:"var(--guild)",ink:"var(--white)",line:"Learning that working nonstop isn't growth",age:"Mid-20s, young professional",who:"Ambitious, focused, smart, struggles to switch off",look:"High ponytail, black hoodie with purple accents, headphones around her neck, energy drink in hand",rep:"Work pressure and the pull toward burnout. Her journey is discovering that success doesn't mean giving up rest, health and balance",voice:"Sharp, confident, a bit sarcastic. Relatable to anyone juggling too many tasks",use:["Career growth","Productivity","Workplace challenges","Burnout awareness","Work-life balance"]},
  {id:"abu-lvl",n:"Abu LvL",ar:"أبو لفل",role:"The Big Brother",c:"var(--ink)",ink:"var(--white)",line:"Made the mistakes early so you don't have to",age:"Early 30s",who:"Calm, warm, experienced, humble about his past mistakes",look:"Short dark hair, trimmed dark beard, navy varsity jacket with cream sleeves and the crown and LvL patches, coffee cup in hand",rep:"Financial awareness learned the hard way: debt, zero savings, impulse spending. He shares what he learned honestly, without lecturing. In Levantine culture \"Abu\" is a title of respect, not age",voice:"Supportive, straightforward, storytelling. He speaks from experience, not theory",use:["Budgeting","Saving","Managing expenses","Financial independence","\"Lessons I learned\" stories"]},
  {id:"al-ostaz",n:"Al-Ostaz",ar:"الأستاذ",role:"The Calm Mentor",c:"var(--sky)",ink:"var(--ink)",line:"Reminds everyone it's okay to pause",age:"A cat",who:"Silent, wise, unbothered, never judges",look:"Chubby fluffy grey-and-white cat, half-closed yellow eyes, always resting on the Wi-Fi router",rep:"Mental health, rest and balance. A cat who naps without guilt is a reminder that pausing is not failing. He carries LVL HUB's promise of a space without judgment",voice:"He barely speaks. His slow blink says \"take a breath, you're doing fine\"",use:["Mental health check-ins","Rest reminders","Calming posts","Weekly \"breathe\" moments","Support during exams and deadlines"]},
- {id:"captain-koko",n:"Captain Koko",ar:"كابتن كوكو",role:"The Loud Voice",c:"var(--yellow)",ink:"var(--ink)",line:"Repeats everything he hears, half nonsense, half gold",age:"A parrot",who:"Loud, chaotic, funny, enthusiastic about everything",look:"Bright green parrot, white captain's hat with a gold anchor, black headset microphone, usually on Abu LvL's shoulder",rep:"Information overload. He repeats every tip and trend he hears online, some useful, some completely wrong. He carries the core message: information is everywhere; the challenge is filtering it together",voice:"Energetic, dramatic, meme-friendly",joke:"His lifelong mission to wake up Al-Ostaz. Success rate: zero",use:["Announcements","Event hype","Myth-busting: is it true?","Trends","Humour"]},
+ {id:"shams",n:"Captain Shams",ar:"كابتن شمس",role:"The Loud Voice",c:"var(--yellow)",ink:"var(--ink)",line:"Repeats everything he hears, half nonsense, half gold",age:"A bird",who:"Loud, chaotic, funny, enthusiastic about everything",look:"Blue and turquoise bird with yellow cheeks, purple-blue wings and an orange beak. White captain's hat with a gold anchor",rep:"Information overload. He repeats every tip and trend he hears online, some useful, some completely wrong. He carries the core message: information is everywhere; the challenge is filtering it together",voice:"Energetic, dramatic, meme-friendly",joke:"His lifelong mission to wake up Al-Ostaz. Success rate: zero",use:["Announcements","Event hype","Myth-busting: is it true?","Trends","Humour"]},
 ];
-document.getElementById("crewGrid").innerHTML=`<figure class="crew crew-group"><img src="${CREW_GROUP}" alt="The crew together on stone steps: Dana, Ziko, Abu LvL, Captain Koko and Al-Ostaz"><figcaption>The crew together</figcaption></figure>`+CREW.map(c=>`<a class="crew" href="#${c.id}"><div class="crew-top"><span class="crew-av" style="background:${c.c};color:${c.ink}" aria-hidden="true">${CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0]}</span><div><h3>${c.n} <span class="arn" lang="ar">${c.ar}</span></h3><span class="tag"><i style="background:${c.c};"></i>${c.role}</span></div></div><span class="count" style="margin-top:auto">Open ${c.n}'s page →</span></a>`).join("");
+document.getElementById("crewGrid").innerHTML=`<figure class="crew crew-group"><img src="${CREW_GROUP}" alt="The crew side by side: Ziko, Dana, Abu LvL, Captain Shams and Al-Ostaz"><figcaption>The crew together</figcaption></figure>`+CREW.map(c=>`<a class="crew" href="#${c.id}"><div class="crew-top"><span class="crew-av" style="background:${c.c};color:${c.ink}" aria-hidden="true">${CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0]}</span><div><h3>${c.n} <span class="arn" lang="ar">${c.ar}</span></h3><span class="tag"><i style="background:${c.c};"></i>${c.role}</span></div></div><span class="count" style="margin-top:auto">Open ${c.n}'s page →</span></a>`).join("");
 const avTxt=c=>CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0];
 function showChar(id){
   const c=CREW.find(x=>x.id===id);if(!c)return false;
@@ -1292,7 +1342,7 @@ function showChar(id){
   h.style.background=bn?"":c.c;h.style.color=bn?"":c.ink;
   h.innerHTML=(bn?`<img class="banner" src="${bn}" alt="${CREW_BANNER_ALT[c.id]||c.n}">`:`<span class="av" aria-hidden="true">${avTxt(c)}</span>`)+`<div><span class="eyebrow">${c.role}</span><h1>${c.n} <span class="arn" lang="ar">${c.ar}</span></h1><p class="line">${c.line}</p></div>`;
   document.getElementById("chNav").innerHTML=CREW.map(x=>`<a href="#${x.id}" aria-current="${x.id===id}"><i style="background:${x.c};color:${x.ink}">${avTxt(x)}</i>${x.n}</a>`).join("");
-  const others={"abu-lvl":"Captain Koko usually sits on his shoulder","captain-koko":"He rides on Abu LvL's shoulder and keeps trying to wake Al-Ostaz","al-ostaz":"Captain Koko has never once managed to wake him"}[c.id]||"";
+  const others={"abu-lvl":"Captain Shams usually sits on his shoulder","shams":"He rides on Abu LvL's shoulder and keeps trying to wake Al-Ostaz","al-ostaz":"Captain Shams has never once managed to wake him"}[c.id]||"";
   document.getElementById("chBody").innerHTML=`
    
    <h2>Profile</h2>

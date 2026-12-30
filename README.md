@@ -16,6 +16,7 @@ One kit for everything LVL HUB makes: the app, Instagram posts and reels, decks 
 | Fonts and type sizes | `docs/typography.md` |
 | Arabic, RTL, numbers, dates, reels | `docs/arabic.md` |
 | Spacing, grids, corners, layers, focus, brand shapes | `docs/layout.md` |
+| Worlds: the scene of each level | `docs/worlds.md` |
 | The crew (characters) | `docs/crew.md` |
 | Components: what's ready | `docs/components.md`, then `components/<Name>/README.md` |
 | Statuses, changes, evidence labels, open decisions | `docs/how-we-work.md` |

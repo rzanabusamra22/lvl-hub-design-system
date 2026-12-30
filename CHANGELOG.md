@@ -4,6 +4,11 @@ Each entry records what changed, why, and its approval status. Token changes als
 
 ## Unreleased (30 Dec 2026)
 
+- **Crew:** Captain Koko (green parrot) → Captain Shams, كابتن شمس (blue bird). Same personality and story. New avatar and crew line-up. Shams has no banner or character sheet yet. Old pictures stay in `assets/crew/` but are no longer shown. *Approved by the owner.*
+- **Motto:** added the working Arabic version, «خطوتك القادمة تبدأ معنا». *Approved by the owner "for now".*
+- **First focus:** West Bank graduates aged 21–25 → Palestinian students and graduates, from توجيهي to the first job. Why: it's who the website speaks to. *Approved by the owner.*
+- **New page, Worlds:** each level gets its own world on a fixed core. The amusement park is the world of LVL 1. No tokens added. *Idea from the owner; the page is waiting for approval.*
+
 - **Button corners:** `radius-pill` (999 px) → `radius-sm` (12 px), for every button. Why: the landing page and the quiz app already use 12 px. Affects the Button page, the corner table, the sample code and this site's own buttons. Badges and avatars keep `radius-pill`. No token value changed, only the usage notes of `radius-sm` and `radius-pill`. *Approved by the owner, 30 Dec 2026.*
 
 ## v0.7.0 (21 Dec 2026)
