@@ -2,6 +2,10 @@
 
 Each entry records what changed, why, and its approval status. Token changes also give the old and new values.
 
+## Unreleased
+
+- **Fix, Arabic examples in tables:** text that starts with a number, such as «3 من 5 خطوات», was laid out left to right and read scrambled. The site builder now looks at the letters, not the first character. No rule or token changed. *Approved by the owner, 30 Dec 2026.*
+
 ## v0.7.1 (30 Dec 2026)
 
 New page, new character and rules the website already follows. No token value, name or status changed, only usage notes. The old v0.6 names still work and still go in v0.8.0. *Approved by the owner, 30 Dec 2026.*

@@ -38,7 +38,11 @@ const CHARACTER_PAGE = `<section class="page" data-page="character" data-title="
 </section>`;
 
 const ds = JSON.parse(readFileSync("tokens.json", "utf8"));
-const ARABIC_START = /^[\s"«(]*[\u0600-\u06FF]/;
+const ARABIC_LETTER = /[\u0621-\u064A]/g;
+const LATIN_LETTER = /[A-Za-z]/g;
+const count = (text, pattern) => (text.match(pattern) ?? []).length;
+// Numbers don't decide the direction: "3 من 5 خطوات" is Arabic. English that opens with an Arabic word stays English.
+const isArabic = (text) => /^[^A-Za-z\u0621-\u064A]*[\u0621-\u064A]/.test(text) && count(text, ARABIC_LETTER) >= count(text, LATIN_LETTER);
 
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -71,7 +75,7 @@ function inline(text) {
 
 const cell = (text) => {
   const html = inline(text.trim());
-  return ARABIC_START.test(text) ? `<span class="ar" lang="ar" dir="rtl">${html}</span>` : html;
+  return isArabic(text) ? `<span class="ar" lang="ar" dir="rtl">${html}</span>` : html;
 };
 
 function renderTable(lines) {
