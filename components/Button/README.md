@@ -53,9 +53,9 @@ Use a native `<button>`. Icon-only buttons need `aria-label`. Minimum width 96 p
 <button class="lh-btn primary">Ask a question</button>
 ```
 ```css
-.lh-btn { height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-pill); font: 800 16px/1 var(--font-text); }
+.lh-btn { height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-sm); font: 800 16px/1 var(--font-text); }
 .lh-btn.primary { background: var(--accent); color: var(--on-accent); }
 .lh-btn.primary:hover { background: var(--accent-hover); }
 ```
 
-Tokens: `accent` `on-accent` `accent-hover` `accent-pressed` `spark` `on-spark` `line-input` `critical` `on-critical` `text-primary` `surface-sunk` `text-muted` `focus-ring` `radius-pill` `space-1`
+Tokens: `accent` `on-accent` `accent-hover` `accent-pressed` `spark` `on-spark` `line-input` `critical` `on-critical` `text-primary` `surface-sunk` `text-muted` `focus-ring` `radius-sm` `space-1`

@@ -60,7 +60,7 @@ li{margin-bottom:.35rem}
 .nav a .pill{font-family:var(--f-mono);font-size:.66rem;color:var(--nav-muted);margin-inline-start:auto}
 .nav a[aria-current="page"] .pill{display:none}
 .nav-foot{border-top:1px solid var(--nav-line);padding:16px 10px 0;margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.nav-foot button{font:inherit;font-size:.78rem;background:transparent;color:var(--nav-fg);border:1px solid var(--nav-line);border-radius:999px;padding:3px 11px;cursor:pointer}
+.nav-foot button{font:inherit;font-size:.78rem;background:transparent;color:var(--nav-fg);border:1px solid var(--nav-line);border-radius:var(--radius-sm);padding:3px 11px;cursor:pointer}
 .nav-foot button[aria-pressed="true"]{background:var(--text-primary);color:var(--surface-page);border-color:var(--text-primary)}
 
 .topbar{display:none}
@@ -119,7 +119,7 @@ a.card:hover{border-color:var(--accent)}
 .stage .cap{width:100%;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted)}
 
 /* LVL HUB components (the actual system) */
-.lh-btn{--h:44px;font-family:var(--f-text);font-weight:800;font-size:1rem;height:var(--h);padding:0 22px;border-radius:999px;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s, transform .08s}
+.lh-btn{--h:44px;font-family:var(--f-text);font-weight:800;font-size:1rem;height:var(--h);padding:0 22px;border-radius:var(--radius-sm);border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .15s, transform .08s}
 .lh-btn:active{transform:translateY(1px)}
 .lh-btn.sm{--h:36px;font-size:.88rem;padding:0 16px}
 .lh-btn.lg{--h:56px;font-size:1.08rem;padding:0 28px}
@@ -273,7 +273,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
   .shell{grid-template-columns:1fr}
   .topbar{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav-bg);border-bottom:1px solid var(--nav-line);align-items:center;justify-content:space-between;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .topbar .brand{padding:0;margin:0}
-  .topbar button{font:inherit;font-weight:700;background:transparent;color:var(--text-primary);border:1px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+  .topbar button{font:inherit;font-weight:700;background:transparent;color:var(--text-primary);border:1px solid var(--line);border-radius:var(--radius-sm);padding:6px 16px;cursor:pointer}
   .nav{position:fixed;inset:0;z-index:40;height:auto;padding-top:calc(20px + env(safe-area-inset-top,0px))}
   .nav.closed{display:none}
   .nav button.close{display:block}
@@ -284,7 +284,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
   .scale-row{grid-template-columns:80px 56px minmax(0,1fr)}
   .stage{padding:18px}
 }
-.nav .close{display:none;margin:0 0 12px auto;font:inherit;background:transparent;color:var(--text-primary);border:1px solid var(--nav-line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.nav .close{display:none;margin:0 0 12px auto;font:inherit;background:transparent;color:var(--text-primary);border:1px solid var(--nav-line);border-radius:var(--radius-sm);padding:4px 14px;cursor:pointer}
 /* Arabic */
 .ar,[lang="ar"]{font-family:var(--f-ar);letter-spacing:0!important;text-transform:none!important}
 [lang="ar"] h1,[lang="ar"] h2,[lang="ar"] h3,.ar-d{font-family:var(--f-ar)}
@@ -459,7 +459,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>AI agent</td><td><a href="#agents">For agents</a></td></tr>
 </table></div>
 <pre>&lt;link rel="stylesheet" href="https://rzanabusamra22.github.io/lvl-hub-design-system/tokens.css"&gt;
-&lt;style&gt;.cta { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-pill); }&lt;/style&gt;</pre>
+&lt;style&gt;.cta { background: var(--accent); color: var(--on-accent); border-radius: var(--radius-sm); }&lt;/style&gt;</pre>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/start.md"><code>docs/start.md</code></a></p>
 </section>
 <section class="page" data-page="brand" data-title="Brand" hidden>
@@ -791,13 +791,13 @@ a.crew:hover{border-color:var(--accent)}
 <div class="radii" id="radii"></div>
 <div class="tbl-wrap"><table>
 <tr><th>Element</th><th>Token</th></tr>
-<tr><td>Chips, tags, inputs</td><td><code>radius-sm</code></td></tr>
+<tr><td>Buttons, chips, tags, inputs</td><td><code>radius-sm</code></td></tr>
 <tr><td>Cards, image frames, alerts, menus</td><td><code>radius-md</code></td></tr>
 <tr><td>Large panels, dialogs</td><td><code>radius-lg</code></td></tr>
-<tr><td>Buttons, badges, avatars</td><td><code>radius-pill</code></td></tr>
+<tr><td>Badges, avatars</td><td><code>radius-pill</code></td></tr>
 <tr><td>App icon tile only</td><td><code>radius-icon</code></td></tr>
 </table></div>
-<p>A shape inside another uses a smaller radius. Never mix pill and square buttons in one group.</p>
+<p>A shape inside another uses a smaller radius. Every button has the same <code>radius-sm</code> corners: never a pill or a square button.</p>
 <h2 id="layout-layers">Layers</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Level</th><th>How</th><th>Use</th></tr>
@@ -938,10 +938,10 @@ a.crew:hover{border-color:var(--accent)}
 <h2 id="button-code">Code</h2>
 <p>Use a native <code>&lt;button&gt;</code>. Icon-only buttons need <code>aria-label</code>. Minimum width 96 px.</p>
 <pre>&lt;button class="lh-btn primary"&gt;Ask a question&lt;/button&gt;</pre>
-<pre>.lh-btn { height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-pill); font: 800 16px/1 var(--font-text); }
+<pre>.lh-btn { height: 44px; padding: 0 22px; border: 0; border-radius: var(--radius-sm); font: 800 16px/1 var(--font-text); }
 .lh-btn.primary { background: var(--accent); color: var(--on-accent); }
 .lh-btn.primary:hover { background: var(--accent-hover); }</pre>
-<p>Tokens: <code>accent</code> <code>on-accent</code> <code>accent-hover</code> <code>accent-pressed</code> <code>spark</code> <code>on-spark</code> <code>line-input</code> <code>critical</code> <code>on-critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-pill</code> <code>space-1</code></p>
+<p>Tokens: <code>accent</code> <code>on-accent</code> <code>accent-hover</code> <code>accent-pressed</code> <code>spark</code> <code>on-spark</code> <code>line-input</code> <code>critical</code> <code>on-critical</code> <code>text-primary</code> <code>surface-sunk</code> <code>text-muted</code> <code>focus-ring</code> <code>radius-sm</code> <code>space-1</code></p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/components/Button/README.md"><code>components/Button/README.md</code></a></p>
 </section>
 <section class="page" data-page="text-field" data-title="Text field" hidden>
