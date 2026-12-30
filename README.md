@@ -16,6 +16,7 @@ One kit for everything LVL HUB makes: the app, Instagram posts and reels, decks 
 | Fonts and type sizes | `docs/typography.md` |
 | Arabic, RTL, numbers, dates, reels | `docs/arabic.md` |
 | Spacing, grids, corners, layers, focus, brand shapes | `docs/layout.md` |
+| Worlds: the scene of each level | `docs/worlds.md` |
 | The crew (characters) | `docs/crew.md` |
 | Components: what's ready | `docs/components.md`, then `components/<Name>/README.md` |
 | Statuses, changes, evidence labels, open decisions | `docs/how-we-work.md` |
@@ -25,9 +26,9 @@ One kit for everything LVL HUB makes: the app, Instagram posts and reels, decks 
 ## The rules that matter most
 
 1. Use token names, never raw values: `var(--accent)`, not `#4E41A6`.
-2. Guild leads, yellow sparks, sky supports, orange is only a hint. White page, ink text. Website and app use light levels 1–3; marketing may use 4–5.
+2. Guild leads, yellow sparks, sky supports, orange is only a hint, except as the fill of LVL 3. White page, ink text. Website and app use light levels 1–3; marketing may use 4–5.
 3. Arabic first, in Rubik, right to left. Never mirror the logo or crown.
-4. At most two accents on a screen or slide. No gradients, shadows or glows.
+4. At most two accents on a screen or slide. No gradients or glows. No borders on cards: they stand out by background colour. No shadows, except a solid edge with no blur under the ticket and the phone menu.
 5. Yellow (`spark`) only for real progress. Never reward time in the app.
 6. Every answer has a trust label and ends with one next step.
 7. Facts name their source; examples are labelled Illustrative.

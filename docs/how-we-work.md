@@ -51,8 +51,10 @@ The target is WCAG 2.2 AA. Most requirements are written down but not yet tested
 
 1. The `--font-display` stack in the site includes Nunito; the token doesn't.
 2. Small logo position on Content slides.
-3. Shams: the new look of Captain Koko, or a sixth character? Arabic name of the logo.
-4. Who the owner and reviewer are.
+3. Arabic name of the logo.
+4. The final Arabic motto. «خطوتك القادمة تبدأ معنا» is the working choice.
+5. The worlds of LVL 2 and LVL 3: see [Worlds](#worlds).
+6. Who the owner and reviewer are.
 
 ## Old names (v0.6 → v0.7)
 

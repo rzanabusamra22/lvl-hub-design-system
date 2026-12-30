@@ -17,6 +17,7 @@ const PAGES = [
   { file: "docs/typography.md" },
   { file: "docs/arabic.md" },
   { file: "docs/layout.md" },
+  { file: "docs/worlds.md" },
   { file: "docs/crew.md" },
   { file: "docs/components.md" },
   { file: "components/Slides/README.md" },
@@ -172,7 +173,7 @@ for (const { meta } of pages) {
   let group = navGroups.find((g) => g[0] === meta.group);
   if (!group) navGroups.push(group = [meta.group, []]);
   group[1].push([meta.id, meta.id === "home" ? "Overview" : meta.title.replace(/ [\u0600-\u06FF].*$/, "")]);
-  if (meta.id === "crew") ["ziko:Ziko", "dana:Dana", "abu-lvl:Abu LvL", "al-ostaz:Al-Ostaz", "captain-koko:Captain Koko"]
+  if (meta.id === "crew") ["ziko:Ziko", "dana:Dana", "abu-lvl:Abu LvL", "al-ostaz:Al-Ostaz", "shams:Captain Shams"]
     .forEach((pair) => group[1].push(pair.split(":")));
 }
 

@@ -12,7 +12,7 @@ lead: One kit for everything LVL HUB makes: the app, posts, reels, decks and pil
 | Audience | Use it for |
 |---|---|
 | **Brand:** young Arab adults facing big decisions | Logo, colour, voice, the crew. Never make it feel like it's for one city or one degree |
-| **First focus:** West Bank graduates, 21–25, first 18 months after graduating | Research, examples, onboarding, pilots, which features come first |
+| **First focus:** Palestinian students and graduates, from توجيهي to the first job | Research, examples, onboarding, pilots, which features come first |
 
 Phone first, Arabic first, work words in English (CV, LinkedIn). The research behind this is in [docs/research/audience.md](docs/research/audience.md).
 

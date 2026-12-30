@@ -2,7 +2,7 @@
 id: logo
 title: Logo
 group: Foundations
-lead: LVL over HUB in custom rounded letters, in Guild. A wide version for headers, the crown for anything small
+lead: LVL over HUB in custom rounded letters, in Guild. A wide version for the app header, the crown for anything small
 ---
 
 <!-- visual: logo-hero -->
@@ -17,8 +17,8 @@ All files are in `assets/logo/`, in Guild, white, yellow, ink, light Guild, blac
 
 | File | Use |
 |---|---|
-| `lvlhub-logo-*.svg` | **Main, stacked.** Covers, slides, onboarding |
-| `lvlhub-wide-*.svg` | Wide, one line: website and app headers, email footers, banners |
+| `lvlhub-logo-*.svg` | **Main, stacked.** Website header, covers, slides, onboarding |
+| `lvlhub-wide-*.svg` | Wide, one line: app header, email footers, banners |
 | `lvlhub-crown-*.svg` | Crown alone: anything under 24 px tall, favicon, stickers |
 | `lvlhub-app-icon.svg` · `app-icon-1024.png` · `app-icon-180.png` | App icon: yellow crown on a Guild tile |
 | `lvlhub-avatar.svg` · `avatar-320.png` | Instagram and profile pictures |
@@ -51,7 +51,8 @@ Orange is kept in the files for one-off campaigns, never on Guild. On photos, vi
 | Reels | No logo on screen while LVL HUB is being teased |
 | Title slides | Up to 50% of slide height |
 | Content slides | 160–240 px wide, start-side corner, inside the 120 px margin |
-| Website and app header | Wide logo, 28–40 px tall, start corner |
+| Website header | Stacked logo, start corner |
+| App header | Wide logo, 28–40 px tall, start corner |
 
 Start means right in Arabic, left in English. **Never mirror the logo or the crown**: only their position moves.
 

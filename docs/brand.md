@@ -11,7 +11,7 @@ lead: One voice, the older sibling: someone 1–3 years ahead who just did it
 
 - Use it word for word, in sentence case, with no full stop.
 - It closes decks, sits under the logo on profiles and ends reels in the caption, never on screen.
-- There's no approved Arabic version yet. Never translate it word for word: Arabic needs its own wording and sign-off.
+- The Arabic version is the working choice for now (30 Dec 2026) and may change.
 
 ## Voice
 
@@ -53,7 +53,7 @@ Warm, honest about mistakes, practical, never lecturing. Short sentences, active
 
 | Visual | Use for | Rule |
 |---|---|---|
-| Photos | Community stories, events | Real people and places, warm and bright, in `radius-md` frames. Text on a photo only on a solid colour panel. No staged stock |
+| Photos | Community stories, events | Real people and places, warm and bright, in `radius-md` frames, or people cut out without a frame. Text on a photo only on a solid colour panel. No staged stock |
 | [Crew](#crew) | Series, relatable scenarios | Follow each character's rules |
 | Icons | Navigation, actions | One rounded-stroke set, 2 px at 24 px, in `text-primary` or `white`. Always with a label |
 | [Brand shapes](#layout) | Covers, slides, empty states | Behind content, never carrying meaning |

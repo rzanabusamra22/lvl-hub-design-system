@@ -7,19 +7,20 @@
 <script src="tokens.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&family=DM+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: fixed sidebar with the hub's sections, one page shown at a time (hash routed), flat colour fields, no shadows. */
+/* Layout: fixed sidebar with the hub's sections, one page shown at a time (hash routed), flat colour fields, no shadows. Cards have no borders; lines stay around tables and around samples shown on white. */
 /* Design tokens come from tokens.css (generated from tokens.json). Below are only this site's own chrome variables. */
 :root{
   --nav-bg:var(--surface-page); --nav-fg:var(--text-body); --nav-muted:var(--text-muted); --nav-line:var(--line);
+  --card-fill:var(--guild-100); --card-fill-hover:var(--guild-200);
   --f-ar:"Rubik","Noto Sans Arabic",system-ui,sans-serif;
   --f-display:"Fredoka","Nunito",system-ui,sans-serif;
   --f-text:"Nunito Sans",system-ui,sans-serif;
   --f-mono:"DM Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--nav-muted:var(--text-muted); color-scheme:dark;}}
-:root[data-theme="dark"]{--nav-muted:var(--text-muted); color-scheme:dark;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--card-fill:var(--surface-card); --card-fill-hover:var(--tint-accent); --nav-muted:var(--text-muted); color-scheme:dark;}}
+:root[data-theme="dark"]{--card-fill:var(--surface-card); --card-fill-hover:var(--tint-accent); --nav-muted:var(--text-muted); color-scheme:dark;}
 
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 *{box-sizing:border-box}
@@ -76,7 +77,7 @@ main{min-width:0;padding-block:48px 96px;padding-left:max(24px,env(safe-area-ins
 .meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 
 /* blocks */
-.callout{display:flex;gap:14px;padding:14px 18px;border-radius:16px;background:var(--surface-card);border:1px solid var(--line);color:var(--text-primary);margin:1.2rem 0;max-width:none}
+.callout{display:flex;gap:14px;padding:14px 18px;border-radius:16px;background:var(--card-fill);color:var(--text-primary);margin:1.2rem 0;max-width:none}
 .callout p{max-width:none}
 .callout p:last-child{margin-bottom:0}
 .callout>div{min-width:0}
@@ -91,12 +92,12 @@ th{font-family:var(--f-mono);font-weight:500;font-size:.72rem;letter-spacing:.07
 tr:last-child td{border-bottom:0}
 td code{white-space:nowrap}
 .dodont{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:1rem 0}
-.dd{border-radius:16px;padding:14px 16px;border:1px solid var(--line);background:var(--surface-card)}
+.dd{border-radius:16px;padding:14px 16px;background:var(--card-fill)}
 .dd h4{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:8px;display:flex;gap:8px;align-items:center}
 .dd ul{margin:0;padding-inline-start:1.1rem}
 .dd.do h4{color:var(--text-primary)} .dd.do h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--success)}
 .dd.dont h4{color:var(--text-primary)} .dd.dont h4::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--critical)}
-details{border:1px solid var(--line);border-radius:14px;background:var(--surface-card);margin:.6rem 0}
+details{border-radius:14px;background:var(--card-fill);margin:.6rem 0}
 summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--text-primary);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:var(--f-mono);color:var(--text-muted)}
@@ -105,8 +106,8 @@ details>div{padding:0 16px 14px}
 pre{background:var(--ink);color:var(--grey-200);padding:18px 20px;border-radius:16px;overflow-x:auto;font-family:var(--f-mono);font-size:.84rem;line-height:1.6;margin:1rem 0}
 pre .k{color:var(--yellow)} pre .s{color:var(--orange-300)} pre .c{color:var(--grey-400)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:1rem 0}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--surface-card);padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;min-width:0}
-a.card:hover{border-color:var(--accent)}
+.card{border-radius:20px;background:var(--card-fill);padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;min-width:0}
+a.card:hover{background:var(--card-fill-hover)}
 .card h3{margin:0;font-size:1.1rem}
 .card p{margin:0;font-size:.9rem;color:var(--text-muted)}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
@@ -142,7 +143,7 @@ a.card:hover{border-color:var(--accent)}
 .lh-field label{font-weight:700;color:var(--text-primary);font-size:.92rem}
 .lh-field .hint{font-size:.82rem;color:var(--text-muted)}
 .lh-field .err{font-size:.82rem;color:var(--critical-text);font-weight:700}
-.lh-input{height:44px;border:2px solid var(--line);border-radius:12px;background:var(--surface-card);color:var(--text-primary);font:inherit;padding:0 14px;width:100%}
+.lh-input{height:44px;border:2px solid var(--line-input);border-radius:12px;background:var(--surface-card);color:var(--text-primary);font:inherit;padding:0 14px;width:100%}
 .lh-input::placeholder{color:var(--text-muted)}
 .lh-input:hover{border-color:var(--text-muted)}
 .lh-input:focus{outline:none;border-color:var(--focus-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus-ring) 25%,transparent)}
@@ -198,7 +199,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .scale-row{display:grid;grid-template-columns:100px 70px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .bar{height:20px;background:var(--accent);border-radius:6px;max-width:100%}
 .radii{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:1rem 0}
-.radii div{border:1px solid var(--line);background:var(--surface-card);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.85rem}
+.radii div{background:var(--card-fill);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.85rem}
 .radii i{display:block;height:72px;background:var(--guild)}
 
 /* logo */
@@ -221,7 +222,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 
 /* tokens page */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:1rem 0}
-.filters input{height:40px;border:2px solid var(--line);border-radius:999px;padding:0 16px;font:inherit;background:var(--surface-card);color:var(--text-primary);flex:1 1 220px;min-width:0}
+.filters input{height:40px;border:2px solid var(--line-input);border-radius:999px;padding:0 16px;font:inherit;background:var(--surface-card);color:var(--text-primary);flex:1 1 220px;min-width:0}
 .fchip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface-card);color:var(--text-primary);border-radius:999px;padding:6px 14px;cursor:pointer}
 .fchip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .tk-sw{display:inline-block;width:18px;height:18px;border-radius:6px;border:1px solid var(--line);vertical-align:middle;margin-inline-end:8px}
@@ -237,7 +238,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:1rem 0}
 .col{background:var(--surface-sunk);border-radius:20px;padding:12px;min-width:0}
 .col h4{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--text-muted);margin:4px 6px 10px}
-.col a,.col div.it{display:block;background:var(--surface-card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.88rem;color:var(--text-primary);text-decoration:none}
+.col a,.col div.it{display:block;background:var(--card-fill);border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:.88rem;color:var(--text-primary);text-decoration:none}
 .views{display:flex;gap:6px;margin-top:18px}
 
 /* hero */
@@ -264,10 +265,10 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .stat b{font-family:var(--f-display);font-size:2rem;color:var(--text-primary);display:block;line-height:1;font-weight:600}
 .stat span{font-size:.85rem;color:var(--text-muted)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
-.pager a{text-decoration:none;color:var(--text-primary);border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--surface-card);min-width:0;flex:1 1 200px}
+.pager a{text-decoration:none;color:var(--text-primary);border-radius:16px;padding:12px 16px;background:var(--card-fill);min-width:0;flex:1 1 200px}
 .pager a small{display:block;font-family:var(--f-mono);font-size:.7rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase}
 .pager a.next{text-align:end}
-.pager a:hover{border-color:var(--accent)}
+.pager a:hover{background:var(--card-fill-hover)}
 
 @media (max-width:860px){
   .shell{grid-template-columns:1fr}
@@ -293,14 +294,15 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .ar-spec .m{font-family:var(--f-mono);font-size:.75rem;color:var(--text-muted);line-height:1.5}
 .ar-spec .m b{display:block;color:var(--text-primary);font-weight:500;font-size:.82rem}
 .pairing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:1rem 0}
-.pairing>div{border:1px solid var(--line);border-radius:20px;background:var(--surface-card);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pairing>div{border-radius:20px;background:var(--card-fill);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pairing .lat{font-family:var(--f-display);font-weight:600;font-size:2rem;color:var(--text-primary);line-height:1.1}
 .pairing .arb{font-family:var(--f-ar);font-weight:700;font-size:2rem;color:var(--text-primary);line-height:1.35;direction:rtl;text-align:right}
-.rtl-demo{direction:rtl;font-family:var(--f-ar);border:1px solid var(--line);border-radius:20px;background:var(--surface-card);padding:24px;display:flex;flex-direction:column;gap:16px;margin:1rem 0}
+.rtl-demo{direction:rtl;font-family:var(--f-ar);border-radius:20px;background:var(--card-fill);padding:24px;display:flex;flex-direction:column;gap:16px;margin:1rem 0}
 .rtl-demo .lh-btn,.rtl-demo .lh-input{font-family:var(--f-ar)}
 .rtl-demo .lh-btn{font-weight:700}
-.rtl-demo h3{font-family:var(--f-ar);font-weight:700;font-size:1.5rem;margin:0;line-height:1.3}
+.rtl-demo h3{font-family:var(--f-ar);font-weight:600;font-size:1.5rem;margin:0;line-height:1.3}
 .rtl-demo p{line-height:1.8;margin:0}
+.rtl-demo .lh-field{flex:none}
 .rtl-demo .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .xp{height:12px;border-radius:999px;background:var(--surface-sunk);overflow:hidden;flex:1 1 200px}
 .xp i{display:block;height:100%;width:64%;background:var(--spark);border-radius:999px}
@@ -309,7 +311,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .reel small{display:block;font-weight:500;font-size:5cqi;margin-top:2cqi}
 @media (max-width:860px){.ar-spec{grid-template-columns:1fr;gap:6px}.ar-spec .m{order:-1}}
 .crew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:1.4rem 0}
-.crew{border:1px solid var(--line);border-radius:20px;background:var(--surface-card);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.crew{border-radius:20px;background:var(--card-fill);padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .crew-top{display:flex;gap:14px;align-items:center}
 .crew-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:1.6rem;flex:none;overflow:hidden}
 .crew-av img{width:100%;height:100%;object-fit:cover;display:block}
@@ -347,7 +349,10 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .mu{height:130px;border-radius:16px;border:1px solid var(--line);background:var(--surface-card);display:grid;place-items:center;color:var(--accent);overflow:hidden;position:relative}
 .mu svg{width:44%;height:auto}
 .mu::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--critical) 50%,transparent calc(50% + 1px));opacity:.55}
-.motto-block{border:1px solid var(--line);background:var(--surface-card);border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.motto-block{background:var(--card-fill);border-radius:20px;padding:36px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.motto-block p.ar{font-family:var(--f-ar);font-weight:700;line-height:1.35;text-align:start}
+.motto-lines{display:grid;gap:12px;flex:1 1 280px}
+.world{display:block;width:100%;height:auto;border-radius:20px}
 .motto-block svg{width:110px;height:auto;color:var(--accent);flex:none}
 .motto-block p{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(1.6rem,3.5vw,2.4rem);color:var(--text-primary);line-height:1.1}
 .char-hero{border-radius:28px;padding:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;margin-bottom:24px}
@@ -356,7 +361,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .char-hero .arn{font-family:var(--f-ar);font-weight:700;font-size:1.6rem;opacity:.9}
 .char-hero .eyebrow{color:inherit;opacity:.85}
 .char-hero .line{font-size:1.15rem;margin:10px 0 0}
-.char-quote{font-family:var(--f-ar);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--text-primary);direction:rtl;text-align:right;line-height:1.5;padding:24px 28px;border:1px solid var(--line);background:var(--surface-card);border-radius:20px;margin:1rem 0}
+.char-quote{font-family:var(--f-ar);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--text-primary);direction:rtl;text-align:right;line-height:1.5;padding:24px 28px;background:var(--card-fill);border-radius:20px;margin:1rem 0}
 .char-quote small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.72rem;color:var(--text-muted);direction:ltr;text-align:left;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .char-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .char-nav a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text-primary);border:1px solid var(--line);border-radius:999px;padding:4px 14px 4px 4px;background:var(--surface-card);font-size:.9rem}
@@ -366,12 +371,12 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .char-hero.has-banner{display:block;padding:0;color:var(--text-primary)}
 .char-hero.has-banner .banner{display:block;width:100%;height:auto;border-radius:28px;margin-bottom:20px}
 .char-hero.has-banner .eyebrow{color:var(--text-muted);opacity:1}
-.crew-group{margin:0;padding:0;overflow:hidden;gap:0;grid-row:span 3}
+.crew-group{margin:0;padding:0;overflow:hidden;gap:0;grid-column:1/-1}
 #crewGrid{grid-auto-rows:minmax(0,auto);align-items:stretch}
-.crew-group img{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:center top}
-.crew-group figcaption{padding:12px 20px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);border-top:1px solid var(--line)}
+.crew-group img{display:block;width:100%;height:auto;padding:28px 28px 0;box-sizing:border-box;background:var(--guild-100)}
+.crew-group figcaption{padding:12px 20px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
 .bs-kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;margin:1rem 0 1.5rem}
-.bs-card{background:var(--surface-card);border:1px solid var(--line);border-radius:20px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.bs-card{background:var(--card-fill);border-radius:20px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;gap:2px}
 .bs-ic{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
 .bs-card b{font-size:.92rem;color:var(--text-primary)}.bs-card span{font-size:.82rem;color:var(--text-muted)}
 .bs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin:1rem 0 1.5rem;align-items:end}
@@ -386,7 +391,7 @@ select.lh-input{appearance:none;background-image:linear-gradient(45deg,transpare
 .char-sheet img{display:block;width:100%;height:auto}
 .char-sheet figcaption{padding:12px 18px;font-size:.9rem;color:var(--text-muted);background:var(--surface-card);border-top:1px solid var(--line)}
 a.crew{text-decoration:none;color:inherit}
-a.crew:hover{border-color:var(--accent)}
+a.crew:hover{background:var(--card-fill-hover)}
 @media (max-width:700px){.char-hero{grid-template-columns:1fr;padding:26px}.char-hero .av{width:96px;height:96px;font-size:2.4rem}}
 @media (max-width:560px){th,td{padding:8px 10px}table{font-size:.86rem}td code{white-space:normal;overflow-wrap:anywhere}.callout{padding:12px 14px;gap:10px}}
 @media (max-width:1200px){#tkTable th,#tkTable td{padding:9px 10px}#tkTable{font-size:.86rem}#tkTable .tk-sw{margin-inline-end:5px}#tkTable .copy{overflow-wrap:anywhere;text-align:start}}
@@ -436,7 +441,7 @@ a.crew:hover{border-color:var(--accent)}
 <div class="tbl-wrap"><table>
 <tr><th>Audience</th><th>Use it for</th></tr>
 <tr><td><b>Brand:</b> young Arab adults facing big decisions</td><td>Logo, colour, voice, the crew. Never make it feel like it's for one city or one degree</td></tr>
-<tr><td><b>First focus:</b> West Bank graduates, 21–25, first 18 months after graduating</td><td>Research, examples, onboarding, pilots, which features come first</td></tr>
+<tr><td><b>First focus:</b> Palestinian students and graduates, from توجيهي to the first job</td><td>Research, examples, onboarding, pilots, which features come first</td></tr>
 </table></div>
 <p>Phone first, Arabic first, work words in English (CV, LinkedIn). The research behind this is in <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/research/audience.md">docs/research/audience.md</a>.</p>
 <h2 id="home-seven-principles">Seven principles</h2>
@@ -465,8 +470,8 @@ a.crew:hover{border-color:var(--accent)}
 <section class="page" data-page="brand" data-title="Brand" hidden>
 <div class="page-head"><span class="eyebrow">Foundations</span><h1>Brand</h1><p class="lead">One voice, the older sibling: someone 1–3 years ahead who just did it</p><div class="toc"><a href="#brand" data-jump="brand-motto">Motto</a><a href="#brand" data-jump="brand-voice">Voice</a><a href="#brand" data-jump="brand-one-voice-five-moods">One voice, five moods</a><a href="#brand" data-jump="brand-arabic-by-channel">Arabic by channel</a><a href="#brand" data-jump="brand-imagery">Imagery</a></div></div>
 <h2 id="brand-motto">Motto</h2>
-<div class="motto-block"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><p>Your next step starts with us</p></div>
-<ul><li>Use it word for word, in sentence case, with no full stop.</li><li>It closes decks, sits under the logo on profiles and ends reels in the caption, never on screen.</li><li>There's no approved Arabic version yet. Never translate it word for word: Arabic needs its own wording and sign-off.</li></ul>
+<div class="motto-block"><svg viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><div class="motto-lines"><p class="ar" lang="ar" dir="rtl">خطوتك القادمة تبدأ معنا</p><p>Your next step starts with us</p></div></div>
+<ul><li>Use it word for word, in sentence case, with no full stop.</li><li>It closes decks, sits under the logo on profiles and ends reels in the caption, never on screen.</li><li>The Arabic version is the working choice for now (30 Dec 2026) and may change.</li></ul>
 <h2 id="brand-voice">Voice</h2>
 <p>Warm, honest about mistakes, practical, never lecturing. Short sentences, active verbs, local words.</p>
 <div class="tbl-wrap"><table>
@@ -496,7 +501,7 @@ a.crew:hover{border-color:var(--accent)}
 <h2 id="brand-imagery">Imagery</h2>
 <div class="tbl-wrap"><table>
 <tr><th>Visual</th><th>Use for</th><th>Rule</th></tr>
-<tr><td>Photos</td><td>Community stories, events</td><td>Real people and places, warm and bright, in <code>radius-md</code> frames. Text on a photo only on a solid colour panel. No staged stock</td></tr>
+<tr><td>Photos</td><td>Community stories, events</td><td>Real people and places, warm and bright, in <code>radius-md</code> frames, or people cut out without a frame. Text on a photo only on a solid colour panel. No staged stock</td></tr>
 <tr><td><a href="#crew">Crew</a></td><td>Series, relatable scenarios</td><td>Follow each character's rules</td></tr>
 <tr><td>Icons</td><td>Navigation, actions</td><td>One rounded-stroke set, 2 px at 24 px, in <code>text-primary</code> or <code>white</code>. Always with a label</td></tr>
 <tr><td><a href="#layout">Brand shapes</a></td><td>Covers, slides, empty states</td><td>Behind content, never carrying meaning</td></tr>
@@ -504,7 +509,7 @@ a.crew:hover{border-color:var(--accent)}
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/brand.md"><code>docs/brand.md</code></a></p>
 </section>
 <section class="page" data-page="logo" data-title="Logo" hidden>
-<div class="page-head"><span class="eyebrow">Foundations</span><h1>Logo</h1><p class="lead">LVL over HUB in custom rounded letters, in Guild. A wide version for headers, the crown for anything small</p><div class="toc"><a href="#logo" data-jump="logo-versions">Versions</a><a href="#logo" data-jump="logo-clear-space-and-size">Clear space and size</a><a href="#logo" data-jump="logo-placement">Placement</a><a href="#logo" data-jump="logo-misuse">Misuse</a><a href="#logo" data-jump="logo-crown">Crown</a></div></div>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Logo</h1><p class="lead">LVL over HUB in custom rounded letters, in Guild. A wide version for the app header, the crown for anything small</p><div class="toc"><a href="#logo" data-jump="logo-versions">Versions</a><a href="#logo" data-jump="logo-clear-space-and-size">Clear space and size</a><a href="#logo" data-jump="logo-placement">Placement</a><a href="#logo" data-jump="logo-misuse">Misuse</a><a href="#logo" data-jump="logo-crown">Crown</a></div></div>
 <div class="logo-hero"><svg aria-label="LVL HUB logo in Guild" role="img" viewbox="0 0 628.00 544.00"><use href="#logo"></use></svg><span class="count">Primary logo · Guild #4E41A6 on white (light Guild in dark mode)</span></div>
 
 <h2 id="logo-versions">Versions</h2>
@@ -518,15 +523,15 @@ a.crew:hover{border-color:var(--accent)}
 </div>
 
 <div class="logo-boards">
-<div class="lb main" style="background:var(--white)"><img alt="Wide logo: crown and LVL HUB on one line, in Guild" src="assets/logo/lvlhub-wide-guild.svg" style="width:80%;height:auto"/><small style="color:var(--ink)"><b>Wide</b> · headers and banners</small></div>
+<div class="lb main" style="background:var(--white)"><img alt="Wide logo: crown and LVL HUB on one line, in Guild" src="assets/logo/lvlhub-wide-guild.svg" style="width:80%;height:auto"/><small style="color:var(--ink)"><b>Wide</b> · app header and banners</small></div>
 <div class="lb" style="background:var(--guild)"><img alt="App icon: yellow crown on a Guild tile" src="assets/logo/app-icon-180.png" style="width:96px;height:96px"/><small style="color:var(--white)">App icon · yellow crown</small></div>
 </div>
 
 <p>All files are in <code>assets/logo/</code>, in Guild, white, yellow, ink, light Guild, black and orange.</p>
 <div class="tbl-wrap"><table>
 <tr><th>File</th><th>Use</th></tr>
-<tr><td><code>lvlhub-logo-*.svg</code></td><td><b>Main, stacked.</b> Covers, slides, onboarding</td></tr>
-<tr><td><code>lvlhub-wide-*.svg</code></td><td>Wide, one line: website and app headers, email footers, banners</td></tr>
+<tr><td><code>lvlhub-logo-*.svg</code></td><td><b>Main, stacked.</b> Website header, covers, slides, onboarding</td></tr>
+<tr><td><code>lvlhub-wide-*.svg</code></td><td>Wide, one line: app header, email footers, banners</td></tr>
 <tr><td><code>lvlhub-crown-*.svg</code></td><td>Crown alone: anything under 24 px tall, favicon, stickers</td></tr>
 <tr><td><code>lvlhub-app-icon.svg</code> · <code>app-icon-1024.png</code> · <code>app-icon-180.png</code></td><td>App icon: yellow crown on a Guild tile</td></tr>
 <tr><td><code>lvlhub-avatar.svg</code> · <code>avatar-320.png</code></td><td>Instagram and profile pictures</td></tr>
@@ -557,7 +562,8 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>Reels</td><td>No logo on screen while LVL HUB is being teased</td></tr>
 <tr><td>Title slides</td><td>Up to 50% of slide height</td></tr>
 <tr><td>Content slides</td><td>160–240 px wide, start-side corner, inside the 120 px margin</td></tr>
-<tr><td>Website and app header</td><td>Wide logo, 28–40 px tall, start corner</td></tr>
+<tr><td>Website header</td><td>Stacked logo, start corner</td></tr>
+<tr><td>App header</td><td>Wide logo, 28–40 px tall, start corner</td></tr>
 </table></div>
 <p>Start means right in Arabic, left in English. <b>Never mirror the logo or the crown</b>: only their position moves.</p>
 <h2 id="logo-misuse">Misuse</h2>
@@ -581,7 +587,7 @@ a.crew:hover{border-color:var(--accent)}
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/logo.md"><code>docs/logo.md</code></a></p>
 </section>
 <section class="page" data-page="color" data-title="Colour" hidden>
-<div class="page-head"><span class="eyebrow">Foundations</span><h1>Colour</h1><p class="lead">Guild leads, yellow sparks, sky supports, orange is a hint. Matched to Shams</p><div class="toc"><a href="#color" data-jump="color-palette">Palette</a><a href="#color" data-jump="color-shades">Shades</a><a href="#color" data-jump="color-light-to-dark-levels">Light to dark levels</a><a href="#color" data-jump="color-how-much-of-each">How much of each</a><a href="#color" data-jump="color-pairings">Pairings</a><a href="#color" data-jump="color-tokens-for-screens">Tokens for screens</a><a href="#color" data-jump="color-do-and-don-t">Do and don't</a></div></div>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Colour</h1><p class="lead">Guild leads, yellow sparks, sky supports, orange is a hint, except on LVL 3. Matched to Shams</p><div class="toc"><a href="#color" data-jump="color-palette">Palette</a><a href="#color" data-jump="color-shades">Shades</a><a href="#color" data-jump="color-light-to-dark-levels">Light to dark levels</a><a href="#color" data-jump="color-how-much-of-each">How much of each</a><a href="#color" data-jump="color-pairings">Pairings</a><a href="#color" data-jump="color-tokens-for-screens">Tokens for screens</a><a href="#color" data-jump="color-do-and-don-t">Do and don't</a></div></div>
 <h2 id="color-palette">Palette</h2>
 <div class="swatches" id="brandSwatches"></div>
 <div class="tbl-wrap"><table>
@@ -589,7 +595,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td><code>guild</code></td><td>The main colour: logo, main buttons, links, bold blocks</td></tr>
 <tr><td><code>yellow</code></td><td>The spark: highlights, done, real progress, the crown on Guild</td></tr>
 <tr><td><code>sky</code></td><td>Support: info, illustrations, Shams</td></tr>
-<tr><td><code>orange</code></td><td>A hint only: small marks, underlines, warnings</td></tr>
+<tr><td><code>orange</code></td><td>A hint: small marks, underlines, warnings. The big fill of LVL 3 only</td></tr>
 <tr><td><code>ink</code></td><td>Text on light grounds, dark slides</td></tr>
 <tr><td><code>white</code></td><td>Page background</td></tr>
 </table></div>
@@ -604,7 +610,7 @@ a.crew:hover{border-color:var(--accent)}
 <div style="display:grid;grid-template-columns:70px repeat(10,minmax(0,1fr));gap:6px;align-items:center"><code style="font-size:.78rem">grey</code><span title="grey-50" style="display:block;height:36px;border-radius:8px;background:var(--grey-50);"></span><span title="grey-100" style="display:block;height:36px;border-radius:8px;background:var(--grey-100);"></span><span title="grey-200" style="display:block;height:36px;border-radius:8px;background:var(--grey-200);"></span><span title="grey-300" style="display:block;height:36px;border-radius:8px;background:var(--grey-300);"></span><span title="grey-400" style="display:block;height:36px;border-radius:8px;background:var(--grey-400);"></span><span title="grey-500" style="display:block;height:36px;border-radius:8px;background:var(--grey-500);"></span><span title="grey-600" style="display:block;height:36px;border-radius:8px;background:var(--grey-600);"></span><span title="grey-700" style="display:block;height:36px;border-radius:8px;background:var(--grey-700);"></span><span title="grey-800" style="display:block;height:36px;border-radius:8px;background:var(--grey-800);"></span><span title="grey-900" style="display:block;height:36px;border-radius:8px;background:var(--grey-900);outline:3px solid var(--text-primary);outline-offset:2px"></span></div>
 </div>
 
-<ul><li>50–200: backgrounds and tints. 300: accents on dark grounds. 600–900: text, fills and hover.</li><li>Yellow and sky are never text on white. Orange is never a big fill.</li></ul>
+<ul><li>50–200: backgrounds and tints. 300: accents on dark grounds. 600–900: text, fills and hover.</li><li>Yellow and sky are never text on white. Orange is a big fill for LVL 3 only, with <code>ink</code> text (the website uses <code>orange-400</code>).</li></ul>
 <h2 id="color-light-to-dark-levels">Light to dark levels</h2>
 <div role="img" aria-label="Five light-to-dark levels: Airy, Soft and Balanced for website and app; Rich and Night for marketing" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:1rem 0"><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--white);border:1px solid var(--line);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--ink)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--guild);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>1 · Airy</b><br><span style="color:var(--text-muted)">Website and app</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--guild-50);border:1px solid var(--line);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--ink)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--guild);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>2 · Soft</b><br><span style="color:var(--text-muted)">Website and app</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:linear-gradient(90deg,var(--guild) 0 38%,var(--white) 38%);border:1px solid var(--line);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--ink)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--yellow);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>3 · Balanced</b><br><span style="color:var(--text-muted)">Website and app</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--guild);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--white)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--yellow);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>4 · Rich</b><br><span style="color:var(--text-muted)">Marketing</span></figcaption></figure><figure style="margin:0;display:flex;flex-direction:column;gap:6px"><div style="background:var(--ink);aspect-ratio:1;border-radius:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:14%;box-sizing:border-box"><span dir="rtl" lang="ar" style="font-family:var(--f-ar);font-weight:700;font-size:1.05rem;color:var(--white)">خطوتك <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--guild-300);vertical-align:middle"></span></span></div><figcaption style="font-size:.85rem"><b>5 · Night</b><br><span style="color:var(--text-muted)">Marketing</span></figcaption></figure></div>
 
@@ -634,14 +640,14 @@ a.crew:hover{border-color:var(--accent)}
 <div class="pair bad" style="background:var(--sky);color:var(--white)">Aa<small style="color:var(--ink)">White on sky · 1.9:1</small></div>
 </div>
 
-<ul><li>At most two accents per screen or slide. No gradients, shadows or glows.</li></ul>
+<ul><li>At most two accents per screen or slide. No gradients or glows. Shadows: see <a href="#layout">Layers</a>.</li></ul>
 <h2 id="color-tokens-for-screens">Tokens for screens</h2>
 <p>Use these in components, never the brand colours directly. They switch for dark mode by themselves.</p>
 <div class="tbl-wrap"><table>
 <tr><th>Token</th><th>Use</th></tr>
-<tr><td><code>surface-page</code> · <code>surface-card</code> · <code>surface-sunk</code></td><td>Page (white), cards, disabled and hover fills</td></tr>
+<tr><td><code>surface-page</code> · <code>surface-card</code> · <code>surface-sunk</code></td><td>Page (white), cards on a coloured ground, disabled and hover fills</td></tr>
 <tr><td><code>text-primary</code> · <code>text-body</code> · <code>text-muted</code></td><td>Headlines, body, captions</td></tr>
-<tr><td><code>line</code> · <code>line-input</code></td><td>Card borders; form field borders (3:1 or more)</td></tr>
+<tr><td><code>line</code> · <code>line-input</code></td><td>Table lines and hairlines, never cards; form field borders (3:1 or more)</td></tr>
 <tr><td><code>accent</code> · <code>on-accent</code> · <code>accent-hover</code> · <code>accent-pressed</code></td><td>Main action: Guild with white label</td></tr>
 <tr><td><code>accent-text</code> · <code>tint-accent</code></td><td>Links; selected rows</td></tr>
 <tr><td><code>spark</code> · <code>on-spark</code> · <code>tint-spark</code></td><td>Done buttons, real progress, level-ups</td></tr>
@@ -653,8 +659,8 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td><code>scrim</code></td><td>Behind dialogs</td></tr>
 </table></div>
 <p>Old v0.6 names (<code>midnight</code>, <code>xp-lime</code>, <code>power-up</code>, <code>orange-hover</code> and the old tints) still work but are Deprecated: see <a href="#how-we-work">How we work</a>.</p>
-<pre>/* Do */   .card { background: var(--surface-card); color: var(--text-primary); }
-/* Don't */ .card { background: #FFFFFF; color: #14122C; }</pre>
+<pre>/* Do */   .dialog { background: var(--surface-card); color: var(--text-primary); }
+/* Don't */ .dialog { background: #FFFFFF; color: #14122C; }</pre>
 <h2 id="color-do-and-don-t">Do and don't</h2>
 <div class="dodont"><div class="dd do"><h4>Do</h4><p>Pair every status colour with a word or an icon. Check contrast from the real token values in both themes.</p></div><div class="dd dont"><h4>Don't</h4><p>Use yellow for time spent in the app. Don't let brand accents stand in for error or success.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/colour.md"><code>docs/colour.md</code></a></p>
@@ -696,7 +702,7 @@ a.crew:hover{border-color:var(--accent)}
 <div class="page-head"><span class="eyebrow">Foundations</span><h1>Arabic &amp; RTL</h1><p class="lead">Arabic is designed first, never translated. Rubik sets every Arabic role</p><div class="toc"><a href="#arabic" data-jump="arabic-pairing">Pairing</a><a href="#arabic" data-jump="arabic-arabic-scale">Arabic scale</a><a href="#arabic" data-jump="arabic-rules">Rules</a><a href="#arabic" data-jump="arabic-numbers-dates-and-money">Numbers, dates and money</a><a href="#arabic" data-jump="arabic-mixed-arabic-and-english">Mixed Arabic and English</a><a href="#arabic" data-jump="arabic-mirroring">Mirroring</a><a href="#arabic" data-jump="arabic-forms">Forms</a><a href="#arabic" data-jump="arabic-reels">Reels</a></div></div>
 <h2 id="arabic-pairing">Pairing</h2>
 <div class="pairing">
-<div><span class="eyebrow">Display</span><span class="lat">What's next?</span><span class="arb">شو الخطوة الجاية؟</span><span class="count">Fredoka 600 ↔ Rubik 700</span></div>
+<div><span class="eyebrow">Display</span><span class="lat">What's next?</span><span class="arb">شو الخطوة الجاية؟</span><span class="count">Slides: Fredoka 600 ↔ Rubik 700</span></div>
 <div><span class="eyebrow">Text</span><span style="font-family:var(--f-text);font-size:1.15rem;color:var(--text-primary)">Ask someone a step ahead of you</span><span style="font-family:var(--f-ar);font-size:1.2rem;color:var(--text-primary);direction:rtl;text-align:right;line-height:1.8">اسأل حدا سبقك بخطوة</span><span class="count">Nunito Sans 400 ↔ Rubik 400</span></div>
 <div><span class="eyebrow">Label</span><span style="font-family:var(--f-mono);letter-spacing:.08em;color:var(--text-primary)">MONEY · 04</span><span style="font-family:var(--f-ar);font-weight:500;color:var(--text-primary);direction:rtl;text-align:right">مصاري · 04</span><span class="count">DM Mono ↔ Rubik 500, no tracking</span></div>
 </div>
@@ -706,6 +712,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>Text</td><td>Nunito Sans 400 / 700</td><td>Rubik 400 / 500</td></tr>
 <tr><td>Labels</td><td>DM Mono 400</td><td>Rubik 500, no tracking</td></tr>
 </table></div>
+<p>Those display weights are for slides and reels. <b>On the website and app</b>, Arabic titles are lighter: Rubik 500 for the main headline, 600 for section titles.</p>
 <h2 id="arabic-arabic-scale">Arabic scale</h2>
 <p>Same names with an <code>ar-</code> prefix. Same sizes as Latin, taller lines for dots and descenders.</p>
 <div class="ar-spec"><div class="s" style="font-size:48px;font-weight:700;line-height:1.25">أول راتب، أول قرار</div><div class="m"><b>ar-display-l</b>88 / 110 · 700<br/>Latin line 1.0 → 1.25</div></div>
@@ -758,19 +765,19 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>Legibility</td><td>Soft ink text shadow, no box behind the text</td></tr>
 <tr><td>Colour</td><td>White text only; natural footage colour</td></tr>
 </table></div>
-<p class="count">The text shadow is the only shadow in the brand, allowed because text sits on moving video</p></div>
+<p class="count">The text shadow is the only soft shadow in the brand, allowed because text sits on moving video</p></div>
 </div>
 <div class="tbl-wrap"><table>
 <tr><th>Part</th><th>Spec (1080×1920)</th></tr>
 <tr><td>Title</td><td>Rubik 800, 90 px, white, fixed at the top</td></tr>
 <tr><td>Subtitle</td><td>Rubik 500, 54 px, under the title</td></tr>
-<tr><td>Legibility</td><td>Soft ink text shadow, no box. The only shadow in the brand</td></tr>
+<tr><td>Legibility</td><td>Soft ink text shadow, no box. The only soft shadow in the brand</td></tr>
 </table></div>
 <p>Check every frame on bright and dark footage, and keep text clear of captions and buttons in the platform's preview.</p>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/arabic.md"><code>docs/arabic.md</code></a></p>
 </section>
 <section class="page" data-page="layout" data-title="Space, shape &amp; layers" hidden>
-<div class="page-head"><span class="eyebrow">Foundations</span><h1>Space, shape &amp; layers</h1><p class="lead">Generous space, rounded corners, flat layers. No shadows</p><div class="toc"><a href="#layout" data-jump="layout-spacing">Spacing</a><a href="#layout" data-jump="layout-grids">Grids</a><a href="#layout" data-jump="layout-corners">Corners</a><a href="#layout" data-jump="layout-layers">Layers</a><a href="#layout" data-jump="layout-focus">Focus</a><a href="#layout" data-jump="layout-brand-shapes">Brand shapes</a></div></div>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Space, shape &amp; layers</h1><p class="lead">Generous space, rounded corners, flat layers. No borders on cards</p><div class="toc"><a href="#layout" data-jump="layout-spacing">Spacing</a><a href="#layout" data-jump="layout-grids">Grids</a><a href="#layout" data-jump="layout-corners">Corners</a><a href="#layout" data-jump="layout-layers">Layers</a><a href="#layout" data-jump="layout-focus">Focus</a><a href="#layout" data-jump="layout-brand-shapes">Brand shapes</a></div></div>
 <h2 id="layout-spacing">Spacing</h2>
 <div id="spaceScale"></div>
 <div class="tbl-wrap"><table>
@@ -802,11 +809,12 @@ a.crew:hover{border-color:var(--accent)}
 <div class="tbl-wrap"><table>
 <tr><th>Level</th><th>How</th><th>Use</th></tr>
 <tr><td>Page</td><td><code>surface-page</code></td><td>Backgrounds</td></tr>
-<tr><td>Card</td><td><code>surface-card</code> + 1 px <code>line</code></td><td>Cards, panels</td></tr>
+<tr><td>Card</td><td>A background colour, no border. On white: <code>guild-100</code>. On a colour, or in dark mode: <code>surface-card</code></td><td>Cards, panels</td></tr>
 <tr><td>Raised</td><td><code>surface-card</code> + 2 px <code>line</code></td><td>Menus, popovers</td></tr>
 <tr><td>Overlay (Proposed)</td><td><code>scrim</code> behind <code>surface-card</code></td><td>Dialogs, bottom sheets</td></tr>
 </table></div>
-<p>No drop shadows, glows, blur or gradients for depth.</p>
+<p>Cards stand out by background colour, never by a line. Form fields keep their thin <code>line-input</code> line, so people can see where to type.</p>
+<p>No drop shadows, glows, blur or gradients for depth. One exception: a solid edge with no blur, under the ticket and the phone menu.</p>
 <h2 id="layout-focus">Focus</h2>
 <div class="stage"><button class="lh-btn primary" style="outline:3px solid var(--focus-ring);outline-offset:2px">Ask a question</button><input aria-label="Focused field example" class="lh-input" style="max-width:260px;border-color:var(--focus-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus-ring) 25%,transparent)" value="Focused field"/></div>
 <p>Every control shows a 3 px <code>focus-ring</code> with a 2 px gap on keyboard focus. Never remove it without an accessible replacement.</p>
@@ -834,9 +842,56 @@ a.crew:hover{border-color:var(--accent)}
 <symbol id="kPills" viewbox="0 0 100 100"><rect fill="currentColor" height="18" rx="9" width="84" x="8" y="22"></rect><rect fill="currentColor" height="18" rx="9" width="58" x="8" y="48"></rect><rect fill="currentColor" height="18" rx="9" width="32" x="8" y="74"></rect></symbol>
 </defs></svg>
 <div class="bs-kit"><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kStepO"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kStep"></use></svg></div><b>Level step</b><span>Progress</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kCrown"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kCrownS"></use></svg></div><b>Crown peak</b><span>Achievement</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kArch"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kArchS"></use></svg></div><b>Arch</b><span>Support</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kQuarterO"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kQuarter"></use></svg></div><b>Quarter</b><span>Turning point</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kRing"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kRingS"></use></svg></div><b>XP ring</b><span>Rewards</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kBar"></use></svg><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kPills"></use></svg></div><b>Bar · pill stack</b><span>Foundation, lists</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kBridge"></use></svg></div><b>Bridge</b><span>Connection</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kChev"></use></svg></div><b>Next step</b><span>Moving up</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--sky-600)" width="40"><use href="#kDots"></use></svg></div><b>Crew dots</b><span>Community</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--accent)" width="40"><use href="#kSun"></use></svg></div><b>Rise</b><span>New start</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kPath"></use></svg></div><b>Path</b><span>Journey</span></div><div class="bs-card"><div class="bs-ic"><svg aria-hidden="true" height="40" style="color:var(--text-primary)" width="40"><use href="#kSpark"></use></svg></div><b>Spark</b><span>Level up</span></div></div>
-<div class="bs-grid bs-use"><figure class="bs-tile"><svg aria-label="Guild social cover with a yellow level step, white arch and an Arabic headline" role="img" viewbox="0 0 240 240"><rect fill="var(--guild)" height="240" width="240"></rect><use height="110" href="#kStep" style="color:var(--yellow)" width="110" x="130" y="130"></use><use height="72" href="#kArch" style="color:var(--white)" width="72" x="168" y="-12"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="220" y="112">أول راتب؟</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="15" text-anchor="start" x="220" y="140">تعال نحكيلك كيف تقسّمه</text></svg><figcaption>Social cover · step and arch</figcaption></figure><figure class="bs-tile"><svg aria-label="Ink section slide with a Guild quarter, yellow crown peak and white title" role="img" viewbox="0 0 240 240"><rect fill="var(--ink)" height="240" width="240"></rect><use height="110" href="#kQuarter" style="color:var(--guild)" width="110" x="0" y="130"></use><use height="70" href="#kCrown" style="color:var(--yellow)" width="70" x="146" y="22"></use><text fill="var(--sky)" font-family="DM Mono, monospace" font-size="11" letter-spacing="1.2" x="24" y="58">MONEY · 04</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="96">Money</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="126">basics</text></svg><figcaption>Section slide · quarter and crown peak</figcaption></figure><figure class="bs-tile"><svg aria-label="App banner with an progress ring at three of five, Guild bars and a yellow step" role="img" viewbox="0 0 240 240"><rect fill="#FFFFFF" height="240" width="240"></rect><rect fill="var(--white)" height="208" rx="20" stroke="#D6D7DF" width="208" x="16" y="16"></rect><use height="64" href="#kStep" style="color:var(--yellow)" width="64" x="160" y="160"></use><circle cx="70" cy="86" fill="none" r="30" stroke="#E8E9FF" stroke-width="12"></circle><path d="M70 56a30 30 0 0 1 24 48" fill="none" stroke="var(--guild)" stroke-linecap="round" stroke-width="12"></path><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" text-anchor="middle" x="70" y="92">3/5</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" x="36" y="148">3 of 5 steps done</text><rect fill="var(--guild)" height="10" rx="5" width="96" x="36" y="162"></rect><rect fill="var(--guild)" fill-opacity=".35" height="10" rx="5" width="60" x="36" y="180"></rect></svg><figcaption>App banner · ring, bars and step</figcaption></figure><figure class="bs-tile"><svg aria-label="Ink pattern tile of small brand shapes" role="img" viewbox="0 0 160 160"><rect fill="var(--ink)" height="160" width="160"></rect><use height="36" href="#kCrown" style="color:var(--yellow)" width="36" x="8" y="8"></use><use height="28" href="#kDots" style="color:var(--white)" width="36" x="62" y="12"></use><use height="36" href="#kRing" style="color:var(--sky)" width="36" x="116" y="8"></use><use height="36" href="#kStep" style="color:var(--white)" width="36" x="8" y="62"></use><use height="36" href="#kSpark" style="color:var(--orange)" width="36" x="62" y="62"></use><use height="36" href="#kArch" style="color:var(--white)" width="36" x="116" y="62"></use><use height="36" href="#kChev" style="color:var(--yellow)" width="36" x="8" y="116"></use><use height="36" href="#kSun" style="color:var(--yellow)" width="36" x="62" y="116"></use><use height="36" href="#kBridge" style="color:var(--white)" width="36" x="116" y="116"></use></svg><figcaption>Pattern · stickers and merch</figcaption></figure><figure class="bs-tile"><svg aria-label="Sky event banner with a Guild bridge and ink title" role="img" viewbox="0 0 160 160"><rect fill="var(--sky)" height="160" width="160"></rect><use height="104" href="#kBridge" style="color:var(--guild)" width="104" x="56" y="92"></use><text fill="var(--ink)" font-family="DM Mono, monospace" font-size="9" letter-spacing="1" x="14" y="34">MEETUP · RAMALLAH</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="64">Ask a</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="90">graduate</text></svg><figcaption>Event · bridge on sky</figcaption></figure><figure class="bs-tile bs-tall"><div class="bs-frame"><svg aria-label="Guild story with a yellow path and white Arabic headline" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 120 213"><rect fill="var(--guild)" height="213" width="120"></rect><use height="100" href="#kPath" style="color:var(--yellow)" width="100" x="10" y="110"></use><use height="22" href="#kSpark" style="color:var(--white)" width="22" x="88" y="14"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="108" y="68">خطوتك الجاية</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="10" text-anchor="start" x="108" y="88">من ناس مرّوا فيها</text></svg></div><figcaption>Story 9:16 · path on Guild</figcaption></figure><figure class="bs-tile"><svg aria-label="Yellow stat card with an ink number and Guild ring" role="img" viewbox="0 0 160 160"><rect fill="var(--yellow)" height="160" width="160"></rect><use height="90" href="#kRing" style="color:var(--guild)" width="90" x="86" y="-16"></use><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="46" font-weight="600" x="16" y="98">72%</text><text fill="var(--ink)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="124">saved from their</text><text fill="var(--ink)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="140">first payslip</text></svg><figcaption>Stat card · ring on yellow, sample figure</figcaption></figure></div>
+<div class="bs-grid bs-use"><figure class="bs-tile"><svg aria-label="Guild social cover with a yellow level step, white arch and an Arabic headline" role="img" viewbox="0 0 240 240"><rect fill="var(--guild)" height="240" width="240"></rect><use height="110" href="#kStep" style="color:var(--yellow)" width="110" x="130" y="130"></use><use height="72" href="#kArch" style="color:var(--white)" width="72" x="168" y="-12"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="30" font-weight="700" text-anchor="start" x="220" y="112">أول راتب؟</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="15" text-anchor="start" x="220" y="140">تعال نحكيلك كيف تقسّمه</text></svg><figcaption>Social cover · step and arch</figcaption></figure><figure class="bs-tile"><svg aria-label="Ink section slide with a Guild quarter, yellow crown peak and white title" role="img" viewbox="0 0 240 240"><rect fill="var(--ink)" height="240" width="240"></rect><use height="110" href="#kQuarter" style="color:var(--guild)" width="110" x="0" y="130"></use><use height="70" href="#kCrown" style="color:var(--yellow)" width="70" x="146" y="22"></use><text fill="var(--sky)" font-family="DM Mono, monospace" font-size="11" letter-spacing="1.2" x="24" y="58">MONEY · 04</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="96">Money</text><text fill="var(--white)" font-family="Fredoka, sans-serif" font-size="28" font-weight="600" x="24" y="126">basics</text></svg><figcaption>Section slide · quarter and crown peak</figcaption></figure><figure class="bs-tile"><svg aria-label="App banner with an progress ring at three of five, Guild bars and a yellow step" role="img" viewbox="0 0 240 240"><rect fill="#FFFFFF" height="240" width="240"></rect><rect fill="var(--guild-100)" height="208" rx="20" width="208" x="16" y="16"></rect><use height="64" href="#kStep" style="color:var(--yellow)" width="64" x="160" y="160"></use><circle cx="70" cy="86" fill="none" r="30" stroke="var(--white)" stroke-width="12"></circle><path d="M70 56a30 30 0 0 1 24 48" fill="none" stroke="var(--guild)" stroke-linecap="round" stroke-width="12"></path><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="18" font-weight="600" text-anchor="middle" x="70" y="92">3/5</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="17" font-weight="600" x="36" y="148">3 of 5 steps done</text><rect fill="var(--guild)" height="10" rx="5" width="96" x="36" y="162"></rect><rect fill="var(--guild)" fill-opacity=".35" height="10" rx="5" width="60" x="36" y="180"></rect></svg><figcaption>App banner · ring, bars and step</figcaption></figure><figure class="bs-tile"><svg aria-label="Ink pattern tile of small brand shapes" role="img" viewbox="0 0 160 160"><rect fill="var(--ink)" height="160" width="160"></rect><use height="36" href="#kCrown" style="color:var(--yellow)" width="36" x="8" y="8"></use><use height="28" href="#kDots" style="color:var(--white)" width="36" x="62" y="12"></use><use height="36" href="#kRing" style="color:var(--sky)" width="36" x="116" y="8"></use><use height="36" href="#kStep" style="color:var(--white)" width="36" x="8" y="62"></use><use height="36" href="#kSpark" style="color:var(--orange)" width="36" x="62" y="62"></use><use height="36" href="#kArch" style="color:var(--white)" width="36" x="116" y="62"></use><use height="36" href="#kChev" style="color:var(--yellow)" width="36" x="8" y="116"></use><use height="36" href="#kSun" style="color:var(--yellow)" width="36" x="62" y="116"></use><use height="36" href="#kBridge" style="color:var(--white)" width="36" x="116" y="116"></use></svg><figcaption>Pattern · stickers and merch</figcaption></figure><figure class="bs-tile"><svg aria-label="Sky event banner with a Guild bridge and ink title" role="img" viewbox="0 0 160 160"><rect fill="var(--sky)" height="160" width="160"></rect><use height="104" href="#kBridge" style="color:var(--guild)" width="104" x="56" y="92"></use><text fill="var(--ink)" font-family="DM Mono, monospace" font-size="9" letter-spacing="1" x="14" y="34">MEETUP · RAMALLAH</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="64">Ask a</text><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="24" font-weight="600" x="14" y="90">graduate</text></svg><figcaption>Event · bridge on sky</figcaption></figure><figure class="bs-tile bs-tall"><div class="bs-frame"><svg aria-label="Guild story with a yellow path and white Arabic headline" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 120 213"><rect fill="var(--guild)" height="213" width="120"></rect><use height="100" href="#kPath" style="color:var(--yellow)" width="100" x="10" y="110"></use><use height="22" href="#kSpark" style="color:var(--white)" width="22" x="88" y="14"></use><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="17" font-weight="700" text-anchor="start" x="108" y="68">خطوتك الجاية</text><text direction="rtl" fill="var(--white)" font-family="Rubik, sans-serif" font-size="10" text-anchor="start" x="108" y="88">من ناس مرّوا فيها</text></svg></div><figcaption>Story 9:16 · path on Guild</figcaption></figure><figure class="bs-tile"><svg aria-label="Yellow stat card with an ink number and Guild ring" role="img" viewbox="0 0 160 160"><rect fill="var(--yellow)" height="160" width="160"></rect><use height="90" href="#kRing" style="color:var(--guild)" width="90" x="86" y="-16"></use><text fill="var(--ink)" font-family="Fredoka, sans-serif" font-size="46" font-weight="600" x="16" y="98">72%</text><text fill="var(--ink)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="124">saved from their</text><text fill="var(--ink)" font-family="Nunito Sans, sans-serif" font-size="12" x="16" y="140">first payslip</text></svg><figcaption>Stat card · ring on yellow, sample figure</figcaption></figure></div>
 <div class="dodont"><div class="dd do"><h4>Do</h4><p>One large shape plus one or two small ones, behind the content, bleeding off the edge. Use on covers, slides, stories, empty states.</p></div><div class="dd dont"><h4>Don't</h4><p>Put a shape behind text, draw new ones, stretch or tilt them, use them as icons, or add them to reading screens and forms. Never mirror them.</p></div></div>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/layout.md"><code>docs/layout.md</code></a></p>
+</section>
+<section class="page" data-page="worlds" data-title="Worlds" hidden>
+<div class="page-head"><span class="eyebrow">Foundations</span><h1>Worlds</h1><div class="meta-row"><span class="status st-review">In review</span></div><p class="lead">Every level lives in its own world. The core stays the same, so it always feels like LVL HUB</p><div class="toc"><a href="#worlds" data-jump="worlds-the-three-worlds">The three worlds</a><a href="#worlds" data-jump="worlds-what-stays-what-changes">What stays, what changes</a><a href="#worlds" data-jump="worlds-lvl-1-today">LVL 1 today</a><a href="#worlds" data-jump="worlds-whatever-the-world">Whatever the world</a><a href="#worlds" data-jump="worlds-starting-a-new-world">Starting a new world</a></div></div>
+<svg class="world" viewBox="0 0 1000 340" role="img" aria-label="The world of LVL 1: three carts on a roller coaster under a sun, with a big wheel and hills behind">
+<rect width="1000" height="340" style="fill:var(--sky-100)"/>
+<circle cx="110" cy="74" r="38" style="fill:var(--yellow)"/>
+<g style="stroke:var(--yellow);stroke-width:7;stroke-linecap:round"><path d="M110 8v14M110 126v14M44 74h14M162 74h14M64 28l9 9M147 111l9 9M156 28l-9 9M73 111l-9 9"/></g>
+<g style="fill:none;stroke:var(--sky-200);stroke-width:7"><circle cx="850" cy="150" r="92"/><circle cx="850" cy="150" r="56"/><path d="M758 150h184M850 58v184M785 85l130 130M915 85L785 215M850 150l-60 170M850 150l60 170"/></g>
+<circle cx="850" cy="58" r="13" style="fill:var(--yellow)"/><circle cx="915" cy="85" r="13" style="fill:var(--guild-500)"/><circle cx="942" cy="150" r="13" style="fill:var(--orange)"/><circle cx="785" cy="85" r="13" style="fill:var(--sky)"/>
+<path d="M0 290Q180 220 420 270T1000 240V340H0z" style="fill:var(--sky-200)"/>
+<g style="stroke:var(--white);stroke-width:8"><path d="M80 160V340M260 190V340M440 262V340M620 292V340M800 278V340M940 220V340"/></g>
+<path d="M0 158C190 150 270 190 390 244S590 296 700 296 880 250 1000 196" style="fill:none;stroke:var(--guild-700);stroke-width:12"/>
+<g transform="translate(215 118) rotate(17)"><path d="M0 0h88l-13 52H13z" style="fill:var(--orange-400)"/><rect x="-7" y="-7" width="102" height="13" rx="6" style="fill:var(--orange-600)"/><circle cx="24" cy="56" r="12" style="fill:var(--guild-800)"/><circle cx="64" cy="56" r="12" style="fill:var(--guild-800)"/></g>
+<g transform="translate(440 206) rotate(16)"><path d="M0 0h88l-13 52H13z" style="fill:var(--guild-400)"/><rect x="-7" y="-7" width="102" height="13" rx="6" style="fill:var(--guild-800)"/><circle cx="24" cy="56" r="12" style="fill:var(--guild-800)"/><circle cx="64" cy="56" r="12" style="fill:var(--guild-800)"/></g>
+<g transform="translate(676 232) rotate(-6)"><path d="M0 0h88l-13 52H13z" style="fill:var(--sky)"/><rect x="-7" y="-7" width="102" height="13" rx="6" style="fill:var(--sky-600)"/><circle cx="24" cy="56" r="12" style="fill:var(--guild-800)"/><circle cx="64" cy="56" r="12" style="fill:var(--guild-800)"/></g>
+</svg>
+<h2 id="worlds-the-three-worlds">The three worlds</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Level</th><th>World</th><th>State</th></tr>
+<tr><td>LVL 1 توجيهي</td><td>Amusement park: roller coaster, train, big wheel, sky and hills</td><td>In use on lvlhub.org</td></tr>
+<tr><td>LVL 2 طالب جامعة</td><td>Not chosen</td><td>Design it when the level is next</td></tr>
+<tr><td>LVL 3 خريج جديد</td><td>Not chosen</td><td>Design it when the level is next</td></tr>
+</table></div>
+<p>Never carry the amusement park into LVL 2 or LVL 3. Never invent their worlds: ask the owner.</p>
+<h2 id="worlds-what-stays-what-changes">What stays, what changes</h2>
+<div class="tbl-wrap"><table>
+<tr><th>Always the same</th><th>Free to change in each world</th></tr>
+<tr><td>Logo and crown</td><td>The scene and its objects</td></tr>
+<tr><td>Main button: Guild, 12 px corners</td><td>Background colours and patterns</td></tr>
+<tr><td>Rubik for Arabic</td><td>Colour of the level's cards</td></tr>
+<tr><td>Voice and motto</td><td>Shapes and page parts, such as the ticket or the train</td></tr>
+<tr><td>The crew: same faces, same personalities</td><td>What moves, and how</td></tr>
+</table></div>
+<p>The right column is not a set of rules. It depends on the design and how it looks, so nothing in it is a token.</p>
+<h2 id="worlds-lvl-1-today">LVL 1 today</h2>
+<p>A description of the website, not a rule. For example, the purple behind the join form isn't in the palette, and it may change with the design.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Part</th><th>On the website now</th></tr>
+<tr><td>Scene</td><td>Light sky, purple track, rolling hills</td></tr>
+<tr><td>Moving</td><td>Carts in the hero, the wheel, and the train as it rolls in</td></tr>
+<tr><td>Story</td><td>Each level is a cart, the sisters and the crew ride the train, and joining gives you a ticket</td></tr>
+</table></div>
+<h2 id="worlds-whatever-the-world">Whatever the world</h2>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Start from the palette, keep text at 4.5:1, let people pause movement, and respect "reduce motion".</p></div><div class="dd dont"><h4>Don't</h4><p>Let the scene cover words or buttons, or mix two worlds on one screen.</p></div></div>
+<h2 id="worlds-starting-a-new-world">Starting a new world</h2>
+<ol><li>Ask what the level feels like for the student. LVL 1 feels like a first ride.</li><li>Sketch two or three scenes that fit the feeling.</li><li>Check each beside LVL 1: different place, same family?</li><li>The owner chooses. Then add it here.</li></ol>
+<p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/worlds.md"><code>docs/worlds.md</code></a></p>
 </section>
 <section class="page" data-page="crew" data-title="The crew الفريق" hidden>
 <div class="page-head"><span class="eyebrow">Characters</span><h1>The crew الفريق</h1><p class="lead">Five characters for real situations young Arabs face, so members know they're not deciding alone</p><div class="toc"><a href="#crew" data-jump="crew-rules-for-every-character">Rules for every character</a><a href="#crew" data-jump="crew-using-them">Using them</a></div></div>
@@ -852,7 +907,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>Product (Proposed)</td><td>Tips, onboarding, empty states</td></tr>
 <tr><td>Sensitive topics</td><td>Sparingly, only when it genuinely helps</td></tr>
 </table></div>
-<div class="dodont"><div class="dd do"><h4>Do</h4><p>Let one character lead a post. Keep each personality the same everywhere. Place them on white, Guild or ink.</p></div><div class="dd dont"><h4>Don't</h4><p>Add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.</p></div></div>
+<div class="dodont"><div class="dd do"><h4>Do</h4><p>Let one character lead a post. Keep each personality the same everywhere. Place them on white, Guild or ink, or inside a level's <a href="#worlds">world</a>.</p></div><div class="dd dont"><h4>Don't</h4><p>Add a character to every piece, present their story as a real member's, use them to push engagement, redraw them off-model, or lock them to the logo.</p></div></div><ul><li>Captain Shams replaced Captain Koko, the green parrot, on 30 Dec 2026. Never use the old name or pictures.</li></ul>
 <p class="count source-note">Source: <a href="https://github.com/rzanabusamra22/lvl-hub-design-system/blob/main/docs/crew.md"><code>docs/crew.md</code></a></p>
 </section>
 <section class="page" data-page="components" data-title="Components" hidden>
@@ -957,6 +1012,7 @@ a.crew:hover{border-color:var(--accent)}
 <div class="tbl-wrap"><table>
 <tr><th>Variant</th><th>Notes</th></tr>
 <tr><td>Default</td><td>One line, 44 px, <code>radius-sm</code>, 2 px <code>line-input</code> border (4.6:1), <code>surface-card</code> fill</td></tr>
+<tr><td>On the website</td><td>58 px tall, 18 px text. The app keeps 44 px and 16 px</td></tr>
 <tr><td>With icon</td><td>Leading icon (search, @) or trailing action (clear, show password)</td></tr>
 <tr><td>Multiline</td><td>Starts at 3 rows, grows to 8, then scrolls, with a character count</td></tr>
 <tr><td>Read-only</td><td>Can be copied, not changed. <code>surface-sunk</code> fill</td></tr>
@@ -997,7 +1053,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><td>Multi</td><td>Choices show as removable pills; list stays open</td><td>Listbox with <code>aria-multiselectable="true"</code></td></tr>
 <tr><td>Searchable</td><td>Search box for lists over 10; says "No fields match 'xyz'" when empty</td><td>Editable combobox with a listbox</td></tr>
 </table></div>
-<p>Trigger matches Text field (44 px). Trigger border 2 px <code>line-input</code>. List: <code>surface-card</code>, 2 px <code>line</code>, <code>radius-md</code>, max 320 px tall. Options 40 px, <code>radius-sm</code>; hover <code>surface-sunk</code>; selected <code>tint-accent</code> with a check in <code>accent-text</code>.</p>
+<p>Trigger matches Text field: 44 px in the app, 58 px with 18 px text on the website. Trigger border 2 px <code>line-input</code>. List: <code>surface-card</code>, 2 px <code>line</code>, <code>radius-md</code>, max 320 px tall. Options 40 px, <code>radius-sm</code>; hover <code>surface-sunk</code>; selected <code>tint-accent</code> with a check in <code>accent-text</code>.</p>
 <h2 id="select-do-and-don-t">Do and don't</h2>
 <div class="dodont"><div class="dd do"><h4>Do</h4><p>Put the most used options first and "Other" last. Pre-select a sensible default. Keep options short and parallel. On phones, open as a bottom sheet.</p></div><div class="dd dont"><h4>Don't</h4><p>Use it for fewer than 5 options or hide actions inside the list.</p></div></div>
 <h2 id="select-code">Code</h2>
@@ -1107,7 +1163,7 @@ a.crew:hover{border-color:var(--accent)}
 <tr><th>Job</th><th>Steps</th></tr>
 <tr><td><b>Instagram post</b></td><td>Arabic first, social voice (<code>docs/brand.md</code>) · at most two accents, approved pairings only, any light level 1–5 (<code>docs/colour.md</code>) · small logo in a bottom corner, same corner across a series (<code>docs/logo.md</code>) · optional: one brand shape behind the content, one character leading (<code>docs/layout.md</code>, <code>docs/crew.md</code>) · no hashtags · facts with source</td></tr>
 <tr><td><b>Slide deck</b></td><td>Only the seven layouts (<code>components/Slides/README.md</code>) · open and close on Guild · one message per slide, at most five bullets · never shrink type to fit</td></tr>
-<tr><td><b>App screen</b></td><td>Load <code>tokens.css</code> · semantic tokens (<code>surface-*</code>, <code>text-*</code>, <code>accent</code>) · light levels 1–3 only, white page · screen type (<code>ui-*</code>) and spacing tokens · components from <code>components/</code> · empty, loading, error and success states · one main button · works RTL and at phone width</td></tr>
+<tr><td><b>App screen</b></td><td>Load <code>tokens.css</code> · semantic tokens (<code>surface-*</code>, <code>text-*</code>, <code>accent</code>) · light levels 1–3 only, white page · cards without borders (<code>docs/layout.md</code>) · screen type (<code>ui-*</code>) and spacing tokens · Arabic titles in Rubik 500, section titles 600 · components from <code>components/</code> · empty, loading, error and success states · one main button · works RTL and at phone width</td></tr>
 <tr><td><b>Reel text</b></td><td>Rubik 800 90 px title, Rubik 500 54 px subtitle, white with the soft ink shadow (<code>docs/arabic.md</code>) · no logo on screen · motto in the caption, not on screen</td></tr>
 </table></div>
 <h2 id="agents-never-without-the-owner-s-approval">Never without the owner's approval</h2>
@@ -1150,7 +1206,7 @@ a.crew:hover{border-color:var(--accent)}
 <h2 id="how-we-work-accessibility">Accessibility</h2>
 <p>The target is WCAG 2.2 AA. Most requirements are written down but not yet tested, so the system doesn't claim compliance.</p>
 <h2 id="how-we-work-open-decisions">Open decisions</h2>
-<ol><li>The <code>--font-display</code> stack in the site includes Nunito; the token doesn't.</li><li>Small logo position on Content slides.</li><li>Shams: the new look of Captain Koko, or a sixth character? Arabic name of the logo.</li><li>Who the owner and reviewer are.</li></ol>
+<ol><li>The <code>--font-display</code> stack in the site includes Nunito; the token doesn't.</li><li>Small logo position on Content slides.</li><li>Arabic name of the logo.</li><li>The final Arabic motto. «خطوتك القادمة تبدأ معنا» is the working choice.</li><li>The worlds of LVL 2 and LVL 3: see <a href="#worlds">Worlds</a>.</li><li>Who the owner and reviewer are.</li></ol>
 <h2 id="how-we-work-old-names-v0-6-v0-7">Old names (v0.6 → v0.7)</h2>
 <p>These still work until v0.8.0, as pointers. Don't use them in anything new; <code>check.mjs</code> fails if a page does.</p>
 <div class="tbl-wrap"><table>
@@ -1177,7 +1233,7 @@ a.crew:hover{border-color:var(--accent)}
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
-const NAV=[["Getting started",[["home","Overview"]]],["Foundations",[["brand","Brand"],["logo","Logo"],["color","Colour"],["typography","Typography"],["arabic","Arabic & RTL"],["layout","Space, shape & layers"]]],["Characters",[["crew","The crew"],["ziko","Ziko"],["dana","Dana"],["abu-lvl","Abu LvL"],["al-ostaz","Al-Ostaz"],["captain-koko","Captain Koko"]]],["Components",[["components","Components"],["slides","Slide layouts"],["button","Button"],["text-field","Text field"],["select","Select"],["dialog","Dialog"],["alert","Alert"]]],["Reference",[["tokens","Tokens"],["agents","For agents"],["how-we-work","How we work"]]]];
+const NAV=[["Getting started",[["home","Overview"]]],["Foundations",[["brand","Brand"],["logo","Logo"],["color","Colour"],["typography","Typography"],["arabic","Arabic & RTL"],["layout","Space, shape & layers"],["worlds","Worlds"]]],["Characters",[["crew","The crew"],["ziko","Ziko"],["dana","Dana"],["abu-lvl","Abu LvL"],["al-ostaz","Al-Ostaz"],["shams","Captain Shams"]]],["Components",[["components","Components"],["slides","Slide layouts"],["button","Button"],["text-field","Text field"],["select","Select"],["dialog","Dialog"],["alert","Alert"]]],["Reference",[["tokens","Tokens"],["agents","For agents"],["how-we-work","How we work"]]]];
 const ORDER=NAV.flatMap(g=>g[1]);
 
 /* Token data comes from tokens.json via tokens.js (window.LVL_DS). Never write values here. */
@@ -1270,21 +1326,21 @@ document.querySelectorAll("[data-version]").forEach(e=>e.textContent=VERSION);
 document.querySelectorAll(".page .toc:empty").forEach(t=>{const p=t.closest(".page");t.innerHTML=[...p.querySelectorAll("h2[id]")].map(h=>`<a href="#${p.dataset.page}" data-jump="${h.id}">${h.textContent.replace(/^\d+\.\s*/,"").replace(/Proposed$/,"").trim()}</a>`).join("")});
 
 /* crew */
-const CREW_ART={"ziko": "assets/crew/ziko-avatar.webp", "dana": "assets/crew/dana-avatar.webp", "abu-lvl": "assets/crew/abu-lvl-avatar.webp", "captain-koko": "assets/crew/captain-koko-avatar.webp", "al-ostaz": "assets/crew/al-ostaz-avatar.webp"};
-const CREW_BANNER={"captain-koko": "assets/crew/captain-koko-banner.webp", "dana": "assets/crew/dana-banner.webp", "abu-lvl": "assets/crew/abu-lvl-banner.webp", "ziko": "assets/crew/ziko-banner.webp", "al-ostaz": "assets/crew/al-ostaz-banner.webp"};
-const CREW_BANNER_ALT={"captain-koko": "Captain Koko flying over a hillside town with a megaphone", "dana": "Dana writing in a notebook on campus steps", "abu-lvl": "Abu LvL relaxing under a tree with a coffee, looking out over the city", "ziko": "Ziko daydreaming at his desk in a classroom, writing in his notebook", "al-ostaz": "Al-Ostaz resting by a window with an open book and a cup of tea"};
-const CREW_GROUP="assets/crew/crew-group.webp";
-const CREW_EX={"ziko": "أول مرة بعمل <bdi style=\"font-family:var(--f-text)\">CV</bdi>… حدا بيعرف من وين ببلّش؟", "dana": "تعلّمت إنه الراحة كمان جزء من الشغل", "abu-lvl": "صرفت أول راتب بأسبوع. هاي تجربتي، مش قاعدة لكل الناس", "al-ostaz": "خذ نفس. الاستراحة مش فشل", "captain-koko": "ترند جديد: الشركات ما بتقرأ الـ <bdi style=\"font-family:var(--f-text)\">CV</bdi>! صح ولا لأ؟ خلّينا نتأكد"};
-const CREW_LIM={"ziko": ["Ask beginner questions and admit what he doesn't know", "Mock others for not knowing; learning is a process"], "dana": ["Talk about ambition and career growth", "Glorify burnout or unhealthy work habits"], "abu-lvl": ["Share a money mistake and what he learned", "Present his experience as financial advice that fits everyone"], "al-ostaz": ["Encourage reflection and healthy ways to cope", "Act as a therapist or suggest a diagnosis. Al-Ostaz speaks only through captions"], "captain-koko": ["Bring up rumours and trending claims as things to check", "Present unchecked information as fact; it's always labelled \"is it true?\""]};
-const CREW_SHEET={"abu-lvl": "assets/crew/abu-lvl-sheet.webp", "ziko": "assets/crew/ziko-sheet.webp", "dana": "assets/crew/dana-sheet.webp", "al-ostaz": "assets/crew/al-ostaz-sheet.webp", "captain-koko": "assets/crew/captain-koko-sheet.webp"};
+const CREW_ART={"ziko": "assets/crew/ziko-avatar.webp", "dana": "assets/crew/dana-avatar.webp", "abu-lvl": "assets/crew/abu-lvl-avatar.webp", "shams": "assets/crew/shams-avatar.webp", "al-ostaz": "assets/crew/al-ostaz-avatar.webp"};
+const CREW_BANNER={"dana": "assets/crew/dana-banner.webp", "abu-lvl": "assets/crew/abu-lvl-banner.webp", "ziko": "assets/crew/ziko-banner.webp", "al-ostaz": "assets/crew/al-ostaz-banner.webp"};
+const CREW_BANNER_ALT={"dana": "Dana writing in a notebook on campus steps", "abu-lvl": "Abu LvL relaxing under a tree with a coffee, looking out over the city", "ziko": "Ziko daydreaming at his desk in a classroom, writing in his notebook", "al-ostaz": "Al-Ostaz resting by a window with an open book and a cup of tea"};
+const CREW_GROUP="assets/crew/crew-lineup.webp";
+const CREW_EX={"ziko": "أول مرة بعمل <bdi style=\"font-family:var(--f-text)\">CV</bdi>… حدا بيعرف من وين ببلّش؟", "dana": "تعلّمت إنه الراحة كمان جزء من الشغل", "abu-lvl": "صرفت أول راتب بأسبوع. هاي تجربتي، مش قاعدة لكل الناس", "al-ostaz": "خذ نفس. الاستراحة مش فشل", "shams": "ترند جديد: الشركات ما بتقرأ الـ <bdi style=\"font-family:var(--f-text)\">CV</bdi>! صح ولا لأ؟ خلّينا نتأكد"};
+const CREW_LIM={"ziko": ["Ask beginner questions and admit what he doesn't know", "Mock others for not knowing; learning is a process"], "dana": ["Talk about ambition and career growth", "Glorify burnout or unhealthy work habits"], "abu-lvl": ["Share a money mistake and what he learned", "Present his experience as financial advice that fits everyone"], "al-ostaz": ["Encourage reflection and healthy ways to cope", "Act as a therapist or suggest a diagnosis. Al-Ostaz speaks only through captions"], "shams": ["Bring up rumours and trending claims as things to check", "Present unchecked information as fact; it's always labelled \"is it true?\""]};
+const CREW_SHEET={"abu-lvl": "assets/crew/abu-lvl-sheet.webp", "ziko": "assets/crew/ziko-sheet.webp", "dana": "assets/crew/dana-sheet.webp", "al-ostaz": "assets/crew/al-ostaz-sheet.webp"};
 const CREW=[
  {id:"ziko",n:"Ziko",ar:"زيكو",role:"The Beginner",c:"var(--orange)",ink:"var(--ink)",line:"Figuring out his next step",age:"Around 20, student or fresh graduate",who:"Optimistic, curious, impatient, honest about what he doesn't know",look:"Curly dark hair, bright orange hoodie, blue cargo jeans, backpack, a phone with a cracked screen and a low battery",rep:"The uncertainty of starting out. His cracked phone on 12% battery means running on low energy and a tight budget while figuring everything out",voice:"Casual, excited, full of questions. He asks what everyone wonders but is too shy to ask",use:["Beginner questions","First-job topics","\"Things nobody told me\" posts","Polls","Relatable everyday situations"]},
- {id:"dana",n:"Dana",ar:"دانة",role:"The Hustler",c:"var(--guild)",ink:"var(--white)",line:"Learning that working nonstop isn't growth",age:"Mid-20s, young professional",who:"Ambitious, focused, smart, struggles to switch off",look:"High ponytail, black hoodie with purple accents, headphones around her neck, energy drink in hand",rep:"Work pressure and the pull toward burnout. Her journey is discovering that success doesn't mean giving up rest, health and balance",voice:"Sharp, confident, a bit sarcastic. Relatable to anyone juggling too many tasks",use:["Career growth","Productivity","Workplace challenges","Burnout awareness","Work-life balance"]},
+ {id:"dana",n:"Dana",ar:"دانا",role:"The Hustler",c:"var(--guild)",ink:"var(--white)",line:"Learning that working nonstop isn't growth",age:"Mid-20s, young professional",who:"Ambitious, focused, smart, struggles to switch off",look:"High ponytail, black hoodie with purple accents, headphones around her neck, energy drink in hand",rep:"Work pressure and the pull toward burnout. Her journey is discovering that success doesn't mean giving up rest, health and balance",voice:"Sharp, confident, a bit sarcastic. Relatable to anyone juggling too many tasks",use:["Career growth","Productivity","Workplace challenges","Burnout awareness","Work-life balance"]},
  {id:"abu-lvl",n:"Abu LvL",ar:"أبو لفل",role:"The Big Brother",c:"var(--ink)",ink:"var(--white)",line:"Made the mistakes early so you don't have to",age:"Early 30s",who:"Calm, warm, experienced, humble about his past mistakes",look:"Short dark hair, trimmed dark beard, navy varsity jacket with cream sleeves and the crown and LvL patches, coffee cup in hand",rep:"Financial awareness learned the hard way: debt, zero savings, impulse spending. He shares what he learned honestly, without lecturing. In Levantine culture \"Abu\" is a title of respect, not age",voice:"Supportive, straightforward, storytelling. He speaks from experience, not theory",use:["Budgeting","Saving","Managing expenses","Financial independence","\"Lessons I learned\" stories"]},
  {id:"al-ostaz",n:"Al-Ostaz",ar:"الأستاذ",role:"The Calm Mentor",c:"var(--sky)",ink:"var(--ink)",line:"Reminds everyone it's okay to pause",age:"A cat",who:"Silent, wise, unbothered, never judges",look:"Chubby fluffy grey-and-white cat, half-closed yellow eyes, always resting on the Wi-Fi router",rep:"Mental health, rest and balance. A cat who naps without guilt is a reminder that pausing is not failing. He carries LVL HUB's promise of a space without judgment",voice:"He barely speaks. His slow blink says \"take a breath, you're doing fine\"",use:["Mental health check-ins","Rest reminders","Calming posts","Weekly \"breathe\" moments","Support during exams and deadlines"]},
- {id:"captain-koko",n:"Captain Koko",ar:"كابتن كوكو",role:"The Loud Voice",c:"var(--yellow)",ink:"var(--ink)",line:"Repeats everything he hears, half nonsense, half gold",age:"A parrot",who:"Loud, chaotic, funny, enthusiastic about everything",look:"Bright green parrot, white captain's hat with a gold anchor, black headset microphone, usually on Abu LvL's shoulder",rep:"Information overload. He repeats every tip and trend he hears online, some useful, some completely wrong. He carries the core message: information is everywhere; the challenge is filtering it together",voice:"Energetic, dramatic, meme-friendly",joke:"His lifelong mission to wake up Al-Ostaz. Success rate: zero",use:["Announcements","Event hype","Myth-busting: is it true?","Trends","Humour"]},
+ {id:"shams",n:"Captain Shams",ar:"كابتن شمس",role:"The Loud Voice",c:"var(--yellow)",ink:"var(--ink)",line:"Repeats everything he hears, half nonsense, half gold",age:"A bird",who:"Loud, chaotic, funny, enthusiastic about everything",look:"Blue and turquoise bird with yellow cheeks, purple-blue wings and an orange beak. White captain's hat with a gold anchor",rep:"Information overload. He repeats every tip and trend he hears online, some useful, some completely wrong. He carries the core message: information is everywhere; the challenge is filtering it together",voice:"Energetic, dramatic, meme-friendly",joke:"His lifelong mission to wake up Al-Ostaz. Success rate: zero",use:["Announcements","Event hype","Myth-busting: is it true?","Trends","Humour"]},
 ];
-document.getElementById("crewGrid").innerHTML=`<figure class="crew crew-group"><img src="${CREW_GROUP}" alt="The crew together on stone steps: Dana, Ziko, Abu LvL, Captain Koko and Al-Ostaz"><figcaption>The crew together</figcaption></figure>`+CREW.map(c=>`<a class="crew" href="#${c.id}"><div class="crew-top"><span class="crew-av" style="background:${c.c};color:${c.ink}" aria-hidden="true">${CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0]}</span><div><h3>${c.n} <span class="arn" lang="ar">${c.ar}</span></h3><span class="tag"><i style="background:${c.c};"></i>${c.role}</span></div></div><span class="count" style="margin-top:auto">Open ${c.n}'s page →</span></a>`).join("");
+document.getElementById("crewGrid").innerHTML=`<figure class="crew crew-group"><img src="${CREW_GROUP}" alt="The crew side by side: Ziko, Dana, Abu LvL, Captain Shams and Al-Ostaz"><figcaption>The crew together</figcaption></figure>`+CREW.map(c=>`<a class="crew" href="#${c.id}"><div class="crew-top"><span class="crew-av" style="background:${c.c};color:${c.ink}" aria-hidden="true">${CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0]}</span><div><h3>${c.n} <span class="arn" lang="ar">${c.ar}</span></h3><span class="tag"><i style="background:${c.c};"></i>${c.role}</span></div></div><span class="count" style="margin-top:auto">Open ${c.n}'s page →</span></a>`).join("");
 const avTxt=c=>CREW_ART[c.id]?`<img src="${CREW_ART[c.id]}" alt="">`:c.n.replace("Al-","").replace("Captain ","")[0];
 function showChar(id){
   const c=CREW.find(x=>x.id===id);if(!c)return false;
@@ -1292,7 +1348,7 @@ function showChar(id){
   h.style.background=bn?"":c.c;h.style.color=bn?"":c.ink;
   h.innerHTML=(bn?`<img class="banner" src="${bn}" alt="${CREW_BANNER_ALT[c.id]||c.n}">`:`<span class="av" aria-hidden="true">${avTxt(c)}</span>`)+`<div><span class="eyebrow">${c.role}</span><h1>${c.n} <span class="arn" lang="ar">${c.ar}</span></h1><p class="line">${c.line}</p></div>`;
   document.getElementById("chNav").innerHTML=CREW.map(x=>`<a href="#${x.id}" aria-current="${x.id===id}"><i style="background:${x.c};color:${x.ink}">${avTxt(x)}</i>${x.n}</a>`).join("");
-  const others={"abu-lvl":"Captain Koko usually sits on his shoulder","captain-koko":"He rides on Abu LvL's shoulder and keeps trying to wake Al-Ostaz","al-ostaz":"Captain Koko has never once managed to wake him"}[c.id]||"";
+  const others={"abu-lvl":"Captain Shams usually sits on his shoulder","shams":"He rides on Abu LvL's shoulder and keeps trying to wake Al-Ostaz","al-ostaz":"Captain Shams has never once managed to wake him"}[c.id]||"";
   document.getElementById("chBody").innerHTML=`
    
    <h2>Profile</h2>

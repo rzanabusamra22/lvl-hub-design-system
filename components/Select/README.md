@@ -21,7 +21,7 @@ lead: Lets people pick from a list: a topic, a city, a field of study
 | Multi | Choices show as removable pills; list stays open | Listbox with `aria-multiselectable="true"` |
 | Searchable | Search box for lists over 10; says "No fields match 'xyz'" when empty | Editable combobox with a listbox |
 
-Trigger matches Text field (44 px). Trigger border 2 px `line-input`. List: `surface-card`, 2 px `line`, `radius-md`, max 320 px tall. Options 40 px, `radius-sm`; hover `surface-sunk`; selected `tint-accent` with a check in `accent-text`.
+Trigger matches Text field: 44 px in the app, 58 px with 18 px text on the website. Trigger border 2 px `line-input`. List: `surface-card`, 2 px `line`, `radius-md`, max 320 px tall. Options 40 px, `radius-sm`; hover `surface-sunk`; selected `tint-accent` with a check in `accent-text`.
 
 ## Do and don't
 

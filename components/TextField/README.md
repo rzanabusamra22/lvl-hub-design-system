@@ -18,6 +18,7 @@ lead: Lets people type short text: a question title, a field of study, an email
 | Variant | Notes |
 |---|---|
 | Default | One line, 44 px, `radius-sm`, 2 px `line-input` border (4.6:1), `surface-card` fill |
+| On the website | 58 px tall, 18 px text. The app keeps 44 px and 16 px |
 | With icon | Leading icon (search, @) or trailing action (clear, show password) |
 | Multiline | Starts at 3 rows, grows to 8, then scrolls, with a character count |
 | Read-only | Can be copied, not changed. `surface-sunk` fill |
